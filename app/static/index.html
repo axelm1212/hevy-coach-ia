@@ -82,6 +82,8 @@
 
   <div class="card">
     <h2 data-i18n="connect">Connect your Hevy</h2>
+    <a href="/auth/login" style="text-decoration:none"><button type="button" data-i18n="oauth">Continue with Hevy</button></a>
+    <p class="note" style="text-align:center; margin:12px 0 4px" data-i18n="orkey">— or use your Pro API key —</p>
     <input id="key" type="password" data-i18n-ph="keyph" placeholder="Paste your Hevy Pro API key (Hevy → Settings → Developer)">
     <button id="go" data-i18n="analyze">Analyze my account</button>
     <button class="ghost" id="demo" data-i18n="demo">View demo (no account needed)</button>
@@ -178,7 +180,7 @@
 let LANG = "en", REPORT = null;
 const I18N = {
   en: { tag:"Hevy Trainer is for people without a program. This coach is for people who already have one — and want it audited.",
-    connect:"Connect your Hevy", keyph:"Paste your Hevy Pro API key (Hevy → Settings → Developer)",
+    connect:"Connect your Hevy", oauth:"Continue with Hevy", orkey:"— or use your Pro API key —", keyph:"Paste your Hevy Pro API key (Hevy → Settings → Developer)",
     analyze:"Analyze my account", demo:"View demo (no account needed)",
     note:"Your key is used once to read your workouts and is never stored. The demo shows a real athlete's full report.",
     verdict:"Coach verdict", share:"Download my score card", lscore:"weekly score",
@@ -202,7 +204,7 @@ const I18N = {
     gpush:"Push", gpull:"Pull", glegs:"Legs", gother:"Other",
     consistency:"Consistency", streakp:"Streak", balancep:"Balance", progress:"Progress" },
   es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo — y quiere que alguien lo audite.",
-    connect:"Conecta tu Hevy", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
+    connect:"Conecta tu Hevy", oauth:"Continuar con Hevy", orkey:"— o usa tu llave de API Pro —", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
     analyze:"Analizar mi cuenta", demo:"Ver demo (sin cuenta)",
     note:"Tu llave se usa una sola vez para leer tus entrenamientos y no se guarda. La demo muestra el reporte completo de un atleta real.",
     verdict:"Veredicto del coach", share:"Descargar mi tarjeta de score", lscore:"score semanal",
@@ -238,6 +240,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = I18N[LANG][el.dataset.i18nPh]);
   $("capkg").placeholder = UNIT(); $("goalkg").placeholder = UNIT();
   renderCaps(); renderGoals();
+  if (window.__OAUTH) { LAST_MODE = "oauth"; render(window.__OAUTH[LANG]); return; }
   if (REPORT && LAST_MODE === "demo") loadDemo();
   else if (REPORT && LAST_MODE === "key" && $("key").value.trim()) analyzeWithKey();
   else if (REPORT) render(REPORT);
