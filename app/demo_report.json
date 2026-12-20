@@ -284,6 +284,18 @@
       "sessions": 9,
       "last_date": "2026-03-24",
       "best_kg": 9
+    },
+    {
+      "exercise": "Jalón de dorsales con brazos rectos (polea)",
+      "sessions": 9,
+      "last_date": "2026-04-18",
+      "best_kg": 23.5
+    },
+    {
+      "exercise": "Tirón a la Cara",
+      "sessions": 8,
+      "last_date": "2026-03-19",
+      "best_kg": 57
     }
   ],
   "score": {

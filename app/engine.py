@@ -375,7 +375,7 @@ def analyze(workouts, templates=None, today=None, lang="es"):
         "recent_prs": prs[:8],
         "next_session": {"date": str(tomorrow), "routine": routine},
         "next_session_detail": detail,
-        "ghost_exercises": ghosts[:5],
+        "ghost_exercises": ghosts[:10],
         "score": sc,
         "verdict": verdict,
         "findings": findings,
