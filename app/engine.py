@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Motor de análisis del Hevy Coach IA v2 (cualquier cuenta de Hevy).
+
+Mejoras v2:
+- Historial por exercise_template_id: si Hevy renombra una plantilla
+  (ES/EN), el historial NO se parte en dos.
+- Balance por grupo muscular real (plantillas de la API), en series de
+  los últimos 60 días, además del balance por nombre de rutina.
+- Cada estancamiento trae una acción numérica calculada del historial
+  del propio ejercicio (incremento típico, reps logradas, objetivo).
+- Score semanal 0-100: consistencia 40 + racha 15 + balance 25 +
+  progreso 20 (fórmula documentada en score()).
+- Veredicto narrativo: la capa de lenguaje del coach, generada desde
+  las señales del motor.
+"""
+import json
+import urllib.request
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta
+
+API = "https://api.hevyapp.com/v1"
+
+PUSH = ("pecho", "push", "empuje", "chest", "p/t/h")
+PULL = ("espalda", "pull", "jalón", "jalon", "back", "e/b/a")
+LEGS = ("pierna", "leg", "p/p", "cuádriceps", "cuadriceps")
+CARDIO = ("caminadora", "elíptica", "eliptica", "escaladora", "cardio",
+          "treadmill", "cycling", "ciclismo", "run", "correr")
+
+MUSCLE_GROUP = {
+    "chest": "empuje", "triceps": "empuje", "shoulders": "empuje",
+    "back": "jalón", "upper_back": "jalón", "lats": "jalón",
+    "lower_back": "jalón", "biceps": "jalón", "forearms": "jalón",
+    "traps": "jalón",
+    "quadriceps": "pierna", "hamstrings": "pierna", "glutes": "pierna",
+    "calves": "pierna", "adductors": "pierna", "abductors": "pierna",
+    "abdominals": "core",
+}
+
+
+def classify(title):
+    t = (title or "").lower()
+    if any(k in t for k in CARDIO):
+        return "cardio"
+    if any(k in t for k in LEGS) or t.startswith("p/p"):
+        return "pierna"
+    if any(k in t for k in PULL) or t.startswith("e/b/a"):
+        return "jalón"
+    if any(k in t for k in PUSH) or t.startswith("p/t/h"):
+        return "empuje"
+    return "otro"
+
+
+def _get(path, api_key):
+    req = urllib.request.Request(f"{API}{path}",
+                                 headers={"api-key": api_key,
+                                          "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def fetch_workouts(api_key):
+    workouts, page = [], 1
+    while True:
+        batch = _get(f"/workouts?page={page}&pageSize=10", api_key).get("workouts", [])
+        workouts.extend(batch)
+        if len(batch) < 10:
+            return workouts
+        page += 1
+
+
+def fetch_templates(api_key, extra_ids=()):
+    """id de plantilla -> grupo muscular primario (para el balance real).
+
+    El listado paginado no siempre incluye las plantillas personalizadas
+    del usuario; los ids que falten se resuelven uno por uno.
+    """
+    templates, page = {}, 1
+    while True:
+        data = _get(f"/exercise_templates?page={page}&pageSize=100", api_key)
+        for t in data.get("exercise_templates", []):
+            templates[t["id"]] = t.get("primary_muscle_group")
+        if page >= data.get("page_count", 1):
+            break
+        page += 1
+    for tid in extra_ids:
+        if tid and tid not in templates:
+            try:
+                t = _get(f"/exercise_templates/{tid}", api_key)
+                templates[tid] = t.get("primary_muscle_group")
+            except Exception:
+                pass
+    return templates
+
+
+TEXTS = {
+    "es": {
+        "strat_long": "Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
+        "strat_direct": "Sobrecarga directa: el peso ya está dominado a esas reps.",
+        "action": "Intenta {t} kg buscando {tr} reps sólidas. Si no sale, trabaja a {b} kg por {br} reps y reintenta en 2 semanas. {s}",
+        "f_plateau": "Tu mayor fuga de progreso es {e}: {kg} kg sin mejorar en {d} días ({n} sesiones). ",
+        "f_leg": "La pierna es solo el {p}% de tu trabajo reciente; con una sesión semanal fija, el balance y el volumen total se corrigen solos.",
+        "f_vol": "El volumen cayó {p}% en 28 días con la misma cantidad de sesiones: no es constancia, es intensidad por sesión.",
+        "f_prs": "No todo es alerta: rompiste {n} récords en 30 días, el más reciente {e} con {kg} kg.",
+        "f_ghost": "Tienes {n} ejercicios fantasma que antes eran fijos y llevan más de 60 días sin aparecer, como {e} (última vez el {d}).",
+        "verdict_stuck": "Score {s}/100. Constancia de {w} semanas seguidas, con {n} ejercicios estancados que ya tienen plan de ataque.",
+        "verdict_clean": "Score {s}/100. Constancia de {w} semanas seguidas, sin estancamientos claros: a seguir empujando.",
+    },
+    "en": {
+        "strat_long": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
+        "strat_direct": "Direct overload: the weight is already mastered at those reps.",
+        "action": "Try {t} kg for {tr} solid reps. If it doesn't move, work at {b} kg for {br} reps and retry in 2 weeks. {s}",
+        "f_plateau": "Your biggest progress leak is {e}: {kg} kg unimproved for {d} days ({n} sessions). ",
+        "f_leg": "Legs are only {p}% of your recent work; one fixed leg session a week fixes the balance and the total volume on its own.",
+        "f_vol": "Volume dropped {p}% in 28 days with the same number of sessions: it's not consistency, it's per-session intensity.",
+        "f_prs": "Not all alerts: you set {n} PRs in 30 days, the latest {e} at {kg} kg.",
+        "f_ghost": "You have {n} ghost exercises that used to be staples and haven't shown up in over 60 days, like {e} (last done {d}).",
+        "verdict_stuck": "Score {s}/100. {w} straight weeks of consistency, with {n} stalled exercises that now have an attack plan.",
+        "verdict_clean": "Score {s}/100. {w} straight weeks of consistency and no clear stalls: keep pushing.",
+    },
+}
+
+
+def _typical_step(hist, best_kg):
+    weights = sorted({kg for _, _, _, ws in hist for kg in ws if kg})
+    # Incremento típico: la diferencia más común entre pesos distintos,
+    # redondeada a 0.5 kg (el mínimo crudo sale de ruido de registro,
+    # p. ej. conversiones de lb: 45.01 kg).
+    diffs = [round((b - a) * 2) / 2 for a, b in zip(weights, weights[1:])
+             if 0.5 <= b - a <= best_kg * 0.25]
+    return (Counter(diffs).most_common(1)[0][0] if diffs
+            else 1.0 if best_kg < 20 else 2.5)
+
+
+def _plateau_action(hist, best_kg, days_stuck, lang="es"):
+    """Acción numérica desde el historial del ejercicio.
+
+    hist: [(fecha, mejor_kg, mejores_reps_a_ese_kg, [pesos de la sesión])]
+    """
+    T = TEXTS[lang]
+    step = _typical_step(hist, best_kg)
+    reps_at_best = [r for _, kg, r, _ in hist if kg == best_kg and r]
+    typical_reps = Counter(reps_at_best).most_common(1)[0][0] if reps_at_best else 8
+    target_kg = round(best_kg + step, 2)
+    target_reps = max(4, typical_reps - 2)
+    strategy = T["strat_long"] if days_stuck >= 180 else T["strat_direct"]
+    return {
+        "target_kg": target_kg, "target_reps": target_reps,
+        "typical_reps_at_best": typical_reps,
+        "backoff_kg": round(best_kg * 0.9, 1),
+        "strategy": strategy,
+        "text": T["action"].format(t=target_kg, tr=target_reps,
+                                   b=round(best_kg * 0.9, 1),
+                                   br=typical_reps + 4, s=strategy),
+    }
+
+
+def score(consistency_ratio, streak, shares, prs_count, vol_change):
+    """0-100. Consistencia 40 (vs. tu propio ritmo típico), racha 15
+    (llena a las 10 semanas), balance 25 (qué tan cerca de tercios
+    iguales empuje/jalón/pierna) y progreso 20 (récords + volumen)."""
+    c = 40 * max(0.0, min(1.0, consistency_ratio))
+    s = min(15.0, streak * 1.5)
+    if shares:
+        dev = sum(abs(shares.get(k, 0) - 1 / 3) for k in ("empuje", "jalón", "pierna"))
+        b = 25 * (1 - dev / (4 / 3))
+    else:
+        b = 0.0
+    p = min(20.0, 2.5 * prs_count + 5 + (max(-10.0, min(10.0, vol_change or 0)) * 0.5))
+    parts = {"consistencia": round(c), "racha": round(s),
+             "balance": round(b), "progreso": round(p)}
+    return {"total": round(c + s + b + p), "parts": parts}
+
+
+def analyze(workouts, templates=None, today=None, lang="es"):
+    today = today or date.today()
+    workouts = sorted(workouts, key=lambda w: w["start_time"])
+    sessions = []                       # (fecha, título, grupo, volumen)
+    ex = {}                             # clave -> {name, hist:[(f, kg, reps, [pesos])]}
+    muscle_sets = Counter()             # grupo (empuje/jalón/...) últimos 60 días
+    muscle_detail = Counter()
+    for w in workouts:
+        d = datetime.fromisoformat(w["start_time"].replace("Z", "+00:00")).date()
+        vol = 0.0
+        for e in w.get("exercises", []):
+            key = e.get("exercise_template_id") or e.get("title", "?")
+            best_kg, best_reps, ws = 0.0, 0, []
+            for s in e.get("sets", []):
+                kg, reps = s.get("weight_kg"), s.get("reps")
+                if kg and reps:
+                    vol += kg * reps
+                    ws.append(kg)
+                    if kg > best_kg:
+                        best_kg, best_reps = kg, reps
+                    elif kg == best_kg:
+                        best_reps = max(best_reps, reps)
+                if (today - d).days < 60 and templates is not None:
+                    mg = MUSCLE_GROUP.get(templates.get(e.get("exercise_template_id")))
+                    if mg:
+                        muscle_sets[mg] += 1
+                        muscle_detail[templates.get(e.get("exercise_template_id"))] += 1
+            if best_kg:
+                rec = ex.setdefault(key, {"name": e.get("title", "?"), "hist": []})
+                rec["name"] = e.get("title", rec["name"])  # nombre más reciente
+                rec["hist"].append((d, best_kg, best_reps, ws))
+        sessions.append((d, w["title"], classify(w["title"]), vol))
+
+    week_set = {d.isocalendar()[:2] for d, *_ in sessions}
+    streak, cursor = 0, today.isocalendar()[:2]
+    if cursor not in week_set:
+        y, wk = cursor
+        cursor = (date.fromisocalendar(y, wk, 1) - timedelta(days=7)).isocalendar()[:2]
+    while cursor in week_set:
+        streak += 1
+        y, wk = cursor
+        cursor = (date.fromisocalendar(y, wk, 1) - timedelta(days=7)).isocalendar()[:2]
+
+    last28 = [s for s in sessions if (today - s[0]).days < 28]
+    prev28 = [s for s in sessions if 28 <= (today - s[0]).days < 56]
+    vol_last = sum(s[3] for s in last28)
+    vol_prev = sum(s[3] for s in prev28)
+    vol_change = round((vol_last / vol_prev - 1) * 100, 1) if vol_prev else None
+    balance = Counter(s[2] for s in sessions
+                      if (today - s[0]).days < 60 and s[2] != "cardio")
+
+    # Ritmo típico del usuario: mediana de bloques de 28 días de su historia
+    blocks = Counter()
+    if sessions:
+        start = sessions[0][0]
+        for d, *_ in sessions:
+            blocks[(d - start).days // 28] += 1
+        counts = sorted(blocks.values())
+        typical28 = counts[len(counts) // 2] if counts else len(last28)
+    else:
+        typical28 = len(last28)
+    consistency_ratio = len(last28) / typical28 if typical28 else 1.0
+
+    plateaus = []
+    plat_by_key = {}
+    for key, rec in ex.items():
+        hist = rec["hist"]
+        if len(hist) < 6:
+            continue
+        best_ever = max(kg for _, kg, _, _ in hist)
+        d_best = max(d for d, kg, _, _ in hist if kg == best_ever)
+        since = [h for h in hist if h[0] > d_best]
+        days = (today - d_best).days
+        if len(since) >= 5 and days >= 45:
+            entry = {
+                "exercise": rec["name"], "best_kg": best_ever,
+                "best_date": str(d_best), "days_stuck": days,
+                "sessions_since": len(since), "total_sessions": len(hist),
+                "action": _plateau_action(hist, best_ever, days, lang),
+            }
+            plateaus.append(entry)
+            plat_by_key[key] = entry
+    plateaus.sort(key=lambda p: -p["sessions_since"])
+
+    # Ejercicios fantasma: fijos antes (>=8 sesiones) y ausentes >60 días
+    ghosts = []
+    for rec in ex.values():
+        hist = rec["hist"]
+        if len(hist) >= 8 and (today - hist[-1][0]).days > 60:
+            ghosts.append({"exercise": rec["name"], "sessions": len(hist),
+                           "last_date": str(hist[-1][0]),
+                           "best_kg": max(kg for _, kg, _, _ in hist)})
+    ghosts.sort(key=lambda g: -g["sessions"])
+
+    prs = []
+    for rec in ex.values():
+        hist = rec["hist"]
+        best_ever = max(kg for _, kg, _, _ in hist)
+        d_best = max(d for d, kg, _, _ in hist if kg == best_ever)
+        if (today - d_best).days <= 30 and len(hist) >= 3:
+            prs.append({"exercise": rec["name"], "best_kg": best_ever,
+                        "date": str(d_best), "first_kg": hist[0][1],
+                        "gain_kg": round(best_ever - hist[0][1], 1)})
+    prs.sort(key=lambda p: p["date"], reverse=True)
+
+    total_muscle = sum(muscle_sets.values())
+    shares_m = ({k: v / total_muscle for k, v in muscle_sets.items()}
+                if total_muscle else {})
+    tot_bal = sum(balance.values())
+    shares_r = ({k: v / tot_bal for k, v in balance.items()} if tot_bal else {})
+    sc = score(consistency_ratio, streak, shares_m or shares_r,
+               len(prs), vol_change)
+
+    pattern = defaultdict(Counter)
+    for d, title, *_ in sessions:
+        if (today - d).days < 70:
+            pattern[d.weekday()][title] += 1
+    tomorrow = today + timedelta(days=1)
+    nxt = pattern.get(tomorrow.weekday(), Counter()).most_common(1)
+    routine = nxt[0][0] if nxt and nxt[0][1] >= 2 else None
+
+    # Tarjeta de la siguiente sesión: ejercicios de la última vez que se
+    # hizo esa rutina, con peso objetivo calculado por ejercicio.
+    detail = []
+    if routine:
+        last_w = None
+        for w in workouts:
+            if w["title"] == routine:
+                last_w = w
+        if last_w:
+            for e in last_w.get("exercises", []):
+                key = e.get("exercise_template_id") or e.get("title", "?")
+                tops = []
+                for w2 in workouts:
+                    for e2 in w2.get("exercises", []):
+                        if (e2.get("exercise_template_id") or e2.get("title", "?")) == key:
+                            tk, tr = 0.0, 0
+                            for s in e2.get("sets", []):
+                                kg, rp = s.get("weight_kg"), s.get("reps")
+                                if kg and rp:
+                                    if kg > tk:
+                                        tk, tr = kg, rp
+                                    elif kg == tk:
+                                        tr = max(tr, rp)
+                            if tk:
+                                tops.append((tk, tr))
+                if not tops:
+                    continue
+                last_kg, last_reps = tops[-1]
+                prev = tops[-2] if len(tops) > 1 else None
+                plat = plat_by_key.get(key)
+                # El plan del estancamiento solo aplica si la última vez se
+                # entrenó cerca del récord; si no (otra rutina, regreso,
+                # registro ambiguo), manda la progresión normal.
+                if plat and last_kg >= 0.9 * plat["best_kg"]:
+                    t_kg, t_reps = plat["action"]["target_kg"], plat["action"]["target_reps"]
+                elif prev and last_kg == prev[0] and last_reps >= prev[1] + 2:
+                    t_kg = round(last_kg + _typical_step(ex[key]["hist"], last_kg), 1)
+                    t_reps = max(4, last_reps - 2)
+                else:
+                    t_kg, t_reps = last_kg, last_reps + 1
+                detail.append({"exercise": e.get("title", key),
+                               "last_kg": last_kg, "last_reps": last_reps,
+                               "target_kg": t_kg, "target_reps": t_reps})
+
+    # --- Veredicto narrativo (capa de lenguaje del coach) ---
+    T = TEXTS[lang]
+    findings = []
+    if plateaus:
+        p0 = plateaus[0]
+        findings.append(
+            T["f_plateau"].format(e=p0["exercise"], kg=p0["best_kg"],
+                                  d=p0["days_stuck"], n=p0["sessions_since"])
+            + p0["action"]["text"])
+    leg_share = (shares_m or shares_r).get("pierna", 0)
+    if leg_share and leg_share < 0.2:
+        findings.append(T["f_leg"].format(p=round(leg_share * 100)))
+    if vol_change is not None and vol_change <= -5:
+        findings.append(T["f_vol"].format(p=abs(vol_change)))
+    if ghosts:
+        g0 = ghosts[0]
+        findings.append(T["f_ghost"].format(n=len(ghosts), e=g0["exercise"],
+                                            d=g0["last_date"]))
+    if prs:
+        findings.append(T["f_prs"].format(n=len(prs), e=prs[0]["exercise"],
+                                          kg=prs[0]["best_kg"]))
+    verdict = (T["verdict_stuck"] if plateaus else T["verdict_clean"]).format(
+        s=sc["total"], w=streak, n=len(plateaus))
+
+    return {
+        "generated": str(today),
+        "total_workouts": len(sessions),
+        "weekly_streak": streak,
+        "workouts_last_28d": len(last28),
+        "workouts_prev_28d": len(prev28),
+        "volume_last_28d_kg": int(vol_last),
+        "volume_change_pct": vol_change,
+        "balance_last_60d": dict(balance),
+        "balance_muscle_60d": dict(muscle_sets),
+        "balance_muscle_detail": muscle_detail.most_common(8),
+        "plateaus": plateaus[:6],
+        "recent_prs": prs[:8],
+        "next_session": {"date": str(tomorrow), "routine": routine},
+        "next_session_detail": detail,
+        "ghost_exercises": ghosts[:5],
+        "score": sc,
+        "verdict": verdict,
+        "findings": findings,
+        "recent_10": [{"date": str(d), "title": t, "volume_kg": int(v)}
+                      for d, t, _, v in sessions[-10:][::-1]],
+    }
