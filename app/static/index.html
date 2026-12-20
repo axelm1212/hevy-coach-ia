@@ -136,6 +136,7 @@ const I18N = {
     balance:"60-day balance (sets by muscle group)", ghosts:"Ghost exercises",
     prs:"Recent PRs", recent:"Latest workouts", rest:"Rest day (your pattern)",
     last:"Last", target:"Target", workout:"Workout", volume:"Volume",
+    vsprev:"vs prev. 28 days",
     nones:"None detected.", analyzing:"Analyzing…",
     foot:"Built on the official Hevy API · Hevy Labs — AI and agents",
     consistency:"Consistency", streakp:"Streak", balancep:"Balance", progress:"Progress" },
@@ -150,6 +151,7 @@ const I18N = {
     balance:"Balance de 60 días (series por grupo muscular)", ghosts:"Ejercicios fantasma",
     prs:"Récords recientes", recent:"Últimos entrenamientos", rest:"Descanso (tu patrón)",
     last:"Última", target:"Objetivo", workout:"Rutina", volume:"Volumen",
+    vsprev:"vs 28 días previos",
     nones:"Ninguno detectado.", analyzing:"Analizando…",
     foot:"Hecho sobre la API oficial de Hevy · Hevy Labs — AI and agents",
     consistency:"Consistencia", streakp:"Racha", balancep:"Balance", progress:"Progreso" }
@@ -181,7 +183,7 @@ function render(d) {
   $("total").textContent = d.total_workouts;
   const ch = d.volume_change_pct;
   $("vol").innerHTML = d.volume_last_28d_kg.toLocaleString("en-US") + " kg" +
-    (ch === null ? "" : ` <span class="${ch >= 0 ? "up" : "down"}" style="font-size:18px"> (${ch >= 0 ? "+" : ""}${ch}%)</span>`);
+    (ch === null ? "" : `<span class="${ch >= 0 ? "up" : "down"}" style="display:block;font-size:15px;font-weight:600;margin-top:3px">${ch >= 0 ? "+" : ""}${ch}% ${I18N[LANG].vsprev}</span>`);
   $("freq").textContent = d.workouts_last_28d + " vs " + d.workouts_prev_28d;
   $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
   $("today").innerHTML = "<tr><th></th><th>" + I18N[LANG].last + "</th><th>" + I18N[LANG].target + "</th></tr>" +
