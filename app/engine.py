@@ -107,6 +107,11 @@ TEXTS = {
         "cap_ceiling_text": "Ya estás en el techo de tu equipo ({c} kg): aquí el progreso ya no es peso, es reps — trabaja a {c} kg buscando {tr} reps o cambia a una variante con más recorrido.",
         "cap_clamp": "Objetivo limitado por tu equipo (máx. {c} kg).",
         "f_caps": "{n} ejercicio(s) ya están en el techo de su equipo, como {e} ({c} kg): ahí el plan es reps y variantes, no más peso.",
+        "g_achieved": "Meta alcanzada 🎉 — súbela cuando quieras.",
+        "g_eta": "Vas en {p}% — a tu ritmo de los últimos 90 días (~{r} kg/semana) llegas en ~{w} semanas ({d}).",
+        "g_stalled": "Vas en {p}% — pero este ejercicio está estancado: primero hay que romper el estancamiento (ver el plan arriba) para retomar el camino.",
+        "g_noprog": "Vas en {p}% — sin avance en los últimos 90 días, así que no hay pronóstico honesto todavía.",
+        "g_long": "Vas en {p}% — a tu ritmo reciente es meta de largo plazo (más de un año), así que un pronóstico fino no sería honesto. Meta intermedia sugerida: {m} kg.",
     },
     "en": {
         "strat_long": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
@@ -122,6 +127,11 @@ TEXTS = {
         "cap_ceiling_text": "You're at your equipment ceiling ({c} kg): progress here is reps, not weight — work at {c} kg for {tr} reps or switch to a variation with more room.",
         "cap_clamp": "Target limited by your equipment (max {c} kg).",
         "f_caps": "{n} exercise(s) are already at their equipment ceiling, like {e} ({c} kg): the plan there is reps and variations, not more weight.",
+        "g_achieved": "Goal reached 🎉 — raise it whenever you want.",
+        "g_eta": "You're at {p}% — at your last-90-days pace (~{r} kg/week) you get there in ~{w} weeks ({d}).",
+        "g_stalled": "You're at {p}% — but this lift is stalled: break the plateau first (see the plan above) to get back on track.",
+        "g_noprog": "You're at {p}% — no progress in the last 90 days, so there's no honest ETA yet.",
+        "g_long": "You're at {p}% — at your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: {m} kg.",
     },
 }
 
@@ -193,7 +203,40 @@ def score(consistency_ratio, streak, shares, prs_count, vol_change):
     return {"total": round(c + s + b + p), "parts": parts}
 
 
-def analyze(workouts, templates=None, today=None, lang="es", caps=None):
+def _goal_report(hist, target, today, is_stalled, lang="es"):
+    """Estado de una meta de peso: % de avance y pronóstico desde el ritmo real."""
+    T = TEXTS[lang]
+    best = max(kg for _, kg, _, _ in hist)
+    pct = round(best / target * 100) if target else 0
+    base = {"target_kg": target, "best_kg": best, "pct": min(pct, 100)}
+    if best >= target:
+        return {**base, "status": "achieved", "eta_weeks": None,
+                "eta_date": None, "text": T["g_achieved"]}
+    d90 = today - timedelta(days=90)
+    past = [kg for d, kg, _, _ in hist if d <= d90]
+    best90 = max(past) if past else hist[0][1]
+    gain = best - best90
+    if is_stalled:
+        return {**base, "status": "stalled", "eta_weeks": None,
+                "eta_date": None, "text": T["g_stalled"].format(p=pct)}
+    if gain > 0:
+        rate = gain / 13.0
+        weeks = (target - best) / rate
+        if weeks > 52:
+            milestone = round((best + (target - best) * 0.25) * 2) / 2
+            return {**base, "status": "long_term", "eta_weeks": None,
+                    "eta_date": None,
+                    "text": T["g_long"].format(p=pct, m=milestone)}
+        eta = today + timedelta(weeks=weeks)
+        return {**base, "status": "on_track", "eta_weeks": round(weeks),
+                "eta_date": eta.isoformat(),
+                "text": T["g_eta"].format(p=pct, r=round(rate, 1),
+                                          w=round(weeks), d=eta.isoformat())}
+    return {**base, "status": "no_progress", "eta_weeks": None,
+            "eta_date": None, "text": T["g_noprog"].format(p=pct)}
+
+
+def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=None):
     today = today or date.today()
     workouts = sorted(workouts, key=lambda w: w["start_time"])
     sessions = []                       # (fecha, título, grupo, volumen)
@@ -399,6 +442,39 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None):
     verdict = (T["verdict_stuck"] if plateaus else T["verdict_clean"]).format(
         s=sc["total"], w=streak, n=len(plateaus))
 
+    # --- metas de peso, serie de progresión y actividad (v5) ---
+    stalled_names = {p["exercise"] for p in plateaus}
+    weight_goals = []
+    for gname, gtarget in (goals or {}).items():
+        merged = sorted((h for v in ex.values() if v["name"] == gname
+                         for h in v["hist"]))
+        if merged:
+            weight_goals.append({"exercise": gname, **_goal_report(
+                merged, float(gtarget), today,
+                gname in stalled_names, lang)})
+    weight_goals.sort(key=lambda g: -g["pct"])
+
+    top_ex = sorted((v for v in ex.values() if len(v["hist"]) >= 8),
+                    key=lambda v: -len(v["hist"]))[:3]
+    progress_series = []
+    for v in top_ex:
+        pts = [(d.isoformat(), kg) for d, kg, _, _ in v["hist"]]
+        if len(pts) > 48:
+            stepn = -(-len(pts) // 48)
+            sampled = pts[::stepn]
+            if sampled[-1] != pts[-1]:
+                sampled.append(pts[-1])
+            pts = sampled
+        progress_series.append({"exercise": v["name"], "points": pts})
+
+    act_counts = Counter()
+    for wk in workouts:
+        ds = str(wk.get("start_time", ""))[:10]
+        if ds:
+            act_counts[ds] += 1
+    cutoff = (today - timedelta(days=182)).isoformat()
+    activity = {d: c for d, c in sorted(act_counts.items()) if d >= cutoff}
+
     return {
         "generated": str(today),
         "total_workouts": len(sessions),
@@ -416,6 +492,9 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None):
         "next_session_detail": detail,
         "equipment_caps": {p["exercise"]: p["action"]["cap_kg"]
                            for p in plateaus if p["action"].get("capped")},
+        "weight_goals": weight_goals,
+        "progress_series": progress_series,
+        "activity": activity,
         "ghost_exercises": ghosts[:10],
         "score": sc,
         "verdict": verdict,
