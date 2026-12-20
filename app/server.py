@@ -8,17 +8,16 @@ Rutas:
                            La llave se usa una sola vez, no se guarda.
   GET  /auth/login      -> redirige al inicio de sesión OAuth de Hevy
                            (requiere HEVY_CLIENT_ID y HEVY_AUTH_URL).
-  GET  /auth/callback   -> recibe el código OAuth y lo intercambia por un
-                           token (requiere HEVY_CLIENT_SECRET y
-                           HEVY_TOKEN_URL). Las URL exactas de OAuth se
-                           copian del portal developers.hevy.com al crear
-                           la app; ver README.
+  GET  /auth/callback   -> recibe el código OAuth, lo intercambia por un
+                           token, descarga los entrenamientos con el token
+                           y devuelve la página con el reporte ya cargado
+                           (en inglés y español). El token no se guarda.
 """
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 from engine import analyze, fetch_templates, fetch_workouts
@@ -61,10 +60,73 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Location", f"{AUTH_URL}?{q}")
             self.end_headers()
         elif self.path.startswith("/auth/callback"):
-            self._send(200, json.dumps(
-                {"status": "callback recibido; intercambio de token en server.py"}))
+            self._oauth_callback()
         else:
             self._send(404, json.dumps({"error": "no encontrado"}))
+
+    def _oauth_error(self, msg):
+        page = ("<!DOCTYPE html><meta charset='utf-8'>"
+                "<body style='background:#000;color:#f5f5f5;font-family:sans-serif;"
+                "text-align:center;padding:60px 20px'>"
+                f"<h2>Hevy Coach IA</h2><p>{msg}</p>"
+                "<p><a style='color:#4ade80' href='/'>← Back / Volver</a></p>")
+        self._send(400, page, "text/html; charset=utf-8")
+
+    def _oauth_callback(self):
+        qs = parse_qs(urlparse(self.path).query)
+        if "error" in qs:
+            return self._oauth_error(
+                "Hevy authorization was not completed. / "
+                "La autorización de Hevy no se completó.")
+        code = (qs.get("code") or [""])[0]
+        if not code or not (CLIENT_ID and CLIENT_SECRET and TOKEN_URL):
+            return self._oauth_error(
+                "OAuth is not fully configured yet. / "
+                "OAuth aún no está configurado por completo.")
+        try:
+            body = urlencode({
+                "grant_type": "authorization_code", "code": code,
+                "redirect_uri": REDIRECT_URI, "client_id": CLIENT_ID,
+                "client_secret": CLIENT_SECRET}).encode()
+            req = Request(TOKEN_URL, data=body, headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Accept": "application/json"})
+            with urlopen(req, timeout=30) as r:
+                token = json.load(r).get("access_token", "")
+        except Exception:
+            token = ""
+        if not token:
+            return self._oauth_error(
+                "Could not exchange the authorization code. Try again. / "
+                "No se pudo intercambiar el código de autorización. Reintenta.")
+        workouts, bearer = None, False
+        for bearer in (False, True):
+            try:
+                workouts = fetch_workouts(token, bearer=bearer)
+                break
+            except Exception:
+                workouts = None
+        if workouts is None:
+            return self._oauth_error(
+                "Could not read your Hevy workouts with the authorized token. / "
+                "No se pudieron leer tus entrenamientos con el token autorizado.")
+        try:
+            ids = {e.get("exercise_template_id")
+                   for w in workouts for e in w.get("exercises", [])}
+            templates = fetch_templates(token, ids, bearer=bearer)
+        except Exception:
+            templates = None
+        reps = {}
+        for lg in ("en", "es"):
+            reps[lg] = analyze(workouts, templates, lang=lg)
+        blob = json.dumps(reps, ensure_ascii=False).replace("</", "<\\/")
+        html = (HERE / "static" / "index.html").read_text(encoding="utf-8")
+        inject = (f"<script>window.__OAUTH = {blob};</script>"
+                  "<script>window.addEventListener('DOMContentLoaded', function(){"
+                  " if (window.__OAUTH) { LAST_MODE = 'oauth';"
+                  " render(window.__OAUTH[LANG]); } });</script>")
+        self._send(200, html.replace("</body>", inject + "</body>"),
+                   "text/html; charset=utf-8")
 
     def do_POST(self):
         if self.path != "/api/analyze":

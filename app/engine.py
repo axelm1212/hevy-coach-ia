@@ -50,25 +50,29 @@ def classify(title):
     return "otro"
 
 
-def _get(path, api_key):
-    req = urllib.request.Request(f"{API}{path}",
-                                 headers={"api-key": api_key,
-                                          "Accept": "application/json"})
+def _get(path, api_key, bearer=False):
+    headers = {"Accept": "application/json"}
+    if bearer:
+        headers["Authorization"] = f"Bearer {api_key}"
+    else:
+        headers["api-key"] = api_key
+    req = urllib.request.Request(f"{API}{path}", headers=headers)
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 
-def fetch_workouts(api_key):
+def fetch_workouts(api_key, bearer=False):
     workouts, page = [], 1
     while True:
-        batch = _get(f"/workouts?page={page}&pageSize=10", api_key).get("workouts", [])
+        batch = _get(f"/workouts?page={page}&pageSize=10", api_key,
+                     bearer).get("workouts", [])
         workouts.extend(batch)
         if len(batch) < 10:
             return workouts
         page += 1
 
 
-def fetch_templates(api_key, extra_ids=()):
+def fetch_templates(api_key, extra_ids=(), bearer=False):
     """id de plantilla -> grupo muscular primario (para el balance real).
 
     El listado paginado no siempre incluye las plantillas personalizadas
@@ -76,7 +80,8 @@ def fetch_templates(api_key, extra_ids=()):
     """
     templates, page = {}, 1
     while True:
-        data = _get(f"/exercise_templates?page={page}&pageSize=100", api_key)
+        data = _get(f"/exercise_templates?page={page}&pageSize=100", api_key,
+                    bearer)
         for t in data.get("exercise_templates", []):
             templates[t["id"]] = t.get("primary_muscle_group")
         if page >= data.get("page_count", 1):
@@ -85,7 +90,7 @@ def fetch_templates(api_key, extra_ids=()):
     for tid in extra_ids:
         if tid and tid not in templates:
             try:
-                t = _get(f"/exercise_templates/{tid}", api_key)
+                t = _get(f"/exercise_templates/{tid}", api_key, bearer)
                 templates[tid] = t.get("primary_muscle_group")
             except Exception:
                 pass
