@@ -22,8 +22,8 @@
   .note { color:#6f6f6f; font-size:13px; margin-top:12px; line-height:1.5; }
   #err { color:#e5484d; margin-top:10px; font-size:14px; min-height:0; }
   #out { display:none; }
-  .hero { display:flex; gap:26px; align-items:flex-start; }
-  .scorebox { text-align:center; min-width:120px; flex:none; padding-top:2px; }
+  .hero { display:flex; gap:26px; align-items:center; }
+  .scorebox { text-align:center; min-width:120px; flex:none; }
   .scorebig { font-size:76px; font-weight:800; line-height:1; letter-spacing:-2px; }
   .scoreof { color:#8a8a8a; font-size:14px; margin-top:5px; }
   .parts { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
@@ -32,10 +32,14 @@
   @media (max-width:640px) {
     .hero { flex-direction:column; align-items:center; text-align:left; }
     .parts { grid-template-columns:repeat(2,1fr); }
+    td, th { font-size:13px; padding:7px 3px; }
+    .bar-name { width:88px; font-size:13px; }
+    .scorebig { font-size:64px; }
   }
   #verdict { font-size:18px; line-height:1.5; font-weight:600; }
-  #findings { margin-top:12px; }
-  #findings li { margin:8px 0 8px 18px; color:#cfcfcf; line-height:1.5; font-size:15px; }
+  #findings { margin-top:12px; padding-left:19px; }
+  #findings li { margin:8px 0; padding-left:2px; color:#cfcfcf; line-height:1.5; font-size:15px; }
+  #findings li::marker { color:#8a8a8a; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
   .grid .card { margin-bottom:0; }
   .big { font-size:30px; font-weight:800; letter-spacing:-.5px; }
