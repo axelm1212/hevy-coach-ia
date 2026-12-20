@@ -96,42 +96,42 @@ TEXTS = {
     "es": {
         "strat_long": "Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
         "strat_direct": "Sobrecarga directa: el peso ya está dominado a esas reps.",
-        "action": "Intenta {t} kg buscando {tr} reps sólidas. Si no sale, trabaja a {b} kg por {br} reps y reintenta en 2 semanas. {s}",
-        "f_plateau": "Tu mayor fuga de progreso es {e}: {kg} kg sin mejorar en {d} días ({n} sesiones). ",
+        "action": "Intenta {t} {u} buscando {tr} reps sólidas. Si no sale, trabaja a {b} {u} por {br} reps y reintenta en 2 semanas. {s}",
+        "f_plateau": "Tu mayor fuga de progreso es {e}: {kg} {u} sin mejorar en {d} días ({n} sesiones). ",
         "f_leg": "La pierna es solo el {p}% de tu trabajo reciente; con una sesión semanal fija, el balance y el volumen total se corrigen solos.",
         "f_vol": "El volumen cayó {p}% en 28 días con la misma cantidad de sesiones: no es constancia, es intensidad por sesión.",
-        "f_prs": "No todo es alerta: rompiste {n} récords en 30 días, el más reciente {e} con {kg} kg.",
+        "f_prs": "No todo es alerta: rompiste {n} récords en 30 días, el más reciente {e} con {kg} {u}.",
         "f_ghost": "Tienes {n} ejercicios fantasma que antes eran fijos y llevan más de 60 días sin aparecer, como {e} (última vez el {d}).",
         "verdict_stuck": "Score {s}/100. Constancia de {w} semanas seguidas, con {n} ejercicios estancados que ya tienen plan de ataque.",
         "verdict_clean": "Score {s}/100. Constancia de {w} semanas seguidas, sin estancamientos claros: a seguir empujando.",
-        "cap_ceiling_text": "Ya estás en el techo de tu equipo ({c} kg): aquí el progreso ya no es peso, es reps — trabaja a {c} kg buscando {tr} reps o cambia a una variante con más recorrido.",
-        "cap_clamp": "Objetivo limitado por tu equipo (máx. {c} kg).",
-        "f_caps": "{n} ejercicio(s) ya están en el techo de su equipo, como {e} ({c} kg): ahí el plan es reps y variantes, no más peso.",
+        "cap_ceiling_text": "Ya estás en el techo de tu equipo ({c} {u}): aquí el progreso ya no es peso, es reps — trabaja a {c} {u} buscando {tr} reps o cambia a una variante con más recorrido.",
+        "cap_clamp": "Objetivo limitado por tu equipo (máx. {c} {u}).",
+        "f_caps": "{n} ejercicio(s) ya están en el techo de su equipo, como {e} ({c} {u}): ahí el plan es reps y variantes, no más peso.",
         "g_achieved": "Meta alcanzada 🎉 — súbela cuando quieras.",
-        "g_eta": "Vas en {p}% — a tu ritmo de los últimos 90 días (~{r} kg/semana) llegas en ~{w} semanas ({d}).",
+        "g_eta": "Vas en {p}% — a tu ritmo de los últimos 90 días (~{r} {u}/semana) llegas en ~{w} semanas ({d}).",
         "g_stalled": "Vas en {p}% — pero este ejercicio está estancado: primero hay que romper el estancamiento (ver el plan arriba) para retomar el camino.",
         "g_noprog": "Vas en {p}% — sin avance en los últimos 90 días, así que no hay pronóstico honesto todavía.",
-        "g_long": "Vas en {p}% — a tu ritmo reciente es meta de largo plazo (más de un año), así que un pronóstico fino no sería honesto. Meta intermedia sugerida: {m} kg.",
+        "g_long": "Vas en {p}% — a tu ritmo reciente es meta de largo plazo (más de un año), así que un pronóstico fino no sería honesto. Meta intermedia sugerida: {m} {u}.",
     },
     "en": {
         "strat_long": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
         "strat_direct": "Direct overload: the weight is already mastered at those reps.",
-        "action": "Try {t} kg for {tr} solid reps. If it doesn't move, work at {b} kg for {br} reps and retry in 2 weeks. {s}",
-        "f_plateau": "Your biggest progress leak is {e}: {kg} kg unimproved for {d} days ({n} sessions). ",
+        "action": "Try {t} {u} for {tr} solid reps. If it doesn't move, work at {b} {u} for {br} reps and retry in 2 weeks. {s}",
+        "f_plateau": "Your biggest progress leak is {e}: {kg} {u} unimproved for {d} days ({n} sessions). ",
         "f_leg": "Legs are only {p}% of your recent work; one fixed leg session a week fixes the balance and the total volume on its own.",
         "f_vol": "Volume dropped {p}% in 28 days with the same number of sessions: it's not consistency, it's per-session intensity.",
-        "f_prs": "Not all alerts: you set {n} PRs in 30 days, the latest {e} at {kg} kg.",
+        "f_prs": "Not all alerts: you set {n} PRs in 30 days, the latest {e} at {kg} {u}.",
         "f_ghost": "You have {n} ghost exercises that used to be staples and haven't shown up in over 60 days, like {e} (last done {d}).",
         "verdict_stuck": "Score {s}/100. {w} straight weeks of consistency, with {n} stalled exercises that now have an attack plan.",
         "verdict_clean": "Score {s}/100. {w} straight weeks of consistency and no clear stalls: keep pushing.",
-        "cap_ceiling_text": "You're at your equipment ceiling ({c} kg): progress here is reps, not weight — work at {c} kg for {tr} reps or switch to a variation with more room.",
-        "cap_clamp": "Target limited by your equipment (max {c} kg).",
-        "f_caps": "{n} exercise(s) are already at their equipment ceiling, like {e} ({c} kg): the plan there is reps and variations, not more weight.",
+        "cap_ceiling_text": "You're at your equipment ceiling ({c} {u}): progress here is reps, not weight — work at {c} {u} for {tr} reps or switch to a variation with more room.",
+        "cap_clamp": "Target limited by your equipment (max {c} {u}).",
+        "f_caps": "{n} exercise(s) are already at their equipment ceiling, like {e} ({c} {u}): the plan there is reps and variations, not more weight.",
         "g_achieved": "Goal reached 🎉 — raise it whenever you want.",
-        "g_eta": "You're at {p}% — at your last-90-days pace (~{r} kg/week) you get there in ~{w} weeks ({d}).",
+        "g_eta": "You're at {p}% — at your last-90-days pace (~{r} {u}/week) you get there in ~{w} weeks ({d}).",
         "g_stalled": "You're at {p}% — but this lift is stalled: break the plateau first (see the plan above) to get back on track.",
         "g_noprog": "You're at {p}% — no progress in the last 90 days, so there's no honest ETA yet.",
-        "g_long": "You're at {p}% — at your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: {m} kg.",
+        "g_long": "You're at {p}% — at your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: {m} {u}.",
     },
 }
 
@@ -147,7 +147,12 @@ def _typical_step(hist, best_kg):
             else 1.0 if best_kg < 20 else 2.5)
 
 
-def _plateau_action(hist, best_kg, days_stuck, lang="es", cap=None):
+def _w(x, units):
+    """Convierte un peso en kg a la unidad de exhibición (los textos)."""
+    return round(x * 2.20462, 1) if units == "lb" else x
+
+
+def _plateau_action(hist, best_kg, days_stuck, lang="es", cap=None, units="kg"):
     """Acción numérica desde el historial del ejercicio.
 
     hist: [(fecha, mejor_kg, mejores_reps_a_ese_kg, [pesos de la sesión])]
@@ -161,22 +166,23 @@ def _plateau_action(hist, best_kg, days_stuck, lang="es", cap=None):
     target_kg = round(best_kg + step, 2)
     target_reps = max(4, typical_reps - 2)
     strategy = T["strat_long"] if days_stuck >= 180 else T["strat_direct"]
-    text = T["action"].format(t=target_kg, tr=target_reps,
-                              b=round(best_kg * 0.9, 1),
-                              br=typical_reps + 4, s=strategy)
+    text = T["action"].format(t=_w(target_kg, units), tr=target_reps,
+                              b=_w(round(best_kg * 0.9, 1), units),
+                              br=typical_reps + 4, s=strategy, u=units)
     capped = False
     if cap and target_kg > cap:
         capped = True
         if best_kg >= cap:
             target_kg, target_reps = cap, typical_reps + 4
-            strategy = T["cap_ceiling_text"].format(c=cap, tr=target_reps)
+            strategy = T["cap_ceiling_text"].format(c=_w(cap, units),
+                                                    tr=target_reps, u=units)
             text = strategy
         else:
             target_kg = cap
-            text = (T["action"].format(t=target_kg, tr=target_reps,
-                                        b=round(best_kg * 0.9, 1),
-                                        br=typical_reps + 4, s=strategy)
-                    + " " + T["cap_clamp"].format(c=cap))
+            text = (T["action"].format(t=_w(target_kg, units), tr=target_reps,
+                                        b=_w(round(best_kg * 0.9, 1), units),
+                                        br=typical_reps + 4, s=strategy, u=units)
+                    + " " + T["cap_clamp"].format(c=_w(cap, units), u=units))
     return {
         "target_kg": target_kg, "target_reps": target_reps,
         "typical_reps_at_best": typical_reps,
@@ -203,7 +209,7 @@ def score(consistency_ratio, streak, shares, prs_count, vol_change):
     return {"total": round(c + s + b + p), "parts": parts}
 
 
-def _goal_report(hist, target, today, is_stalled, lang="es"):
+def _goal_report(hist, target, today, is_stalled, lang="es", units="kg"):
     """Estado de una meta de peso: % de avance y pronóstico desde el ritmo real."""
     T = TEXTS[lang]
     best = max(kg for _, kg, _, _ in hist)
@@ -226,17 +232,20 @@ def _goal_report(hist, target, today, is_stalled, lang="es"):
             milestone = round((best + (target - best) * 0.25) * 2) / 2
             return {**base, "status": "long_term", "eta_weeks": None,
                     "eta_date": None,
-                    "text": T["g_long"].format(p=pct, m=milestone)}
+                    "text": T["g_long"].format(p=pct, m=_w(milestone, units),
+                                               u=units)}
         eta = today + timedelta(weeks=weeks)
         return {**base, "status": "on_track", "eta_weeks": round(weeks),
                 "eta_date": eta.isoformat(),
-                "text": T["g_eta"].format(p=pct, r=round(rate, 1),
-                                          w=round(weeks), d=eta.isoformat())}
+                "text": T["g_eta"].format(p=pct, r=_w(round(rate, 1), units),
+                                          w=round(weeks), d=eta.isoformat(),
+                                          u=units)}
     return {**base, "status": "no_progress", "eta_weeks": None,
             "eta_date": None, "text": T["g_noprog"].format(p=pct)}
 
 
 def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=None):
+    units = "lb" if lang == "en" else "kg"  # la unidad sigue al idioma
     today = today or date.today()
     workouts = sorted(workouts, key=lambda w: w["start_time"])
     sessions = []                       # (fecha, título, grupo, volumen)
@@ -315,7 +324,7 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=No
                 "best_date": str(d_best), "days_stuck": days,
                 "sessions_since": len(since), "total_sessions": len(hist),
                 "action": _plateau_action(hist, best_ever, days, lang,
-                                          (caps or {}).get(rec["name"])),
+                                          (caps or {}).get(rec["name"]), units),
             }
             plateaus.append(entry)
             plat_by_key[key] = entry
@@ -418,8 +427,9 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=No
     if plateaus:
         p0 = plateaus[0]
         findings.append(
-            T["f_plateau"].format(e=p0["exercise"], kg=p0["best_kg"],
-                                  d=p0["days_stuck"], n=p0["sessions_since"])
+            T["f_plateau"].format(e=p0["exercise"], kg=_w(p0["best_kg"], units),
+                                  d=p0["days_stuck"], n=p0["sessions_since"],
+                                  u=units)
             + p0["action"]["text"])
     leg_share = (shares_m or shares_r).get("pierna", 0)
     if leg_share and leg_share < 0.2:
@@ -431,14 +441,16 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=No
     if at_ceiling:
         c0 = at_ceiling[0]
         findings.append(T["f_caps"].format(n=len(at_ceiling), e=c0["exercise"],
-                                           c=c0["action"]["cap_kg"]))
+                                           c=_w(c0["action"]["cap_kg"], units),
+                                           u=units))
     if ghosts:
         g0 = ghosts[0]
         findings.append(T["f_ghost"].format(n=len(ghosts), e=g0["exercise"],
                                             d=g0["last_date"]))
     if prs:
         findings.append(T["f_prs"].format(n=len(prs), e=prs[0]["exercise"],
-                                          kg=prs[0]["best_kg"]))
+                                          kg=_w(prs[0]["best_kg"], units),
+                                          u=units))
     verdict = (T["verdict_stuck"] if plateaus else T["verdict_clean"]).format(
         s=sc["total"], w=streak, n=len(plateaus))
 
@@ -451,7 +463,7 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=No
         if merged:
             weight_goals.append({"exercise": gname, **_goal_report(
                 merged, float(gtarget), today,
-                gname in stalled_names, lang)})
+                gname in stalled_names, lang, units)})
     weight_goals.sort(key=lambda g: -g["pct"])
 
     top_ex = sorted((v for v in ex.values() if len(v["hist"]) >= 8),
@@ -477,6 +489,7 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=No
 
     return {
         "generated": str(today),
+        "units": units,
         "total_workouts": len(sessions),
         "weekly_streak": streak,
         "workouts_last_28d": len(last28),

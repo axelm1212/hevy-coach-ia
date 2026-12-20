@@ -42,7 +42,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.startswith("/api/demo"):
-            demo = HERE / "demo_report.json"
+            demo = HERE / ("demo_report_es.json" if "lang=es" in self.path
+                           else "demo_report.json")
             if demo.exists():
                 self._send(200, demo.read_bytes())
             else:
@@ -77,6 +78,26 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(400, json.dumps({"error": "falta la llave de API"}))
                 return
             lang = payload.get("lang") if payload.get("lang") in ("es", "en") else "en"
+            caps = None
+            if isinstance(payload.get("caps"), dict):
+                caps = {}
+                for k, v in payload["caps"].items():
+                    try:
+                        fv = float(v)
+                    except (TypeError, ValueError):
+                        continue
+                    if fv > 0:
+                        caps[str(k)] = fv
+            goals = None
+            if isinstance(payload.get("goals"), dict):
+                goals = {}
+                for k, v in payload["goals"].items():
+                    try:
+                        fv = float(v)
+                    except (TypeError, ValueError):
+                        continue
+                    if fv > 0:
+                        goals[str(k)] = fv
             workouts = fetch_workouts(api_key)
             try:
                 ids = {e.get("exercise_template_id")
@@ -84,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
                 templates = fetch_templates(api_key, ids)
             except Exception:
                 templates = None
-            report = analyze(workouts, templates, lang=lang)
+            report = analyze(workouts, templates, lang=lang, caps=caps, goals=goals)
             self._send(200, json.dumps(report, ensure_ascii=False))
         except Exception as e:  # llave inválida, red, etc.
             self._send(502, json.dumps({"error": f"No se pudo leer Hevy: {e}"}))

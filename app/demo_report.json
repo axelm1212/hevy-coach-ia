@@ -1,5 +1,6 @@
 {
   "generated": "2026-12-20",
+  "units": "lb",
   "total_workouts": 215,
   "weekly_streak": 51,
   "workouts_last_28d": 13,
@@ -64,7 +65,7 @@
         "typical_reps_at_best": 8,
         "backoff_kg": 34.2,
         "strategy": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
-        "text": "Try 40.0 kg for 6 solid reps. If it doesn't move, work at 34.2 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
+        "text": "Try 88.2 lb for 6 solid reps. If it doesn't move, work at 75.4 lb for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
         "capped": false,
         "cap_kg": null
       }
@@ -82,7 +83,7 @@
         "typical_reps_at_best": 8,
         "backoff_kg": 15.4,
         "strategy": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
-        "text": "Try 19.1 kg for 6 solid reps. If it doesn't move, work at 15.4 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
+        "text": "Try 42.1 lb for 6 solid reps. If it doesn't move, work at 34.0 lb for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
         "capped": false,
         "cap_kg": null
       }
@@ -99,8 +100,8 @@
         "target_reps": 12,
         "typical_reps_at_best": 8,
         "backoff_kg": 40.5,
-        "strategy": "You're at your equipment ceiling (45 kg): progress here is reps, not weight — work at 45 kg for 12 reps or switch to a variation with more room.",
-        "text": "You're at your equipment ceiling (45 kg): progress here is reps, not weight — work at 45 kg for 12 reps or switch to a variation with more room.",
+        "strategy": "You're at your equipment ceiling (99.2 lb): progress here is reps, not weight — work at 99.2 lb for 12 reps or switch to a variation with more room.",
+        "text": "You're at your equipment ceiling (99.2 lb): progress here is reps, not weight — work at 99.2 lb for 12 reps or switch to a variation with more room.",
         "capped": true,
         "cap_kg": 45
       }
@@ -117,8 +118,8 @@
         "target_reps": 7,
         "typical_reps_at_best": 3,
         "backoff_kg": 99.0,
-        "strategy": "You're at your equipment ceiling (110 kg): progress here is reps, not weight — work at 110 kg for 7 reps or switch to a variation with more room.",
-        "text": "You're at your equipment ceiling (110 kg): progress here is reps, not weight — work at 110 kg for 7 reps or switch to a variation with more room.",
+        "strategy": "You're at your equipment ceiling (242.5 lb): progress here is reps, not weight — work at 242.5 lb for 7 reps or switch to a variation with more room.",
+        "text": "You're at your equipment ceiling (242.5 lb): progress here is reps, not weight — work at 242.5 lb for 7 reps or switch to a variation with more room.",
         "capped": true,
         "cap_kg": 110
       }
@@ -136,7 +137,7 @@
         "typical_reps_at_best": 10,
         "backoff_kg": 56.7,
         "strategy": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
-        "text": "Try 65 kg for 8 solid reps. If it doesn't move, work at 56.7 kg for 14 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record. Target limited by your equipment (max 65 kg).",
+        "text": "Try 143.3 lb for 8 solid reps. If it doesn't move, work at 125.0 lb for 14 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record. Target limited by your equipment (max 143.3 lb).",
         "capped": true,
         "cap_kg": 65
       }
@@ -154,7 +155,7 @@
         "typical_reps_at_best": 6,
         "backoff_kg": 54.0,
         "strategy": "Direct overload: the weight is already mastered at those reps.",
-        "text": "Try 62.0 kg for 4 solid reps. If it doesn't move, work at 54.0 kg for 10 reps and retry in 2 weeks. Direct overload: the weight is already mastered at those reps.",
+        "text": "Try 136.7 lb for 4 solid reps. If it doesn't move, work at 119.0 lb for 10 reps and retry in 2 weeks. Direct overload: the weight is already mastered at those reps.",
         "capped": false,
         "cap_kg": null
       }
@@ -302,7 +303,7 @@
       "status": "long_term",
       "eta_weeks": null,
       "eta_date": null,
-      "text": "You're at 83% — at your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: 105.0 kg."
+      "text": "You're at 83% — at your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: 231.5 lb."
     }
   ],
   "progress_series": [
@@ -1038,11 +1039,11 @@
   },
   "verdict": "Score 78/100. 51 straight weeks of consistency, with 11 stalled exercises that now have an attack plan.",
   "findings": [
-    "Your biggest progress leak is Extensión de tríceps por encima de la cabeza (cable): 38 kg unimproved for 339 days (30 sessions). Try 40.0 kg for 6 solid reps. If it doesn't move, work at 34.2 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
+    "Your biggest progress leak is Extensión de tríceps por encima de la cabeza (cable): 83.8 lb unimproved for 339 days (30 sessions). Try 88.2 lb for 6 solid reps. If it doesn't move, work at 75.4 lb for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
     "Legs are only 6% of your recent work; one fixed leg session a week fixes the balance and the total volume on its own.",
-    "2 exercise(s) are already at their equipment ceiling, like Jalón de Tríceps en Polea (45 kg): the plan there is reps and variations, not more weight.",
+    "2 exercise(s) are already at their equipment ceiling, like Jalón de Tríceps en Polea (99.2 lb): the plan there is reps and variations, not more weight.",
     "You have 7 ghost exercises that used to be staples and haven't shown up in over 60 days, like Curl Martillo (Mancuerna) (last done 2026-06-30).",
-    "Not all alerts: you set 14 PRs in 30 days, the latest Remo Sentado con Agarre en V (Cable) at 73 kg."
+    "Not all alerts: you set 14 PRs in 30 days, the latest Remo Sentado con Agarre en V (Cable) at 160.9 lb."
   ],
   "recent_10": [
     {

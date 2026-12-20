@@ -1,0 +1,1102 @@
+{
+  "generated": "2026-12-20",
+  "units": "kg",
+  "total_workouts": 215,
+  "weekly_streak": 51,
+  "workouts_last_28d": 13,
+  "workouts_prev_28d": 12,
+  "volume_last_28d_kg": 148010,
+  "volume_change_pct": -2.1,
+  "balance_last_60d": {
+    "empuje": 14,
+    "jalón": 9,
+    "pierna": 2
+  },
+  "balance_muscle_60d": {
+    "empuje": 379,
+    "jalón": 188,
+    "pierna": 33
+  },
+  "balance_muscle_detail": [
+    [
+      "chest",
+      241
+    ],
+    [
+      "triceps",
+      81
+    ],
+    [
+      "lats",
+      78
+    ],
+    [
+      "biceps",
+      58
+    ],
+    [
+      "shoulders",
+      57
+    ],
+    [
+      "upper_back",
+      42
+    ],
+    [
+      "quadriceps",
+      14
+    ],
+    [
+      "forearms",
+      8
+    ]
+  ],
+  "plateaus": [
+    {
+      "exercise": "Extensión de tríceps por encima de la cabeza (cable)",
+      "best_kg": 38,
+      "best_date": "2026-01-15",
+      "days_stuck": 339,
+      "sessions_since": 30,
+      "total_sessions": 33,
+      "action": {
+        "target_kg": 40.0,
+        "target_reps": 6,
+        "typical_reps_at_best": 8,
+        "backoff_kg": 34.2,
+        "strategy": "Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
+        "text": "Intenta 40.0 kg buscando 6 reps sólidas. Si no sale, trabaja a 34.2 kg por 12 reps y reintenta en 2 semanas. Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
+        "capped": false,
+        "cap_kg": null
+      }
+    },
+    {
+      "exercise": "Extensión de Tríceps a un Brazo (Cable)",
+      "best_kg": 17.1,
+      "best_date": "2026-06-22",
+      "days_stuck": 181,
+      "sessions_since": 28,
+      "total_sessions": 59,
+      "action": {
+        "target_kg": 19.1,
+        "target_reps": 6,
+        "typical_reps_at_best": 8,
+        "backoff_kg": 15.4,
+        "strategy": "Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
+        "text": "Intenta 19.1 kg buscando 6 reps sólidas. Si no sale, trabaja a 15.4 kg por 12 reps y reintenta en 2 semanas. Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
+        "capped": false,
+        "cap_kg": null
+      }
+    },
+    {
+      "exercise": "Jalón de Tríceps en Polea",
+      "best_kg": 45,
+      "best_date": "2026-08-24",
+      "days_stuck": 118,
+      "sessions_since": 20,
+      "total_sessions": 76,
+      "action": {
+        "target_kg": 45,
+        "target_reps": 12,
+        "typical_reps_at_best": 8,
+        "backoff_kg": 40.5,
+        "strategy": "Ya estás en el techo de tu equipo (45 kg): aquí el progreso ya no es peso, es reps — trabaja a 45 kg buscando 12 reps o cambia a una variante con más recorrido.",
+        "text": "Ya estás en el techo de tu equipo (45 kg): aquí el progreso ya no es peso, es reps — trabaja a 45 kg buscando 12 reps o cambia a una variante con más recorrido.",
+        "capped": true,
+        "cap_kg": 45
+      }
+    },
+    {
+      "exercise": "Press de Banca en Declive (Máquina)",
+      "best_kg": 110,
+      "best_date": "2026-10-08",
+      "days_stuck": 73,
+      "sessions_since": 15,
+      "total_sessions": 90,
+      "action": {
+        "target_kg": 110,
+        "target_reps": 7,
+        "typical_reps_at_best": 3,
+        "backoff_kg": 99.0,
+        "strategy": "Ya estás en el techo de tu equipo (110 kg): aquí el progreso ya no es peso, es reps — trabaja a 110 kg buscando 7 reps o cambia a una variante con más recorrido.",
+        "text": "Ya estás en el techo de tu equipo (110 kg): aquí el progreso ya no es peso, es reps — trabaja a 110 kg buscando 7 reps o cambia a una variante con más recorrido.",
+        "capped": true,
+        "cap_kg": 110
+      }
+    },
+    {
+      "exercise": "Extensión de Pierna",
+      "best_kg": 63,
+      "best_date": "2026-04-08",
+      "days_stuck": 256,
+      "sessions_since": 15,
+      "total_sessions": 23,
+      "action": {
+        "target_kg": 65,
+        "target_reps": 8,
+        "typical_reps_at_best": 10,
+        "backoff_kg": 56.7,
+        "strategy": "Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
+        "text": "Intenta 65 kg buscando 8 reps sólidas. Si no sale, trabaja a 56.7 kg por 14 reps y reintenta en 2 semanas. Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord. Objetivo limitado por tu equipo (máx. 65 kg).",
+        "capped": true,
+        "cap_kg": 65
+      }
+    },
+    {
+      "exercise": "Press de Hombros (Mancuerna)",
+      "best_kg": 60,
+      "best_date": "2026-11-03",
+      "days_stuck": 47,
+      "sessions_since": 9,
+      "total_sessions": 89,
+      "action": {
+        "target_kg": 62.0,
+        "target_reps": 4,
+        "typical_reps_at_best": 6,
+        "backoff_kg": 54.0,
+        "strategy": "Sobrecarga directa: el peso ya está dominado a esas reps.",
+        "text": "Intenta 62.0 kg buscando 4 reps sólidas. Si no sale, trabaja a 54.0 kg por 10 reps y reintenta en 2 semanas. Sobrecarga directa: el peso ya está dominado a esas reps.",
+        "capped": false,
+        "cap_kg": null
+      }
+    }
+  ],
+  "recent_prs": [
+    {
+      "exercise": "Remo Sentado con Agarre en V (Cable)",
+      "best_kg": 73,
+      "date": "2026-12-19",
+      "first_kg": 52,
+      "gain_kg": 21
+    },
+    {
+      "exercise": "Dominada (Asistida)",
+      "best_kg": 45,
+      "date": "2026-12-19",
+      "first_kg": 45,
+      "gain_kg": 0
+    },
+    {
+      "exercise": "Curl predicador (mancuerna)",
+      "best_kg": 22,
+      "date": "2026-12-19",
+      "first_kg": 20,
+      "gain_kg": 2
+    },
+    {
+      "exercise": "Aperturas (Máquina)",
+      "best_kg": 134,
+      "date": "2026-12-17",
+      "first_kg": 86,
+      "gain_kg": 48
+    },
+    {
+      "exercise": "Jalón al Pecho (Cable)",
+      "best_kg": 79,
+      "date": "2026-12-15",
+      "first_kg": 52,
+      "gain_kg": 27
+    },
+    {
+      "exercise": "Jalón al Pecho a Un Brazo",
+      "best_kg": 32,
+      "date": "2026-12-15",
+      "first_kg": 25,
+      "gain_kg": 7
+    },
+    {
+      "exercise": "Press de Banca (Barra)",
+      "best_kg": 80,
+      "date": "2026-12-10",
+      "first_kg": 50,
+      "gain_kg": 30
+    },
+    {
+      "exercise": "Máquina para Fondos Sentado",
+      "best_kg": 107,
+      "date": "2026-12-10",
+      "first_kg": 59,
+      "gain_kg": 48
+    }
+  ],
+  "next_session": {
+    "date": "2026-12-21",
+    "routine": "P/T/H (V.1)"
+  },
+  "next_session_detail": [
+    {
+      "exercise": "Press de Banca Inclinado (Barra)",
+      "last_kg": 95,
+      "last_reps": 4,
+      "target_kg": 95,
+      "target_reps": 5,
+      "capped": false,
+      "cap_kg": null
+    },
+    {
+      "exercise": "Aperturas (Máquina)",
+      "last_kg": 134,
+      "last_reps": 10,
+      "target_kg": 136,
+      "target_reps": 8,
+      "capped": true,
+      "cap_kg": 136
+    },
+    {
+      "exercise": "Press de Banca en Declive (Máquina)",
+      "last_kg": 100,
+      "last_reps": 5,
+      "target_kg": 110,
+      "target_reps": 7,
+      "capped": false,
+      "cap_kg": null
+    },
+    {
+      "exercise": "Jalón de Tríceps en Polea",
+      "last_kg": 37.5,
+      "last_reps": 14,
+      "target_kg": 39.5,
+      "target_reps": 12,
+      "capped": false,
+      "cap_kg": null
+    },
+    {
+      "exercise": "Extensión de Tríceps a un Brazo (Cable)",
+      "last_kg": 12.5,
+      "last_reps": 20,
+      "target_kg": 14.5,
+      "target_reps": 18,
+      "capped": false,
+      "cap_kg": null
+    },
+    {
+      "exercise": "Press de Hombros (Mancuerna)",
+      "last_kg": 30,
+      "last_reps": 10,
+      "target_kg": 30,
+      "target_reps": 11,
+      "capped": false,
+      "cap_kg": null
+    }
+  ],
+  "equipment_caps": {
+    "Jalón de Tríceps en Polea": 45,
+    "Press de Banca en Declive (Máquina)": 110,
+    "Extensión de Pierna": 65
+  },
+  "weight_goals": [
+    {
+      "exercise": "Remo Sentado con Agarre en V (Cable)",
+      "target_kg": 80.0,
+      "best_kg": 73,
+      "pct": 91,
+      "status": "no_progress",
+      "eta_weeks": null,
+      "eta_date": null,
+      "text": "Vas en 91% — sin avance en los últimos 90 días, así que no hay pronóstico honesto todavía."
+    },
+    {
+      "exercise": "Press de Banca Inclinado (Barra)",
+      "target_kg": 120.0,
+      "best_kg": 100,
+      "pct": 83,
+      "status": "long_term",
+      "eta_weeks": null,
+      "eta_date": null,
+      "text": "Vas en 83% — a tu ritmo reciente es meta de largo plazo (más de un año), así que un pronóstico fino no sería honesto. Meta intermedia sugerida: 105.0 kg."
+    }
+  ],
+  "progress_series": [
+    {
+      "exercise": "Press de Banca Inclinado (Barra)",
+      "points": [
+        [
+          "2026-01-05",
+          70
+        ],
+        [
+          "2026-01-15",
+          70
+        ],
+        [
+          "2026-01-27",
+          70
+        ],
+        [
+          "2026-02-02",
+          78
+        ],
+        [
+          "2026-02-13",
+          75
+        ],
+        [
+          "2026-02-18",
+          75
+        ],
+        [
+          "2026-02-25",
+          75
+        ],
+        [
+          "2026-03-03",
+          75
+        ],
+        [
+          "2026-03-05",
+          75
+        ],
+        [
+          "2026-03-12",
+          75
+        ],
+        [
+          "2026-03-19",
+          75
+        ],
+        [
+          "2026-03-26",
+          75
+        ],
+        [
+          "2026-04-03",
+          70
+        ],
+        [
+          "2026-04-09",
+          75
+        ],
+        [
+          "2026-04-16",
+          80
+        ],
+        [
+          "2026-04-22",
+          80
+        ],
+        [
+          "2026-04-30",
+          80
+        ],
+        [
+          "2026-05-06",
+          80
+        ],
+        [
+          "2026-05-14",
+          80
+        ],
+        [
+          "2026-05-20",
+          80
+        ],
+        [
+          "2026-06-01",
+          80
+        ],
+        [
+          "2026-06-08",
+          80
+        ],
+        [
+          "2026-06-15",
+          80
+        ],
+        [
+          "2026-06-22",
+          80
+        ],
+        [
+          "2026-06-29",
+          80
+        ],
+        [
+          "2026-07-06",
+          80
+        ],
+        [
+          "2026-07-13",
+          80
+        ],
+        [
+          "2026-07-20",
+          80
+        ],
+        [
+          "2026-07-27",
+          80
+        ],
+        [
+          "2026-08-03",
+          80
+        ],
+        [
+          "2026-08-10",
+          80
+        ],
+        [
+          "2026-08-17",
+          80
+        ],
+        [
+          "2026-08-24",
+          80
+        ],
+        [
+          "2026-08-31",
+          80
+        ],
+        [
+          "2026-09-07",
+          98
+        ],
+        [
+          "2026-09-14",
+          90
+        ],
+        [
+          "2026-09-21",
+          95
+        ],
+        [
+          "2026-10-03",
+          90
+        ],
+        [
+          "2026-10-08",
+          90
+        ],
+        [
+          "2026-10-15",
+          90
+        ],
+        [
+          "2026-10-22",
+          80
+        ],
+        [
+          "2026-10-29",
+          90
+        ],
+        [
+          "2026-11-05",
+          90
+        ],
+        [
+          "2026-11-12",
+          95
+        ],
+        [
+          "2026-11-30",
+          80
+        ],
+        [
+          "2026-12-07",
+          95
+        ],
+        [
+          "2026-12-17",
+          95
+        ]
+      ]
+    },
+    {
+      "exercise": "Press de Banca en Declive (Máquina)",
+      "points": [
+        [
+          "2026-01-02",
+          40
+        ],
+        [
+          "2026-01-08",
+          40
+        ],
+        [
+          "2026-01-15",
+          45
+        ],
+        [
+          "2026-01-23",
+          60
+        ],
+        [
+          "2026-01-30",
+          60
+        ],
+        [
+          "2026-02-06",
+          60
+        ],
+        [
+          "2026-02-13",
+          60
+        ],
+        [
+          "2026-02-18",
+          70
+        ],
+        [
+          "2026-02-25",
+          70
+        ],
+        [
+          "2026-03-03",
+          80
+        ],
+        [
+          "2026-03-10",
+          70
+        ],
+        [
+          "2026-03-16",
+          70
+        ],
+        [
+          "2026-03-24",
+          80
+        ],
+        [
+          "2026-03-30",
+          80
+        ],
+        [
+          "2026-04-09",
+          70
+        ],
+        [
+          "2026-04-16",
+          80
+        ],
+        [
+          "2026-04-22",
+          80
+        ],
+        [
+          "2026-04-30",
+          80
+        ],
+        [
+          "2026-05-06",
+          80
+        ],
+        [
+          "2026-05-14",
+          80
+        ],
+        [
+          "2026-05-20",
+          80
+        ],
+        [
+          "2026-06-01",
+          80
+        ],
+        [
+          "2026-06-08",
+          80
+        ],
+        [
+          "2026-06-15",
+          80
+        ],
+        [
+          "2026-06-22",
+          89
+        ],
+        [
+          "2026-06-29",
+          80
+        ],
+        [
+          "2026-07-06",
+          80
+        ],
+        [
+          "2026-07-13",
+          80
+        ],
+        [
+          "2026-07-20",
+          80
+        ],
+        [
+          "2026-07-27",
+          80
+        ],
+        [
+          "2026-08-03",
+          80
+        ],
+        [
+          "2026-08-10",
+          80
+        ],
+        [
+          "2026-08-24",
+          80
+        ],
+        [
+          "2026-09-03",
+          80
+        ],
+        [
+          "2026-09-10",
+          90
+        ],
+        [
+          "2026-09-17",
+          100
+        ],
+        [
+          "2026-10-03",
+          100
+        ],
+        [
+          "2026-10-08",
+          110
+        ],
+        [
+          "2026-10-15",
+          100
+        ],
+        [
+          "2026-10-26",
+          80
+        ],
+        [
+          "2026-11-03",
+          100
+        ],
+        [
+          "2026-11-09",
+          80
+        ],
+        [
+          "2026-11-17",
+          100
+        ],
+        [
+          "2026-12-03",
+          100
+        ],
+        [
+          "2026-12-10",
+          100
+        ],
+        [
+          "2026-12-14",
+          100
+        ]
+      ]
+    },
+    {
+      "exercise": "Aperturas (Máquina)",
+      "points": [
+        [
+          "2026-01-05",
+          86
+        ],
+        [
+          "2026-01-15",
+          86
+        ],
+        [
+          "2026-01-23",
+          86
+        ],
+        [
+          "2026-01-30",
+          86
+        ],
+        [
+          "2026-02-06",
+          86
+        ],
+        [
+          "2026-02-13",
+          93
+        ],
+        [
+          "2026-02-18",
+          100
+        ],
+        [
+          "2026-02-27",
+          100
+        ],
+        [
+          "2026-03-05",
+          100
+        ],
+        [
+          "2026-03-12",
+          107
+        ],
+        [
+          "2026-03-19",
+          107
+        ],
+        [
+          "2026-03-26",
+          113
+        ],
+        [
+          "2026-04-03",
+          107
+        ],
+        [
+          "2026-04-09",
+          107
+        ],
+        [
+          "2026-04-16",
+          119
+        ],
+        [
+          "2026-04-22",
+          113
+        ],
+        [
+          "2026-04-30",
+          107
+        ],
+        [
+          "2026-05-06",
+          113
+        ],
+        [
+          "2026-05-14",
+          113
+        ],
+        [
+          "2026-05-20",
+          113
+        ],
+        [
+          "2026-06-01",
+          120
+        ],
+        [
+          "2026-06-08",
+          107
+        ],
+        [
+          "2026-06-18",
+          113
+        ],
+        [
+          "2026-06-25",
+          120
+        ],
+        [
+          "2026-07-02",
+          134
+        ],
+        [
+          "2026-07-09",
+          134
+        ],
+        [
+          "2026-07-16",
+          134
+        ],
+        [
+          "2026-07-24",
+          134
+        ],
+        [
+          "2026-07-30",
+          134
+        ],
+        [
+          "2026-08-06",
+          134
+        ],
+        [
+          "2026-08-13",
+          134
+        ],
+        [
+          "2026-08-20",
+          134
+        ],
+        [
+          "2026-08-31",
+          134
+        ],
+        [
+          "2026-09-07",
+          134
+        ],
+        [
+          "2026-09-14",
+          134
+        ],
+        [
+          "2026-09-21",
+          134
+        ],
+        [
+          "2026-10-05",
+          134
+        ],
+        [
+          "2026-10-15",
+          134
+        ],
+        [
+          "2026-10-22",
+          134
+        ],
+        [
+          "2026-10-29",
+          134
+        ],
+        [
+          "2026-11-05",
+          134
+        ],
+        [
+          "2026-11-12",
+          134
+        ],
+        [
+          "2026-11-30",
+          134
+        ],
+        [
+          "2026-12-07",
+          134
+        ],
+        [
+          "2026-12-14",
+          134
+        ],
+        [
+          "2026-12-17",
+          134
+        ]
+      ]
+    }
+  ],
+  "activity": {
+    "2026-06-21": 1,
+    "2026-06-22": 1,
+    "2026-06-23": 1,
+    "2026-06-24": 1,
+    "2026-06-25": 1,
+    "2026-06-26": 1,
+    "2026-06-27": 1,
+    "2026-06-29": 1,
+    "2026-06-30": 1,
+    "2026-07-02": 1,
+    "2026-07-03": 1,
+    "2026-07-04": 1,
+    "2026-07-06": 1,
+    "2026-07-07": 1,
+    "2026-07-09": 1,
+    "2026-07-10": 1,
+    "2026-07-13": 1,
+    "2026-07-14": 1,
+    "2026-07-15": 1,
+    "2026-07-16": 1,
+    "2026-07-17": 1,
+    "2026-07-20": 1,
+    "2026-07-21": 1,
+    "2026-07-22": 1,
+    "2026-07-23": 1,
+    "2026-07-24": 1,
+    "2026-07-27": 1,
+    "2026-07-28": 1,
+    "2026-07-30": 1,
+    "2026-07-31": 1,
+    "2026-08-03": 1,
+    "2026-08-04": 1,
+    "2026-08-05": 1,
+    "2026-08-06": 1,
+    "2026-08-07": 1,
+    "2026-08-10": 1,
+    "2026-08-11": 1,
+    "2026-08-12": 1,
+    "2026-08-13": 1,
+    "2026-08-14": 1,
+    "2026-08-17": 1,
+    "2026-08-18": 1,
+    "2026-08-19": 1,
+    "2026-08-20": 1,
+    "2026-08-21": 1,
+    "2026-08-24": 1,
+    "2026-08-25": 1,
+    "2026-08-26": 1,
+    "2026-08-27": 1,
+    "2026-08-28": 1,
+    "2026-08-31": 1,
+    "2026-09-01": 1,
+    "2026-09-02": 1,
+    "2026-09-03": 1,
+    "2026-09-04": 1,
+    "2026-09-07": 1,
+    "2026-09-08": 1,
+    "2026-09-10": 1,
+    "2026-09-11": 1,
+    "2026-09-14": 1,
+    "2026-09-15": 1,
+    "2026-09-17": 1,
+    "2026-09-18": 1,
+    "2026-09-21": 1,
+    "2026-09-22": 1,
+    "2026-09-24": 1,
+    "2026-10-03": 1,
+    "2026-10-05": 1,
+    "2026-10-06": 1,
+    "2026-10-08": 1,
+    "2026-10-09": 1,
+    "2026-10-12": 1,
+    "2026-10-13": 1,
+    "2026-10-15": 1,
+    "2026-10-19": 1,
+    "2026-10-20": 1,
+    "2026-10-21": 1,
+    "2026-10-22": 1,
+    "2026-10-26": 1,
+    "2026-10-27": 1,
+    "2026-10-28": 1,
+    "2026-10-29": 1,
+    "2026-11-03": 1,
+    "2026-11-04": 1,
+    "2026-11-05": 1,
+    "2026-11-09": 1,
+    "2026-11-10": 1,
+    "2026-11-12": 1,
+    "2026-11-17": 1,
+    "2026-11-18": 1,
+    "2026-11-29": 1,
+    "2026-11-30": 1,
+    "2026-12-01": 1,
+    "2026-12-03": 1,
+    "2026-12-05": 1,
+    "2026-12-07": 1,
+    "2026-12-08": 1,
+    "2026-12-09": 1,
+    "2026-12-10": 1,
+    "2026-12-14": 1,
+    "2026-12-15": 1,
+    "2026-12-17": 1,
+    "2026-12-19": 1
+  },
+  "ghost_exercises": [
+    {
+      "exercise": "Curl Martillo (Mancuerna)",
+      "sessions": 38,
+      "last_date": "2026-06-30",
+      "best_kg": 18
+    },
+    {
+      "exercise": "Curl de Extensión de Muñeca (Barra)",
+      "sessions": 31,
+      "last_date": "2026-06-21",
+      "best_kg": 17.5
+    },
+    {
+      "exercise": "Pulldown Lateral con Agarre Inverso (Cable)",
+      "sessions": 18,
+      "last_date": "2026-07-10",
+      "best_kg": 66
+    },
+    {
+      "exercise": "Single Arm Lateral Raise (Cable)",
+      "sessions": 17,
+      "last_date": "2026-10-08",
+      "best_kg": 14
+    },
+    {
+      "exercise": "Elevacion Frontal (Mancuerna)",
+      "sessions": 9,
+      "last_date": "2026-03-24",
+      "best_kg": 9
+    },
+    {
+      "exercise": "Jalón de dorsales con brazos rectos (polea)",
+      "sessions": 9,
+      "last_date": "2026-04-18",
+      "best_kg": 23.5
+    },
+    {
+      "exercise": "Tirón a la Cara",
+      "sessions": 8,
+      "last_date": "2026-03-19",
+      "best_kg": 57
+    }
+  ],
+  "score": {
+    "total": 78,
+    "parts": {
+      "consistencia": 29,
+      "racha": 15,
+      "balance": 14,
+      "progreso": 20
+    }
+  },
+  "verdict": "Score 78/100. Constancia de 51 semanas seguidas, con 11 ejercicios estancados que ya tienen plan de ataque.",
+  "findings": [
+    "Tu mayor fuga de progreso es Extensión de tríceps por encima de la cabeza (cable): 38 kg sin mejorar en 339 días (30 sesiones). Intenta 40.0 kg buscando 6 reps sólidas. Si no sale, trabaja a 34.2 kg por 12 reps y reintenta en 2 semanas. Lleva más de 6 meses: cambia la variante o el agarre por 3–4 semanas y regresa a intentar el récord.",
+    "La pierna es solo el 6% de tu trabajo reciente; con una sesión semanal fija, el balance y el volumen total se corrigen solos.",
+    "2 ejercicio(s) ya están en el techo de su equipo, como Jalón de Tríceps en Polea (45 kg): ahí el plan es reps y variantes, no más peso.",
+    "Tienes 7 ejercicios fantasma que antes eran fijos y llevan más de 60 días sin aparecer, como Curl Martillo (Mancuerna) (última vez el 2026-06-30).",
+    "No todo es alerta: rompiste 14 récords en 30 días, el más reciente Remo Sentado con Agarre en V (Cable) con 73 kg."
+  ],
+  "recent_10": [
+    {
+      "date": "2026-12-19",
+      "title": "E/B/A (V.2)",
+      "volume_kg": 9548
+    },
+    {
+      "date": "2026-12-17",
+      "title": "P/T/H (V.2)",
+      "volume_kg": 10680
+    },
+    {
+      "date": "2026-12-15",
+      "title": "E/B/A (V.1)",
+      "volume_kg": 13050
+    },
+    {
+      "date": "2026-12-14",
+      "title": "P/T/H (V.1)",
+      "volume_kg": 13059
+    },
+    {
+      "date": "2026-12-10",
+      "title": "P/T/H (V.2)",
+      "volume_kg": 14307
+    },
+    {
+      "date": "2026-12-09",
+      "title": "P/P (V.1)",
+      "volume_kg": 18096
+    },
+    {
+      "date": "2026-12-08",
+      "title": "E/B/A (V.1)",
+      "volume_kg": 11066
+    },
+    {
+      "date": "2026-12-07",
+      "title": "P/T/H (V.1)",
+      "volume_kg": 13110
+    },
+    {
+      "date": "2026-12-05",
+      "title": "E/B/A (V.2)",
+      "volume_kg": 8621
+    },
+    {
+      "date": "2026-12-03",
+      "title": "P/T/H (V.2)",
+      "volume_kg": 13875
+    }
+  ],
+  "demo_caps_example": true,
+  "demo_goals_example": true
+}
