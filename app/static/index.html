@@ -37,9 +37,9 @@
     .scorebig { font-size:64px; }
   }
   #verdict { font-size:18px; line-height:1.5; font-weight:600; }
-  #findings { margin-top:12px; padding-left:19px; }
-  #findings li { margin:8px 0; padding-left:2px; color:#cfcfcf; line-height:1.5; font-size:15px; }
-  #findings li::marker { color:#8a8a8a; }
+  #findings { margin-top:12px; padding-left:0; list-style:none; }
+  #findings li { margin:8px 0; padding-left:18px; position:relative; color:#cfcfcf; line-height:1.5; font-size:15px; }
+  #findings li::before { content:"•"; position:absolute; left:1px; color:#8a8a8a; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
   .grid .card { margin-bottom:0; }
   .big { font-size:30px; font-weight:800; letter-spacing:-.5px; }
@@ -180,8 +180,8 @@ function render(d) {
   $("streak").textContent = d.weekly_streak;
   $("total").textContent = d.total_workouts;
   const ch = d.volume_change_pct;
-  $("vol").innerHTML = d.volume_last_28d_kg.toLocaleString() + " kg" +
-    (ch === null ? "" : ` <span class="${ch >= 0 ? "up" : "down"}" style="font-size:18px">(${ch >= 0 ? "+" : ""}${ch}%)</span>`);
+  $("vol").innerHTML = d.volume_last_28d_kg.toLocaleString("en-US") + " kg" +
+    (ch === null ? "" : ` <span class="${ch >= 0 ? "up" : "down"}" style="font-size:18px"> (${ch >= 0 ? "+" : ""}${ch}%)</span>`);
   $("freq").textContent = d.workouts_last_28d + " vs " + d.workouts_prev_28d;
   $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
   $("today").innerHTML = "<tr><th></th><th>" + I18N[LANG].last + "</th><th>" + I18N[LANG].target + "</th></tr>" +
@@ -198,7 +198,7 @@ function render(d) {
   $("prs").innerHTML = d.recent_prs.map(p =>
     `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
   $("recent").innerHTML = "<tr><th></th><th>" + I18N[LANG].workout + "</th><th>" + I18N[LANG].volume + "</th></tr>" +
-    d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${w.volume_kg.toLocaleString()} kg</td></tr>`).join("");
+    d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${w.volume_kg.toLocaleString("en-US")} kg</td></tr>`).join("");
 }
 async function analyzeWithKey() {
   $("err").textContent = ""; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
