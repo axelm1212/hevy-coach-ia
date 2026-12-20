@@ -201,10 +201,20 @@ const I18N = {
     consistency:"Consistencia", streakp:"Racha", balancep:"Balance", progress:"Progreso" }
 };
 const $ = id => document.getElementById(id);
+let LAST_MODE = null;
+const UNIT = () => LANG === "en" ? "lb" : "kg";
+const W = x => LANG === "en" ? Math.round(x * 2.20462 * 10) / 10 : x;
+const FW = x => W(x) + " " + UNIT();
+const FW0 = x => W(x).toLocaleString("en-US") + " " + UNIT();
+const TO_KG = x => LANG === "en" ? Math.round(x / 2.20462 * 10) / 10 : x;
 function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = I18N[LANG][el.dataset.i18n]);
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = I18N[LANG][el.dataset.i18nPh]);
-  if (REPORT) render(REPORT);
+  $("capkg").placeholder = UNIT(); $("goalkg").placeholder = UNIT();
+  renderCaps(); renderGoals();
+  if (REPORT && LAST_MODE === "demo") loadDemo();
+  else if (REPORT && LAST_MODE === "key" && $("key").value.trim()) analyzeWithKey();
+  else if (REPORT) render(REPORT);
 }
 $("btn-en").onclick = () => { LANG = "en"; applyLang(); };
 $("btn-es").onclick = () => { LANG = "es"; applyLang(); };
@@ -226,18 +236,18 @@ function render(d) {
   $("streak").textContent = d.weekly_streak;
   $("total").textContent = d.total_workouts;
   const ch = d.volume_change_pct;
-  $("vol").innerHTML = d.volume_last_28d_kg.toLocaleString("en-US") + " kg" +
+  $("vol").innerHTML = FW0(d.volume_last_28d_kg) +
     (ch === null ? "" : `<span class="${ch >= 0 ? "up" : "down"}" style="display:block;font-size:15px;font-weight:600;margin-top:3px">${ch >= 0 ? "+" : ""}${ch}% ${I18N[LANG].vsprev}</span>`);
   $("freq").textContent = d.workouts_last_28d + " vs " + d.workouts_prev_28d;
   $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
-  const capTag = c => c ? ` ⚙ ${I18N[LANG].capbadge} ${c} kg${d.demo_caps_example ? " (" + I18N[LANG].demox + ")" : ""}` : "";
+  const capTag = c => c ? ` ⚙ ${I18N[LANG].capbadge} ${FW(c)}${d.demo_caps_example ? " (" + I18N[LANG].demox + ")" : ""}` : "";
   $("today").innerHTML = "<tr><th></th><th>" + I18N[LANG].last + "</th><th>" + I18N[LANG].target + "</th></tr>" +
     (d.next_session_detail || []).map(x =>
-      `<tr><td>${x.exercise}</td><td>${x.last_kg} × ${x.last_reps}</td><td class="tgt">${x.target_kg} × ${x.target_reps}${x.capped ? capTag(x.cap_kg) : ""}</td></tr>`).join("");
+      `<tr><td>${x.exercise}</td><td>${W(x.last_kg)} × ${x.last_reps}</td><td class="tgt">${W(x.target_kg)} × ${x.target_reps}${x.capped ? capTag(x.cap_kg) : ""}</td></tr>`).join("");
   $("plateaus").innerHTML = d.plateaus.map(p =>
-    `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.days_stuck}d · ${p.sessions_since} sessions${p.action && p.action.capped ? capTag(p.action.cap_kg) : ""}<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
+    `<li><b>${p.exercise}</b> — ${FW(p.best_kg)} · ${p.days_stuck}d · ${p.sessions_since} sessions${p.action && p.action.capped ? capTag(p.action.cap_kg) : ""}<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
   $("goals").innerHTML = (d.weight_goals || []).map(g =>
-    `<li><b>${g.exercise}</b> — ${g.best_kg} / ${g.target_kg} kg<span class="bar"><i style="width:${g.pct}%"></i></span>${g.pct}%<span class="act">${g.text}${d.demo_goals_example ? " (" + I18N[LANG].demox + ")" : ""}</span></li>`).join("") || `<li>${I18N[LANG].nogoals}</li>`;
+    `<li><b>${g.exercise}</b> — ${W(g.best_kg)} / ${FW(g.target_kg)}<span class="bar"><i style="width:${g.pct}%"></i></span>${g.pct}%<span class="act">${g.text}${d.demo_goals_example ? " (" + I18N[LANG].demox + ")" : ""}</span></li>`).join("") || `<li>${I18N[LANG].nogoals}</li>`;
   PROG = d.progress_series || []; PROG_I = 0; drawProg();
   drawHeat(d);
   const det = d.balance_muscle_detail || [];
@@ -247,9 +257,9 @@ function render(d) {
   $("ghosts").innerHTML = (d.ghost_exercises || []).map(g =>
     `<li><b>${g.exercise}</b> — ${g.sessions} sessions · last ${g.last_date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
   $("prs").innerHTML = d.recent_prs.map(p =>
-    `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
+    `<li><b>${p.exercise}</b> — ${FW(p.best_kg)} · ${p.date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
   $("recent").innerHTML = "<tr><th></th><th>" + I18N[LANG].workout + "</th><th>" + I18N[LANG].volume + "</th></tr>" +
-    d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${w.volume_kg.toLocaleString("en-US")} kg</td></tr>`).join("");
+    d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${FW0(w.volume_kg)}</td></tr>`).join("");
 }
 let PROG = [], PROG_I = 0;
 function drawProg() {
@@ -257,11 +267,11 @@ function drawProg() {
   $("progtabs").innerHTML = PROG.map((x, i) =>
     `<button class="tab${i === PROG_I ? " on" : ""}" data-pi="${i}">${x.exercise}</button>`).join("");
   document.querySelectorAll("[data-pi]").forEach(b => b.onclick = () => { PROG_I = +b.dataset.pi; drawProg(); });
-  const pts = PROG[PROG_I].points, W = 640, H = 190, P = 30;
-  const xs = pts.map(p => new Date(p[0] + "T12:00:00").getTime()), ys = pts.map(p => p[1]);
+  const pts = PROG[PROG_I].points, SW = 640, H = 190, P = 30;
+  const xs = pts.map(p => new Date(p[0] + "T12:00:00").getTime()), ys = pts.map(p => W(p[1]));
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
   const y0 = Math.min(...ys) * 0.9, y1 = Math.max(...ys) * 1.06;
-  const X = t => P + (t - x0) / ((x1 - x0) || 1) * (W - 2 * P);
+  const X = t => P + (t - x0) / ((x1 - x0) || 1) * (SW - 2 * P);
   const Y = v => H - P - (v - y0) / ((y1 - y0) || 1) * (H - 2 * P);
   let run = -1, circles = "";
   const line = pts.map((p, i) => {
@@ -269,7 +279,7 @@ function drawProg() {
     if (ys[i] > run) { run = ys[i]; circles += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#4ade80"/>`; }
     return `${i ? "L" : "M"}${cx.toFixed(1)},${cy.toFixed(1)}`;
   }).join(" ");
-  $("progchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%"><path d="${line}" fill="none" stroke="#f5f5f5" stroke-width="2"/>${circles}<text x="${P}" y="${H - 8}" fill="#a3a3a3" font-size="11">${pts[0][0]}</text><text x="${W - P}" y="${H - 8}" fill="#a3a3a3" font-size="11" text-anchor="end">${pts[pts.length - 1][0]}</text><text x="${P}" y="15" fill="#a3a3a3" font-size="11">max ${Math.max(...ys)} kg</text></svg>`;
+  $("progchart").innerHTML = `<svg viewBox="0 0 ${SW} ${H}" style="width:100%"><path d="${line}" fill="none" stroke="#f5f5f5" stroke-width="2"/>${circles}<text x="${P}" y="${H - 8}" fill="#a3a3a3" font-size="11">${pts[0][0]}</text><text x="${SW - P}" y="${H - 8}" fill="#a3a3a3" font-size="11" text-anchor="end">${pts[pts.length - 1][0]}</text><text x="${P}" y="15" fill="#a3a3a3" font-size="11">max ${Math.max(...ys)} ${UNIT()}</text></svg>`;
 }
 function drawHeat(d) {
   const act = d.activity || {}, days = Object.keys(act).length;
@@ -297,7 +307,7 @@ function loadCaps() {
 function renderCaps() {
   const caps = loadCaps();
   $("capslist").innerHTML = Object.entries(caps).map(([k,v]) =>
-    `<li><b>${k}</b> — ${v} kg <a href="#" data-del="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
+    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-del="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
   document.querySelectorAll("[data-del]").forEach(a => a.onclick = e => {
     e.preventDefault();
     const c = loadCaps(); delete c[a.dataset.del];
@@ -307,7 +317,7 @@ function renderCaps() {
 $("capadd").onclick = () => {
   const ex = $("capex").value.trim(), kg = parseFloat($("capkg").value);
   if (!ex || !(kg > 0)) return;
-  const c = loadCaps(); c[ex] = kg;
+  const c = loadCaps(); c[ex] = TO_KG(kg);
   localStorage.setItem("hevyCaps", JSON.stringify(c));
   $("capex").value = ""; $("capkg").value = ""; renderCaps();
 };
@@ -319,7 +329,7 @@ function loadGoals() {
 function renderGoals() {
   const gl = loadGoals();
   $("goalslist").innerHTML = Object.entries(gl).map(([k, v]) =>
-    `<li><b>${k}</b> — ${v} kg <a href="#" data-gdel="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
+    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-gdel="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
   document.querySelectorAll("[data-gdel]").forEach(a => a.onclick = e => {
     e.preventDefault();
     const c = loadGoals(); delete c[a.dataset.gdel];
@@ -329,7 +339,7 @@ function renderGoals() {
 $("goaladd").onclick = () => {
   const ex = $("goalex").value.trim(), kg = parseFloat($("goalkg").value);
   if (!ex || !(kg > 0)) return;
-  const c = loadGoals(); c[ex] = kg;
+  const c = loadGoals(); c[ex] = TO_KG(kg);
   localStorage.setItem("hevyGoals", JSON.stringify(c));
   $("goalex").value = ""; $("goalkg").value = ""; renderGoals();
 };
@@ -342,15 +352,17 @@ async function analyzeWithKey() {
       body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG, caps: loadCaps(), goals: loadGoals()})});
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "error");
+    LAST_MODE = "key";
     render(d);
   } catch (e) { $("err").textContent = e.message; }
   $("go").textContent = I18N[LANG].analyze; $("go").disabled = false;
 }
 $("go").onclick = analyzeWithKey;
-$("demo").onclick = async () => {
-  try { const r = await fetch("/api/demo"); render(await r.json()); }
-  catch (e) { $("err").textContent = e.message; }
-};
+async function loadDemo() {
+  try { const r = await fetch("/api/demo?lang=" + LANG); const d = await r.json(); LAST_MODE = "demo"; render(d); }
+  catch (e) { $("err").textContent = "Error: " + e.message; }
+}
+$("demo").onclick = loadDemo;
 $("share").onclick = () => {
   if (!REPORT) return;
   const c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
@@ -371,7 +383,7 @@ $("share").onclick = () => {
               "legs " + Math.round((bm.pierna||0)/tot*100) + "%"].join("  ·  "), 540, 750);
   if (REPORT.recent_prs && REPORT.recent_prs[0]) {
     x.fillStyle = "#fff"; x.font = "600 40px sans-serif";
-    x.fillText("Latest PR: " + REPORT.recent_prs[0].exercise + " " + REPORT.recent_prs[0].best_kg + " kg", 540, 850);
+    x.fillText("Latest PR: " + REPORT.recent_prs[0].exercise + " " + FW(REPORT.recent_prs[0].best_kg), 540, 850);
   }
   x.fillStyle = "#666"; x.font = "400 32px sans-serif";
   x.fillText("The coach that audits your program", 540, 990);
