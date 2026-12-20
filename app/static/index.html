@@ -22,6 +22,10 @@
   .note { color:#6f6f6f; font-size:13px; margin-top:12px; line-height:1.5; }
   #err { color:#e5484d; margin-top:10px; font-size:14px; min-height:0; }
   #out { display:none; }
+  .bar { display:inline-block; width:110px; height:8px; background:#262626; border-radius:4px; vertical-align:middle; margin:0 8px; }
+  .bar i { display:block; height:100%; background:#f5f5f5; border-radius:4px; }
+  .tab { background:#1a1a1a; color:#a3a3a3; border:1px solid #262626; padding:6px 12px; border-radius:999px; width:auto; margin:0 6px 10px 0; font-size:13px; cursor:pointer; }
+  .tab.on { color:#000; background:#f5f5f5; }
   .hero { display:flex; gap:26px; align-items:center; }
   .scorebox { text-align:center; min-width:120px; flex:none; }
   .scorebig { font-size:76px; font-weight:800; line-height:1; letter-spacing:-2px; }
@@ -92,6 +96,17 @@
     <ul class="clean" id="capslist" style="margin-top:8px"></ul>
   </div>
 
+  <div class="card">
+    <h2 data-i18n="goals">Weight goals</h2>
+    <p class="note" style="margin:0 0 12px" data-i18n="goalnote">Pick a lift and the weight you want to reach. The coach tracks your % and estimates when you'll get there at your real pace.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <input id="goalex" style="flex:2; min-width:180px" data-i18n-ph="capexph" placeholder="Exercise (exact name from your report)">
+      <input id="goalkg" type="number" min="1" step="0.5" style="flex:1; min-width:90px" placeholder="kg">
+      <button id="goaladd" class="ghost" style="width:auto; margin-top:0; padding:0 20px" data-i18n="goaladd">Add</button>
+    </div>
+    <ul class="clean" id="goalslist" style="margin-top:8px"></ul>
+  </div>
+
   <div id="out">
     <div class="card">
       <h2 data-i18n="verdict">Coach verdict</h2>
@@ -119,6 +134,12 @@
     <div class="card"><h2 data-i18n="today">Your next session</h2>
       <p id="next" style="margin-bottom:10px; color:#ddd"></p>
       <table id="today"></table></div>
+
+    <div class="card"><h2 data-i18n="goals">Weight goals</h2><ul class="clean" id="goals"></ul></div>
+
+    <div class="card"><h2 data-i18n="progh">Progression — session best</h2><div id="progtabs"></div><div id="progchart"></div></div>
+
+    <div class="card"><h2 data-i18n="heat">Consistency — last 26 weeks</h2><div id="heat"></div></div>
 
     <div class="card"><h2 data-i18n="plateaus">Stalled lifts &amp; their attack plan</h2><ul class="clean" id="plateaus"></ul></div>
 
@@ -151,8 +172,11 @@ const I18N = {
     nones:"None detected.", analyzing:"Analyzing…",
     foot:"Built on the official Hevy API · Hevy Labs — AI and agents",
     caps:"Equipment limits", capsadd:"Add", capexph:"Exercise (exact name from your report)",
-    capsnote:"If a machine at your gym tops out, set its max here. The coach will never recommend a weight your equipment can't reach — at the ceiling, the plan switches to reps.",
+    capsnote:"If a machine tops out — or a barbell runs out of room for plates — set the max here. The coach will never recommend a weight your equipment can't reach; at the ceiling, the plan switches to reps.",
     capbadge:"equipment limit", demox:"demo example",
+    goals:"Weight goals", goaladd:"Add", nogoals:"No goals set — add one below.",
+    goalnote:"Pick a lift and the weight you want to reach. The coach tracks your % and estimates when you'll get there at your real pace.",
+    progh:"Progression — session best", heat:"Consistency — last 26 weeks", heatdays:"training days in 26 weeks",
     consistency:"Consistency", streakp:"Streak", balancep:"Balance", progress:"Progress" },
   es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo — y quiere que alguien lo audite.",
     connect:"Conecta tu Hevy", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
@@ -169,8 +193,11 @@ const I18N = {
     nones:"Ninguno detectado.", analyzing:"Analizando…",
     foot:"Hecho sobre la API oficial de Hevy · Hevy Labs — AI and agents",
     caps:"Límites de equipo", capsadd:"Agregar", capexph:"Ejercicio (nombre exacto de tu reporte)",
-    capsnote:"Si una máquina de tu gym tiene un tope, pon su máximo aquí. El coach nunca te recomendará un peso que tu equipo no alcanza — en el techo, el plan cambia a reps.",
+    capsnote:"Si una máquina se acaba — o a una barra ya no le caben más discos — pon el máximo aquí. El coach nunca te recomendará un peso que tu equipo no alcanza; en el techo, el plan cambia a reps.",
     capbadge:"límite de equipo", demox:"ejemplo en la demo",
+    goals:"Metas de peso", goaladd:"Agregar", nogoals:"Sin metas — agrega una abajo.",
+    goalnote:"Elige un ejercicio y el peso al que quieres llegar. El coach sigue tu % y estima cuándo llegas a tu ritmo real.",
+    progh:"Progresión — mejor peso por sesión", heat:"Consistencia — últimas 26 semanas", heatdays:"días de entreno en 26 semanas",
     consistency:"Consistencia", streakp:"Racha", balancep:"Balance", progress:"Progreso" }
 };
 const $ = id => document.getElementById(id);
@@ -209,6 +236,10 @@ function render(d) {
       `<tr><td>${x.exercise}</td><td>${x.last_kg} × ${x.last_reps}</td><td class="tgt">${x.target_kg} × ${x.target_reps}${x.capped ? capTag(x.cap_kg) : ""}</td></tr>`).join("");
   $("plateaus").innerHTML = d.plateaus.map(p =>
     `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.days_stuck}d · ${p.sessions_since} sessions${p.action && p.action.capped ? capTag(p.action.cap_kg) : ""}<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
+  $("goals").innerHTML = (d.weight_goals || []).map(g =>
+    `<li><b>${g.exercise}</b> — ${g.best_kg} / ${g.target_kg} kg<span class="bar"><i style="width:${g.pct}%"></i></span>${g.pct}%<span class="act">${g.text}${d.demo_goals_example ? " (" + I18N[LANG].demox + ")" : ""}</span></li>`).join("") || `<li>${I18N[LANG].nogoals}</li>`;
+  PROG = d.progress_series || []; PROG_I = 0; drawProg();
+  drawHeat(d);
   const det = d.balance_muscle_detail || [];
   const max = det.length ? det[0][1] : 1;
   $("balance").innerHTML = det.map(([k,v]) =>
@@ -220,6 +251,46 @@ function render(d) {
   $("recent").innerHTML = "<tr><th></th><th>" + I18N[LANG].workout + "</th><th>" + I18N[LANG].volume + "</th></tr>" +
     d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${w.volume_kg.toLocaleString("en-US")} kg</td></tr>`).join("");
 }
+let PROG = [], PROG_I = 0;
+function drawProg() {
+  if (!PROG.length) { $("progtabs").innerHTML = ""; $("progchart").innerHTML = ""; return; }
+  $("progtabs").innerHTML = PROG.map((x, i) =>
+    `<button class="tab${i === PROG_I ? " on" : ""}" data-pi="${i}">${x.exercise}</button>`).join("");
+  document.querySelectorAll("[data-pi]").forEach(b => b.onclick = () => { PROG_I = +b.dataset.pi; drawProg(); });
+  const pts = PROG[PROG_I].points, W = 640, H = 190, P = 30;
+  const xs = pts.map(p => new Date(p[0] + "T12:00:00").getTime()), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const y0 = Math.min(...ys) * 0.9, y1 = Math.max(...ys) * 1.06;
+  const X = t => P + (t - x0) / ((x1 - x0) || 1) * (W - 2 * P);
+  const Y = v => H - P - (v - y0) / ((y1 - y0) || 1) * (H - 2 * P);
+  let run = -1, circles = "";
+  const line = pts.map((p, i) => {
+    const cx = X(xs[i]), cy = Y(ys[i]);
+    if (ys[i] > run) { run = ys[i]; circles += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#4ade80"/>`; }
+    return `${i ? "L" : "M"}${cx.toFixed(1)},${cy.toFixed(1)}`;
+  }).join(" ");
+  $("progchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%"><path d="${line}" fill="none" stroke="#f5f5f5" stroke-width="2"/>${circles}<text x="${P}" y="${H - 8}" fill="#a3a3a3" font-size="11">${pts[0][0]}</text><text x="${W - P}" y="${H - 8}" fill="#a3a3a3" font-size="11" text-anchor="end">${pts[pts.length - 1][0]}</text><text x="${P}" y="15" fill="#a3a3a3" font-size="11">max ${Math.max(...ys)} kg</text></svg>`;
+}
+function drawHeat(d) {
+  const act = d.activity || {}, days = Object.keys(act).length;
+  const iso = dt => dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+  const end = new Date(d.generated + "T12:00:00");
+  const start = new Date(end); start.setDate(start.getDate() - 181);
+  while (start.getDay() !== 1) start.setDate(start.getDate() - 1);
+  let html = `<div style="display:flex; gap:3px; overflow-x:auto; padding-bottom:4px">`;
+  for (let w = 0; w < 27; w++) {
+    html += `<div style="display:flex; flex-direction:column; gap:3px">`;
+    for (let r = 0; r < 7; r++) {
+      const dt = new Date(start); dt.setDate(start.getDate() + w * 7 + r);
+      html += dt > end ? `<div style="width:11px;height:11px"></div>`
+        : `<div title="${iso(dt)}" style="width:11px;height:11px;border-radius:2px;background:${act[iso(dt)] ? "#f5f5f5" : "#1c1c1c"}"></div>`;
+    }
+    html += `</div>`;
+  }
+  html += `</div><p class="note" style="margin-top:10px">${days} ${I18N[LANG].heatdays}</p>`;
+  $("heat").innerHTML = html;
+}
+
 function loadCaps() {
   try { return JSON.parse(localStorage.getItem("hevyCaps") || "{}"); } catch (e) { return {}; }
 }
@@ -242,11 +313,33 @@ $("capadd").onclick = () => {
 };
 renderCaps();
 
+function loadGoals() {
+  try { return JSON.parse(localStorage.getItem("hevyGoals") || "{}"); } catch (e) { return {}; }
+}
+function renderGoals() {
+  const gl = loadGoals();
+  $("goalslist").innerHTML = Object.entries(gl).map(([k, v]) =>
+    `<li><b>${k}</b> — ${v} kg <a href="#" data-gdel="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
+  document.querySelectorAll("[data-gdel]").forEach(a => a.onclick = e => {
+    e.preventDefault();
+    const c = loadGoals(); delete c[a.dataset.gdel];
+    localStorage.setItem("hevyGoals", JSON.stringify(c)); renderGoals();
+  });
+}
+$("goaladd").onclick = () => {
+  const ex = $("goalex").value.trim(), kg = parseFloat($("goalkg").value);
+  if (!ex || !(kg > 0)) return;
+  const c = loadGoals(); c[ex] = kg;
+  localStorage.setItem("hevyGoals", JSON.stringify(c));
+  $("goalex").value = ""; $("goalkg").value = ""; renderGoals();
+};
+renderGoals();
+
 async function analyzeWithKey() {
   $("err").textContent = ""; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
   try {
     const r = await fetch("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG, caps: loadCaps()})});
+      body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG, caps: loadCaps(), goals: loadGoals()})});
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "error");
     render(d);
