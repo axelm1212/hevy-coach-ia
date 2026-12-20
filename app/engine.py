@@ -104,6 +104,9 @@ TEXTS = {
         "f_ghost": "Tienes {n} ejercicios fantasma que antes eran fijos y llevan más de 60 días sin aparecer, como {e} (última vez el {d}).",
         "verdict_stuck": "Score {s}/100. Constancia de {w} semanas seguidas, con {n} ejercicios estancados que ya tienen plan de ataque.",
         "verdict_clean": "Score {s}/100. Constancia de {w} semanas seguidas, sin estancamientos claros: a seguir empujando.",
+        "cap_ceiling_text": "Ya estás en el techo de tu equipo ({c} kg): aquí el progreso ya no es peso, es reps — trabaja a {c} kg buscando {tr} reps o cambia a una variante con más recorrido.",
+        "cap_clamp": "Objetivo limitado por tu equipo (máx. {c} kg).",
+        "f_caps": "{n} ejercicio(s) ya están en el techo de su equipo, como {e} ({c} kg): ahí el plan es reps y variantes, no más peso.",
     },
     "en": {
         "strat_long": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
@@ -116,6 +119,9 @@ TEXTS = {
         "f_ghost": "You have {n} ghost exercises that used to be staples and haven't shown up in over 60 days, like {e} (last done {d}).",
         "verdict_stuck": "Score {s}/100. {w} straight weeks of consistency, with {n} stalled exercises that now have an attack plan.",
         "verdict_clean": "Score {s}/100. {w} straight weeks of consistency and no clear stalls: keep pushing.",
+        "cap_ceiling_text": "You're at your equipment ceiling ({c} kg): progress here is reps, not weight — work at {c} kg for {tr} reps or switch to a variation with more room.",
+        "cap_clamp": "Target limited by your equipment (max {c} kg).",
+        "f_caps": "{n} exercise(s) are already at their equipment ceiling, like {e} ({c} kg): the plan there is reps and variations, not more weight.",
     },
 }
 
@@ -131,10 +137,12 @@ def _typical_step(hist, best_kg):
             else 1.0 if best_kg < 20 else 2.5)
 
 
-def _plateau_action(hist, best_kg, days_stuck, lang="es"):
+def _plateau_action(hist, best_kg, days_stuck, lang="es", cap=None):
     """Acción numérica desde el historial del ejercicio.
 
     hist: [(fecha, mejor_kg, mejores_reps_a_ese_kg, [pesos de la sesión])]
+    cap: límite del equipo para este ejercicio (kg) o None. Si el objetivo
+    calculado pasa del límite, el plan cambia: reps en el techo, no peso.
     """
     T = TEXTS[lang]
     step = _typical_step(hist, best_kg)
@@ -143,14 +151,28 @@ def _plateau_action(hist, best_kg, days_stuck, lang="es"):
     target_kg = round(best_kg + step, 2)
     target_reps = max(4, typical_reps - 2)
     strategy = T["strat_long"] if days_stuck >= 180 else T["strat_direct"]
+    text = T["action"].format(t=target_kg, tr=target_reps,
+                              b=round(best_kg * 0.9, 1),
+                              br=typical_reps + 4, s=strategy)
+    capped = False
+    if cap and target_kg > cap:
+        capped = True
+        if best_kg >= cap:
+            target_kg, target_reps = cap, typical_reps + 4
+            strategy = T["cap_ceiling_text"].format(c=cap, tr=target_reps)
+            text = strategy
+        else:
+            target_kg = cap
+            text = (T["action"].format(t=target_kg, tr=target_reps,
+                                        b=round(best_kg * 0.9, 1),
+                                        br=typical_reps + 4, s=strategy)
+                    + " " + T["cap_clamp"].format(c=cap))
     return {
         "target_kg": target_kg, "target_reps": target_reps,
         "typical_reps_at_best": typical_reps,
         "backoff_kg": round(best_kg * 0.9, 1),
-        "strategy": strategy,
-        "text": T["action"].format(t=target_kg, tr=target_reps,
-                                   b=round(best_kg * 0.9, 1),
-                                   br=typical_reps + 4, s=strategy),
+        "strategy": strategy, "text": text,
+        "capped": capped, "cap_kg": cap if capped else None,
     }
 
 
@@ -171,7 +193,7 @@ def score(consistency_ratio, streak, shares, prs_count, vol_change):
     return {"total": round(c + s + b + p), "parts": parts}
 
 
-def analyze(workouts, templates=None, today=None, lang="es"):
+def analyze(workouts, templates=None, today=None, lang="es", caps=None):
     today = today or date.today()
     workouts = sorted(workouts, key=lambda w: w["start_time"])
     sessions = []                       # (fecha, título, grupo, volumen)
@@ -249,7 +271,8 @@ def analyze(workouts, templates=None, today=None, lang="es"):
                 "exercise": rec["name"], "best_kg": best_ever,
                 "best_date": str(d_best), "days_stuck": days,
                 "sessions_since": len(since), "total_sessions": len(hist),
-                "action": _plateau_action(hist, best_ever, days, lang),
+                "action": _plateau_action(hist, best_ever, days, lang,
+                                          (caps or {}).get(rec["name"])),
             }
             plateaus.append(entry)
             plat_by_key[key] = entry
@@ -332,9 +355,19 @@ def analyze(workouts, templates=None, today=None, lang="es"):
                     t_reps = max(4, last_reps - 2)
                 else:
                     t_kg, t_reps = last_kg, last_reps + 1
+                cap = (caps or {}).get(e.get("title", key))
+                capped = False
+                if cap and t_kg > cap:
+                    capped = True
+                    if last_kg >= cap:
+                        t_kg, t_reps = cap, last_reps + 2
+                    else:
+                        t_kg = cap
                 detail.append({"exercise": e.get("title", key),
                                "last_kg": last_kg, "last_reps": last_reps,
-                               "target_kg": t_kg, "target_reps": t_reps})
+                               "target_kg": t_kg, "target_reps": t_reps,
+                               "capped": capped,
+                               "cap_kg": cap if capped else None})
 
     # --- Veredicto narrativo (capa de lenguaje del coach) ---
     T = TEXTS[lang]
@@ -350,6 +383,12 @@ def analyze(workouts, templates=None, today=None, lang="es"):
         findings.append(T["f_leg"].format(p=round(leg_share * 100)))
     if vol_change is not None and vol_change <= -5:
         findings.append(T["f_vol"].format(p=abs(vol_change)))
+    at_ceiling = [p for p in plateaus
+                  if p["action"].get("capped") and p["best_kg"] >= p["action"]["cap_kg"]]
+    if at_ceiling:
+        c0 = at_ceiling[0]
+        findings.append(T["f_caps"].format(n=len(at_ceiling), e=c0["exercise"],
+                                           c=c0["action"]["cap_kg"]))
     if ghosts:
         g0 = ghosts[0]
         findings.append(T["f_ghost"].format(n=len(ghosts), e=g0["exercise"],
@@ -375,6 +414,8 @@ def analyze(workouts, templates=None, today=None, lang="es"):
         "recent_prs": prs[:8],
         "next_session": {"date": str(tomorrow), "routine": routine},
         "next_session_detail": detail,
+        "equipment_caps": {p["exercise"]: p["action"]["cap_kg"]
+                           for p in plateaus if p["action"].get("capped")},
         "ghost_exercises": ghosts[:10],
         "score": sc,
         "verdict": verdict,

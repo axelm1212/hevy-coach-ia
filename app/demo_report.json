@@ -64,7 +64,9 @@
         "typical_reps_at_best": 8,
         "backoff_kg": 34.2,
         "strategy": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
-        "text": "Try 40.0 kg for 6 solid reps. If it doesn't move, work at 34.2 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record."
+        "text": "Try 40.0 kg for 6 solid reps. If it doesn't move, work at 34.2 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
+        "capped": false,
+        "cap_kg": null
       }
     },
     {
@@ -80,7 +82,9 @@
         "typical_reps_at_best": 8,
         "backoff_kg": 15.4,
         "strategy": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
-        "text": "Try 19.1 kg for 6 solid reps. If it doesn't move, work at 15.4 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record."
+        "text": "Try 19.1 kg for 6 solid reps. If it doesn't move, work at 15.4 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
+        "capped": false,
+        "cap_kg": null
       }
     },
     {
@@ -91,12 +95,14 @@
       "sessions_since": 20,
       "total_sessions": 76,
       "action": {
-        "target_kg": 47.0,
-        "target_reps": 6,
+        "target_kg": 45,
+        "target_reps": 12,
         "typical_reps_at_best": 8,
         "backoff_kg": 40.5,
-        "strategy": "Direct overload: the weight is already mastered at those reps.",
-        "text": "Try 47.0 kg for 6 solid reps. If it doesn't move, work at 40.5 kg for 12 reps and retry in 2 weeks. Direct overload: the weight is already mastered at those reps."
+        "strategy": "You're at your equipment ceiling (45 kg): progress here is reps, not weight — work at 45 kg for 12 reps or switch to a variation with more room.",
+        "text": "You're at your equipment ceiling (45 kg): progress here is reps, not weight — work at 45 kg for 12 reps or switch to a variation with more room.",
+        "capped": true,
+        "cap_kg": 45
       }
     },
     {
@@ -107,12 +113,14 @@
       "sessions_since": 15,
       "total_sessions": 90,
       "action": {
-        "target_kg": 115.0,
-        "target_reps": 4,
+        "target_kg": 110,
+        "target_reps": 7,
         "typical_reps_at_best": 3,
         "backoff_kg": 99.0,
-        "strategy": "Direct overload: the weight is already mastered at those reps.",
-        "text": "Try 115.0 kg for 4 solid reps. If it doesn't move, work at 99.0 kg for 7 reps and retry in 2 weeks. Direct overload: the weight is already mastered at those reps."
+        "strategy": "You're at your equipment ceiling (110 kg): progress here is reps, not weight — work at 110 kg for 7 reps or switch to a variation with more room.",
+        "text": "You're at your equipment ceiling (110 kg): progress here is reps, not weight — work at 110 kg for 7 reps or switch to a variation with more room.",
+        "capped": true,
+        "cap_kg": 110
       }
     },
     {
@@ -123,12 +131,14 @@
       "sessions_since": 15,
       "total_sessions": 23,
       "action": {
-        "target_kg": 67.0,
+        "target_kg": 65,
         "target_reps": 8,
         "typical_reps_at_best": 10,
         "backoff_kg": 56.7,
         "strategy": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
-        "text": "Try 67.0 kg for 8 solid reps. If it doesn't move, work at 56.7 kg for 14 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record."
+        "text": "Try 65 kg for 8 solid reps. If it doesn't move, work at 56.7 kg for 14 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record. Target limited by your equipment (max 65 kg).",
+        "capped": true,
+        "cap_kg": 65
       }
     },
     {
@@ -144,7 +154,9 @@
         "typical_reps_at_best": 6,
         "backoff_kg": 54.0,
         "strategy": "Direct overload: the weight is already mastered at those reps.",
-        "text": "Try 62.0 kg for 4 solid reps. If it doesn't move, work at 54.0 kg for 10 reps and retry in 2 weeks. Direct overload: the weight is already mastered at those reps."
+        "text": "Try 62.0 kg for 4 solid reps. If it doesn't move, work at 54.0 kg for 10 reps and retry in 2 weeks. Direct overload: the weight is already mastered at those reps.",
+        "capped": false,
+        "cap_kg": null
       }
     }
   ],
@@ -216,44 +228,61 @@
       "last_kg": 95,
       "last_reps": 4,
       "target_kg": 95,
-      "target_reps": 5
+      "target_reps": 5,
+      "capped": false,
+      "cap_kg": null
     },
     {
       "exercise": "Aperturas (Máquina)",
       "last_kg": 134,
       "last_reps": 10,
-      "target_kg": 141.0,
-      "target_reps": 8
+      "target_kg": 136,
+      "target_reps": 8,
+      "capped": true,
+      "cap_kg": 136
     },
     {
       "exercise": "Press de Banca en Declive (Máquina)",
       "last_kg": 100,
       "last_reps": 5,
-      "target_kg": 115.0,
-      "target_reps": 4
+      "target_kg": 110,
+      "target_reps": 7,
+      "capped": false,
+      "cap_kg": null
     },
     {
       "exercise": "Jalón de Tríceps en Polea",
       "last_kg": 37.5,
       "last_reps": 14,
       "target_kg": 39.5,
-      "target_reps": 12
+      "target_reps": 12,
+      "capped": false,
+      "cap_kg": null
     },
     {
       "exercise": "Extensión de Tríceps a un Brazo (Cable)",
       "last_kg": 12.5,
       "last_reps": 20,
       "target_kg": 14.5,
-      "target_reps": 18
+      "target_reps": 18,
+      "capped": false,
+      "cap_kg": null
     },
     {
       "exercise": "Press de Hombros (Mancuerna)",
       "last_kg": 30,
       "last_reps": 10,
       "target_kg": 30,
-      "target_reps": 11
+      "target_reps": 11,
+      "capped": false,
+      "cap_kg": null
     }
   ],
+  "equipment_caps": {
+    "Jalón de Tríceps en Polea": 45,
+    "Press de Banca en Declive (Máquina)": 110,
+    "Extensión de Pierna": 65
+  },
   "ghost_exercises": [
     {
       "exercise": "Curl Martillo (Mancuerna)",
@@ -311,6 +340,7 @@
   "findings": [
     "Your biggest progress leak is Extensión de tríceps por encima de la cabeza (cable): 38 kg unimproved for 339 days (30 sessions). Try 40.0 kg for 6 solid reps. If it doesn't move, work at 34.2 kg for 12 reps and retry in 2 weeks. Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
     "Legs are only 6% of your recent work; one fixed leg session a week fixes the balance and the total volume on its own.",
+    "2 exercise(s) are already at their equipment ceiling, like Jalón de Tríceps en Polea (45 kg): the plan there is reps and variations, not more weight.",
     "You have 7 ghost exercises that used to be staples and haven't shown up in over 60 days, like Curl Martillo (Mancuerna) (last done 2026-06-30).",
     "Not all alerts: you set 14 PRs in 30 days, the latest Remo Sentado con Agarre en V (Cable) at 73 kg."
   ],
@@ -365,5 +395,6 @@
       "title": "P/T/H (V.2)",
       "volume_kg": 13875
     }
-  ]
+  ],
+  "demo_caps_example": true
 }
