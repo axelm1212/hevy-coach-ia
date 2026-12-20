@@ -6,35 +6,62 @@
 <title>Hevy Coach IA — The coach that audits your training</title>
 <style>
   * { box-sizing: border-box; margin: 0; }
-  body { background:#000; color:#fff; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; padding:24px 16px 64px; }
-  .wrap { max-width:880px; margin:0 auto; }
-  h1 { font-size:30px; letter-spacing:-.5px; }
-  .tag { color:#aaa; margin:8px 0 24px; font-size:16px; }
-  .card { background:#111; border:1px solid #222; border-radius:14px; padding:18px; margin-bottom:16px; }
-  .card h2 { font-size:15px; text-transform:uppercase; letter-spacing:1px; color:#888; margin-bottom:12px; }
-  input { width:100%; padding:12px; border-radius:10px; border:1px solid #333; background:#1a1a1a; color:#fff; font-size:15px; }
-  button { margin-top:12px; width:100%; padding:12px; border:0; border-radius:10px; background:#fff; color:#000; font-weight:700; font-size:15px; cursor:pointer; }
-  button.ghost { background:#1a1a1a; color:#fff; border:1px solid #333; }
-  .note { color:#777; font-size:13px; margin-top:10px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
-  .big { font-size:32px; font-weight:800; }
-  .lbl { color:#888; font-size:13px; }
-  .up { color:#4caf50; } .down { color:#e5484d; }
-  li { margin:6px 0 6px 18px; color:#ddd; }
+  body { background:#000; color:#fff; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; padding:28px 16px 72px; }
+  .wrap { max-width:920px; margin:0 auto; }
+  header.top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:6px; }
+  h1 { font-size:32px; letter-spacing:-.6px; font-weight:800; }
+  .tag { color:#9a9a9a; margin:6px 0 26px; font-size:16px; line-height:1.45; max-width:640px; }
+  .langbar button { width:auto; margin:0 0 0 6px; padding:6px 14px; font-size:13px; }
+  .card { background:#111; border:1px solid #232323; border-radius:16px; padding:20px; margin-bottom:16px; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.6px; color:#8a8a8a; margin-bottom:14px; font-weight:700; }
+  input { width:100%; padding:13px 14px; border-radius:11px; border:1px solid #2c2c2c; background:#1a1a1a; color:#fff; font-size:15px; }
+  input:focus { outline:2px solid #444; }
+  button { margin-top:12px; width:100%; padding:13px; border:0; border-radius:11px; background:#fff; color:#000; font-weight:700; font-size:15px; cursor:pointer; }
+  button.ghost { background:#1a1a1a; color:#fff; border:1px solid #2c2c2c; }
+  button:disabled { opacity:.55; cursor:wait; }
+  .note { color:#6f6f6f; font-size:13px; margin-top:12px; line-height:1.5; }
+  #err { color:#e5484d; margin-top:10px; font-size:14px; min-height:0; }
   #out { display:none; }
-  #err { color:#e5484d; margin-top:10px; font-size:14px; }
-  .langbar { text-align:right; margin-bottom:8px; }
-  .langbar button { width:auto; margin:0 0 0 8px; padding:6px 14px; font-size:13px; }
-  table { width:100%; border-collapse:collapse; }
-  td, th { padding:6px 4px; border-bottom:1px solid #222; text-align:left; font-size:14px; }
+  .hero { display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+  .scorebox { text-align:center; min-width:128px; }
+  .scorebig { font-size:74px; font-weight:800; line-height:1; letter-spacing:-2px; }
+  .scoreof { color:#8a8a8a; font-size:14px; margin-top:4px; }
+  .parts { display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; }
+  .part { background:#1a1a1a; border:1px solid #262626; border-radius:10px; padding:8px 12px; font-size:13px; color:#bbb; }
+  .part b { color:#fff; font-size:15px; }
+  #verdict { font-size:18px; line-height:1.5; font-weight:600; }
+  #findings { margin-top:12px; }
+  #findings li { margin:8px 0 8px 18px; color:#cfcfcf; line-height:1.5; font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
+  .grid .card { margin-bottom:0; }
+  .big { font-size:30px; font-weight:800; letter-spacing:-.5px; }
+  .lbl { color:#8a8a8a; font-size:13px; margin-top:4px; line-height:1.4; }
+  .up { color:#4caf50; } .down { color:#e5484d; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  th { text-align:left; color:#8a8a8a; font-size:12px; text-transform:uppercase; letter-spacing:1px; padding:6px 4px; border-bottom:1px solid #262626; }
+  td { padding:8px 4px; border-bottom:1px solid #1d1d1d; font-size:14px; color:#e6e6e6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  td.tgt { font-weight:700; color:#fff; }
+  ul.clean { list-style:none; }
+  ul.clean li { padding:9px 0; border-bottom:1px solid #1d1d1d; color:#ddd; line-height:1.5; font-size:15px; }
+  ul.clean li:last-child { border-bottom:0; }
+  .act { color:#9a9a9a; font-size:14px; display:block; margin-top:2px; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin:7px 0; font-size:14px; }
+  .bar-name { width:110px; color:#bbb; text-transform:capitalize; flex:none; }
+  .bar-track { flex:1; background:#1d1d1d; border-radius:6px; height:14px; overflow:hidden; }
+  .bar-fill { background:#e8e8e8; height:100%; border-radius:6px; }
+  .bar-val { width:44px; text-align:right; color:#fff; font-weight:600; flex:none; }
+  .sharebtn { margin-top:16px; }
+  footer { color:#555; font-size:13px; text-align:center; margin-top:28px; line-height:1.6; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="langbar">
-    <button class="ghost" id="btn-en">EN</button><button class="ghost" id="btn-es">ES</button>
-  </div>
-  <h1>Hevy Coach IA</h1>
+  <header class="top">
+    <h1>Hevy Coach IA</h1>
+    <div class="langbar">
+      <button class="ghost" id="btn-en">EN</button><button class="ghost" id="btn-es">ES</button>
+    </div>
+  </header>
   <p class="tag" data-i18n="tag">Hevy Trainer is for people without a program. This coach is for people who already have one — and want it audited.</p>
 
   <div class="card">
@@ -47,22 +74,45 @@
   </div>
 
   <div id="out">
-    <div class="card"><h2 data-i18n="verdict">Coach verdict</h2><p id="verdict" style="font-size:17px"></p><ul id="findings"></ul>
-      <button class="ghost" id="share" data-i18n="share">Download my score card</button></div>
+    <div class="card">
+      <h2 data-i18n="verdict">Coach verdict</h2>
+      <div class="hero">
+        <div class="scorebox">
+          <div class="scorebig" id="score">–</div>
+          <div class="scoreof" data-i18n="lscore">weekly score</div>
+          <div class="parts" id="parts"></div>
+        </div>
+        <div style="flex:1; min-width:260px">
+          <p id="verdict"></p>
+          <ul id="findings"></ul>
+        </div>
+      </div>
+      <button class="ghost sharebtn" id="share" data-i18n="share">Download my score card</button>
+    </div>
+
     <div class="grid">
-      <div class="card"><div class="big" id="score">–</div><div class="lbl" data-i18n="lscore">weekly score (consistency, streak, balance, progress)</div></div>
       <div class="card"><div class="big" id="streak">–</div><div class="lbl" data-i18n="lstreak">week streak</div></div>
       <div class="card"><div class="big" id="total">–</div><div class="lbl" data-i18n="ltotal">total workouts</div></div>
       <div class="card"><div class="big" id="vol">–</div><div class="lbl" data-i18n="lvol">volume, last 28 days</div></div>
+      <div class="card"><div class="big" id="freq">–</div><div class="lbl" data-i18n="lfreq">sessions, last 28 days vs previous 28</div></div>
     </div>
-    <div class="card"><h2 data-i18n="today">Your next session</h2><p id="next" style="margin-bottom:8px"></p>
+
+    <div class="card"><h2 data-i18n="today">Your next session</h2>
+      <p id="next" style="margin-bottom:10px; color:#ddd"></p>
       <table id="today"></table></div>
-    <div class="card"><h2 data-i18n="plateaus">Stalled lifts &amp; their attack plan</h2><ul id="plateaus"></ul></div>
-    <div class="card"><h2 data-i18n="balance">60-day balance (by muscle group, in sets)</h2><p id="balance"></p></div>
-    <div class="card"><h2 data-i18n="ghosts">Ghost exercises</h2><ul id="ghosts"></ul></div>
-    <div class="card"><h2 data-i18n="prs">Recent PRs</h2><ul id="prs"></ul></div>
-    <div class="card"><h2 data-i18n="recent">Latest workouts</h2><ul id="recent"></ul></div>
+
+    <div class="card"><h2 data-i18n="plateaus">Stalled lifts &amp; their attack plan</h2><ul class="clean" id="plateaus"></ul></div>
+
+    <div class="card"><h2 data-i18n="balance">60-day balance (sets by muscle group)</h2><div id="balance"></div></div>
+
+    <div class="card"><h2 data-i18n="ghosts">Ghost exercises</h2><ul class="clean" id="ghosts"></ul></div>
+
+    <div class="card"><h2 data-i18n="prs">Recent PRs</h2><ul class="clean" id="prs"></ul></div>
+
+    <div class="card"><h2 data-i18n="recent">Latest workouts</h2><table id="recent"></table></div>
   </div>
+
+  <footer data-i18n="foot">Built on the official Hevy API · Hevy Labs — AI and agents</footer>
 </div>
 <script>
 let LANG = "en", REPORT = null;
@@ -71,20 +121,30 @@ const I18N = {
     connect:"Connect your Hevy", keyph:"Paste your Hevy Pro API key (Hevy → Settings → Developer)",
     analyze:"Analyze my account", demo:"View demo (no account needed)",
     note:"Your key is used once to read your workouts and is never stored. The demo shows a real athlete's full report.",
-    verdict:"Coach verdict", share:"Download my score card", lscore:"weekly score (consistency, streak, balance, progress)",
-    lstreak:"week streak", ltotal:"total workouts", lvol:"volume, last 28 days", today:"Your next session",
-    plateaus:"Stalled lifts & their attack plan", balance:"60-day balance (by muscle group, in sets)",
-    ghosts:"Ghost exercises", prs:"Recent PRs", recent:"Latest workouts", rest:"Rest day (your pattern)",
-    last:"Last", target:"Target", nones:"None detected.", analyzing:"Analyzing…" },
+    verdict:"Coach verdict", share:"Download my score card", lscore:"weekly score",
+    lstreak:"week streak", ltotal:"total workouts", lvol:"volume, last 28 days",
+    lfreq:"sessions, last 28 days vs previous 28",
+    today:"Your next session", plateaus:"Stalled lifts & their attack plan",
+    balance:"60-day balance (sets by muscle group)", ghosts:"Ghost exercises",
+    prs:"Recent PRs", recent:"Latest workouts", rest:"Rest day (your pattern)",
+    last:"Last", target:"Target", workout:"Workout", volume:"Volume",
+    nones:"None detected.", analyzing:"Analyzing…",
+    foot:"Built on the official Hevy API · Hevy Labs — AI and agents",
+    consistency:"Consistency", streakp:"Streak", balancep:"Balance", progress:"Progress" },
   es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo — y quiere que alguien lo audite.",
     connect:"Conecta tu Hevy", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
     analyze:"Analizar mi cuenta", demo:"Ver demo (sin cuenta)",
     note:"Tu llave se usa una sola vez para leer tus entrenamientos y no se guarda. La demo muestra el reporte completo de un atleta real.",
-    verdict:"Veredicto del coach", share:"Descargar mi tarjeta de score", lscore:"score semanal (consistencia, racha, balance, progreso)",
-    lstreak:"semanas de racha", ltotal:"entrenamientos totales", lvol:"volumen, últimos 28 días", today:"Tu siguiente sesión",
-    plateaus:"Estancamientos y su plan de ataque", balance:"Balance de 60 días (por grupo muscular, en series)",
-    ghosts:"Ejercicios fantasma", prs:"Récords recientes", recent:"Últimos entrenamientos", rest:"Descanso (tu patrón)",
-    last:"Última", target:"Objetivo", nones:"Ninguno detectado.", analyzing:"Analizando…" }
+    verdict:"Veredicto del coach", share:"Descargar mi tarjeta de score", lscore:"score semanal",
+    lstreak:"semanas de racha", ltotal:"entrenamientos totales", lvol:"volumen, últimos 28 días",
+    lfreq:"sesiones, últimos 28 días vs 28 previos",
+    today:"Tu siguiente sesión", plateaus:"Estancamientos y su plan de ataque",
+    balance:"Balance de 60 días (series por grupo muscular)", ghosts:"Ejercicios fantasma",
+    prs:"Récords recientes", recent:"Últimos entrenamientos", rest:"Descanso (tu patrón)",
+    last:"Última", target:"Objetivo", workout:"Rutina", volume:"Volumen",
+    nones:"Ninguno detectado.", analyzing:"Analizando…",
+    foot:"Hecho sobre la API oficial de Hevy · Hevy Labs — AI and agents",
+    consistency:"Consistencia", streakp:"Racha", balancep:"Balance", progress:"Progreso" }
 };
 const $ = id => document.getElementById(id);
 function applyLang() {
@@ -100,26 +160,37 @@ function render(d) {
   $("out").style.display = "block";
   $("verdict").textContent = d.verdict;
   $("findings").innerHTML = (d.findings || []).map(f => `<li>${f}</li>`).join("");
-  $("score").textContent = d.score ? d.score.total + "/100" : "–";
+  $("score").textContent = d.score ? d.score.total : "–";
+  if (d.score) {
+    const p = d.score.parts, T = I18N[LANG];
+    $("parts").innerHTML =
+      `<span class="part">${T.consistency} <b>${p.consistencia}/40</b></span>` +
+      `<span class="part">${T.streakp} <b>${p.racha}/15</b></span>` +
+      `<span class="part">${T.balancep} <b>${p.balance}/25</b></span>` +
+      `<span class="part">${T.progress} <b>${p.progreso}/20</b></span>`;
+  }
   $("streak").textContent = d.weekly_streak;
   $("total").textContent = d.total_workouts;
   const ch = d.volume_change_pct;
   $("vol").innerHTML = d.volume_last_28d_kg.toLocaleString() + " kg" +
-    (ch === null ? "" : ` <span class="${ch >= 0 ? "up" : "down"}">(${ch >= 0 ? "+" : ""}${ch}%)</span>`);
+    (ch === null ? "" : ` <span class="${ch >= 0 ? "up" : "down"}" style="font-size:18px">(${ch >= 0 ? "+" : ""}${ch}%)</span>`);
+  $("freq").textContent = d.workouts_last_28d + " vs " + d.workouts_prev_28d;
   $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
   $("today").innerHTML = "<tr><th></th><th>" + I18N[LANG].last + "</th><th>" + I18N[LANG].target + "</th></tr>" +
     (d.next_session_detail || []).map(x =>
-      `<tr><td>${x.exercise}</td><td>${x.last_kg} × ${x.last_reps}</td><td><b>${x.target_kg} × ${x.target_reps}</b></td></tr>`).join("");
+      `<tr><td>${x.exercise}</td><td>${x.last_kg} × ${x.last_reps}</td><td class="tgt">${x.target_kg} × ${x.target_reps}</td></tr>`).join("");
   $("plateaus").innerHTML = d.plateaus.map(p =>
-    `<li><b>${p.exercise}</b>: ${p.best_kg} kg — ${p.days_stuck}d, ${p.sessions_since} sessions<br><span style="color:#aaa">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
-  const bm = d.balance_muscle_60d && Object.keys(d.balance_muscle_60d).length ? d.balance_muscle_60d : d.balance_last_60d;
-  $("balance").textContent = Object.entries(bm).map(([k,v]) => `${k}: ${v}`).join(" · ");
+    `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.days_stuck}d · ${p.sessions_since} sessions<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
+  const det = d.balance_muscle_detail || [];
+  const max = det.length ? det[0][1] : 1;
+  $("balance").innerHTML = det.map(([k,v]) =>
+    `<div class="bar-row"><span class="bar-name">${k.replace("_"," ")}</span><span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.round(v/max*100)}%"></span></span><span class="bar-val">${v}</span></div>`).join("");
   $("ghosts").innerHTML = (d.ghost_exercises || []).map(g =>
-    `<li><b>${g.exercise}</b>: ${g.sessions} sessions, last ${g.last_date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
+    `<li><b>${g.exercise}</b> — ${g.sessions} sessions · last ${g.last_date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
   $("prs").innerHTML = d.recent_prs.map(p =>
-    `<li><b>${p.exercise}</b>: ${p.best_kg} kg (${p.date})</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
-  $("recent").innerHTML = d.recent_10.map(w =>
-    `<li>${w.date} — ${w.title} (${w.volume_kg.toLocaleString()} kg)</li>`).join("");
+    `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
+  $("recent").innerHTML = "<tr><th></th><th>" + I18N[LANG].workout + "</th><th>" + I18N[LANG].volume + "</th></tr>" +
+    d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${w.volume_kg.toLocaleString()} kg</td></tr>`).join("");
 }
 async function analyzeWithKey() {
   $("err").textContent = ""; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
