@@ -112,6 +112,7 @@ TEXTS = {
         "g_stalled": "Vas en {p}% — pero este ejercicio está estancado: primero hay que romper el estancamiento (ver el plan arriba) para retomar el camino.",
         "g_noprog": "Vas en {p}% — sin avance en los últimos 90 días, así que no hay pronóstico honesto todavía.",
         "g_long": "Vas en {p}% — a tu ritmo reciente es meta de largo plazo (más de un año), así que un pronóstico fino no sería honesto. Meta intermedia sugerida: {m} {u}.",
+        "f_adh": "Cumplimiento de tu propio plan en 8 semanas: {g} es la fuga — hiciste {d} de {p} sesiones que tu patrón marca ({pc}%).",
     },
     "en": {
         "strat_long": "Over 6 months stuck: switch the variation or grip for 3–4 weeks, then come back for the record.",
@@ -132,6 +133,7 @@ TEXTS = {
         "g_stalled": "You're at {p}% — but this lift is stalled: break the plateau first (see the plan above) to get back on track.",
         "g_noprog": "You're at {p}% — no progress in the last 90 days, so there's no honest ETA yet.",
         "g_long": "You're at {p}% — at your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: {m} {u}.",
+        "f_adh": "Adherence to your own plan over 8 weeks: {g} is the leak — you did {d} of {p} planned sessions ({pc}%).",
     },
 }
 
@@ -487,6 +489,48 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=No
     cutoff = (today - timedelta(days=182)).isoformat()
     activity = {d: c for d, c in sorted(act_counts.items()) if d >= cutoff}
 
+    # --- cumplimiento del propio patrón de días (8 semanas) y volumen semanal ---
+    pat_count = defaultdict(Counter)
+    for d, _t, g, _v in sessions:
+        if g and g != "cardio" and (today - d).days < 84:
+            pat_count[d.weekday()][g] += 1
+    pattern = {wd: c.most_common(1)[0][0] for wd, c in pat_count.items()
+               if sum(c.values()) >= 3}
+    sess_by_date = {}
+    for d, _t, g, _v in sessions:
+        sess_by_date.setdefault(d, set()).add(g)
+    adh_map = {}
+    cur = today - timedelta(days=55)
+    while cur <= today:
+        g = pattern.get(cur.weekday())
+        if g:
+            e = adh_map.setdefault(g, {"group": g, "planned": 0, "done": 0})
+            e["planned"] += 1
+            if g in sess_by_date.get(cur, set()):
+                e["done"] += 1
+        cur += timedelta(days=1)
+    adherence = []
+    for e in adh_map.values():
+        if e["planned"] >= 4:
+            e["pct"] = round(e["done"] / e["planned"] * 100)
+            adherence.append(e)
+    adherence.sort(key=lambda e: e["pct"])
+    if adherence and adherence[0]["pct"] < 70:
+        a0 = adherence[0]
+        gname = {"empuje": "push", "jalón": "pull", "pierna": "legs"}.get(
+            a0["group"], a0["group"]) if lang == "en" else a0["group"]
+        findings.append(T["f_adh"].format(g=gname, d=a0["done"],
+                                          p=a0["planned"], pc=a0["pct"]))
+
+    wk_vol = {}
+    for d, _t, _g, v in sessions:
+        monday = d - timedelta(days=d.weekday())
+        wk_vol[monday] = wk_vol.get(monday, 0) + v
+    this_monday = today - timedelta(days=today.weekday())
+    weekly_volume = [{"week_start": (this_monday - timedelta(weeks=i)).isoformat(),
+                      "volume_kg": round(wk_vol.get(this_monday - timedelta(weeks=i), 0))}
+                     for i in range(11, -1, -1)]
+
     return {
         "generated": str(today),
         "units": units,
@@ -508,6 +552,8 @@ def analyze(workouts, templates=None, today=None, lang="es", caps=None, goals=No
         "weight_goals": weight_goals,
         "progress_series": progress_series,
         "activity": activity,
+        "adherence": adherence,
+        "weekly_volume": weekly_volume,
         "ghost_exercises": ghosts[:10],
         "score": sc,
         "verdict": verdict,

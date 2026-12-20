@@ -984,6 +984,76 @@
     "2026-12-17": 1,
     "2026-12-19": 1
   },
+  "adherence": [
+    {
+      "group": "pierna",
+      "planned": 8,
+      "done": 2,
+      "pct": 25
+    },
+    {
+      "group": "jalón",
+      "planned": 16,
+      "done": 7,
+      "pct": 44
+    },
+    {
+      "group": "empuje",
+      "planned": 16,
+      "done": 11,
+      "pct": 69
+    }
+  ],
+  "weekly_volume": [
+    {
+      "week_start": "2026-09-28",
+      "volume_kg": 12273
+    },
+    {
+      "week_start": "2026-10-05",
+      "volume_kg": 38906
+    },
+    {
+      "week_start": "2026-10-12",
+      "volume_kg": 37506
+    },
+    {
+      "week_start": "2026-10-19",
+      "volume_kg": 51863
+    },
+    {
+      "week_start": "2026-10-26",
+      "volume_kg": 44595
+    },
+    {
+      "week_start": "2026-11-02",
+      "volume_kg": 41137
+    },
+    {
+      "week_start": "2026-11-09",
+      "volume_kg": 40305
+    },
+    {
+      "week_start": "2026-11-16",
+      "volume_kg": 25071
+    },
+    {
+      "week_start": "2026-11-23",
+      "volume_kg": 0
+    },
+    {
+      "week_start": "2026-11-30",
+      "volume_kg": 45092
+    },
+    {
+      "week_start": "2026-12-07",
+      "volume_kg": 56580
+    },
+    {
+      "week_start": "2026-12-14",
+      "volume_kg": 46338
+    }
+  ],
   "ghost_exercises": [
     {
       "exercise": "Curl Martillo (Mancuerna)",
@@ -1043,7 +1113,8 @@
     "La pierna es solo el 6% de tu trabajo reciente; con una sesión semanal fija, el balance y el volumen total se corrigen solos.",
     "2 ejercicio(s) ya están en el techo de su equipo, como Jalón de Tríceps en Polea (45 kg): ahí el plan es reps y variantes, no más peso.",
     "Tienes 7 ejercicios fantasma que antes eran fijos y llevan más de 60 días sin aparecer, como Curl Martillo (Mancuerna) (última vez el 2026-06-30).",
-    "No todo es alerta: rompiste 14 récords en 30 días, el más reciente Remo Sentado con Agarre en V (Cable) con 73 kg."
+    "No todo es alerta: rompiste 14 récords en 30 días, el más reciente Remo Sentado con Agarre en V (Cable) con 73 kg.",
+    "Cumplimiento de tu propio plan en 8 semanas: pierna es la fuga — hiciste 2 de 8 sesiones que tu patrón marca (25%)."
   ],
   "recent_10": [
     {

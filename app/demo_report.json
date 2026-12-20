@@ -984,6 +984,76 @@
     "2026-12-17": 1,
     "2026-12-19": 1
   },
+  "adherence": [
+    {
+      "group": "pierna",
+      "planned": 8,
+      "done": 2,
+      "pct": 25
+    },
+    {
+      "group": "jalón",
+      "planned": 16,
+      "done": 7,
+      "pct": 44
+    },
+    {
+      "group": "empuje",
+      "planned": 16,
+      "done": 11,
+      "pct": 69
+    }
+  ],
+  "weekly_volume": [
+    {
+      "week_start": "2026-09-28",
+      "volume_kg": 12273
+    },
+    {
+      "week_start": "2026-10-05",
+      "volume_kg": 38906
+    },
+    {
+      "week_start": "2026-10-12",
+      "volume_kg": 37506
+    },
+    {
+      "week_start": "2026-10-19",
+      "volume_kg": 51863
+    },
+    {
+      "week_start": "2026-10-26",
+      "volume_kg": 44595
+    },
+    {
+      "week_start": "2026-11-02",
+      "volume_kg": 41137
+    },
+    {
+      "week_start": "2026-11-09",
+      "volume_kg": 40305
+    },
+    {
+      "week_start": "2026-11-16",
+      "volume_kg": 25071
+    },
+    {
+      "week_start": "2026-11-23",
+      "volume_kg": 0
+    },
+    {
+      "week_start": "2026-11-30",
+      "volume_kg": 45092
+    },
+    {
+      "week_start": "2026-12-07",
+      "volume_kg": 56580
+    },
+    {
+      "week_start": "2026-12-14",
+      "volume_kg": 46338
+    }
+  ],
   "ghost_exercises": [
     {
       "exercise": "Curl Martillo (Mancuerna)",
@@ -1043,7 +1113,8 @@
     "Legs are only 6% of your recent work; one fixed leg session a week fixes the balance and the total volume on its own.",
     "2 exercise(s) are already at their equipment ceiling, like Jalón de Tríceps en Polea (99.2 lb): the plan there is reps and variations, not more weight.",
     "You have 7 ghost exercises that used to be staples and haven't shown up in over 60 days, like Curl Martillo (Mancuerna) (last done 2026-06-30).",
-    "Not all alerts: you set 14 PRs in 30 days, the latest Remo Sentado con Agarre en V (Cable) at 160.9 lb."
+    "Not all alerts: you set 14 PRs in 30 days, the latest Remo Sentado con Agarre en V (Cable) at 160.9 lb.",
+    "Adherence to your own plan over 8 weeks: legs is the leak — you did 2 of 8 planned sessions (25%)."
   ],
   "recent_10": [
     {
