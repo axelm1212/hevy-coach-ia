@@ -23,6 +23,23 @@ Built for the **Hevy Labs** competition, category **AI and agents**.
   and reps, and a 90% back-off option.
 - **Next-session card** — your next workout per your own weekday pattern,
   with a target weight for every exercise.
+- **Equipment limits** — set the max weight of any machine at your gym (or
+  how much fits on a barbell) and the coach will never recommend past it:
+  at the ceiling, the plan switches from weight to reps.
+- **Weight goals** — set a target weight for any lift and the coach tracks
+  your percentage and estimates when you'll reach it at your real pace
+  (or tells you honestly when there's no honest ETA).
+- **Progression chart** — your session-best line over time for your most
+  trained lifts, PRs marked.
+- **Consistency calendar** — a 26-week heatmap of your training days.
+- **Bilingual, units included** — switch between English and Spanish and
+  everything follows, generated texts included: Spanish shows kilograms,
+  English shows pounds.
+- **Tabbed deep-dive** — Progress, Consistency and History tabs under the
+  always-visible verdict, next session and stalled lifts.
+- **Plan adherence** — the coach learns your own weekday pattern and
+  reports how many of your planned sessions you actually did, per split.
+- **Weekly volume chart** — your last 12 weeks of training volume.
 - **Ghost exercises** — lifts that used to be staples and vanished 60+ days
   ago.
 - **Real muscle-group balance** — sets per muscle group from the API's
