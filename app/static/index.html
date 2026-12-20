@@ -81,6 +81,17 @@
     <div id="err"></div>
   </div>
 
+  <div class="card">
+    <h2 data-i18n="caps">Equipment limits</h2>
+    <p class="note" style="margin:0 0 12px" data-i18n="capsnote">If a machine at your gym tops out, set its max here. The coach will never recommend a weight your equipment can't reach — at the ceiling, the plan switches to reps.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <input id="capex" style="flex:2; min-width:180px" data-i18n-ph="capexph" placeholder="Exercise (exact name from your report)">
+      <input id="capkg" type="number" min="1" step="0.5" style="flex:1; min-width:90px" placeholder="kg">
+      <button id="capadd" class="ghost" style="width:auto; margin-top:0; padding:0 20px" data-i18n="capsadd">Add</button>
+    </div>
+    <ul class="clean" id="capslist" style="margin-top:8px"></ul>
+  </div>
+
   <div id="out">
     <div class="card">
       <h2 data-i18n="verdict">Coach verdict</h2>
@@ -139,6 +150,9 @@ const I18N = {
     vsprev:"vs prev. 28 days",
     nones:"None detected.", analyzing:"Analyzing…",
     foot:"Built on the official Hevy API · Hevy Labs — AI and agents",
+    caps:"Equipment limits", capsadd:"Add", capexph:"Exercise (exact name from your report)",
+    capsnote:"If a machine at your gym tops out, set its max here. The coach will never recommend a weight your equipment can't reach — at the ceiling, the plan switches to reps.",
+    capbadge:"equipment limit", demox:"demo example",
     consistency:"Consistency", streakp:"Streak", balancep:"Balance", progress:"Progress" },
   es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo — y quiere que alguien lo audite.",
     connect:"Conecta tu Hevy", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
@@ -154,6 +168,9 @@ const I18N = {
     vsprev:"vs 28 días previos",
     nones:"Ninguno detectado.", analyzing:"Analizando…",
     foot:"Hecho sobre la API oficial de Hevy · Hevy Labs — AI and agents",
+    caps:"Límites de equipo", capsadd:"Agregar", capexph:"Ejercicio (nombre exacto de tu reporte)",
+    capsnote:"Si una máquina de tu gym tiene un tope, pon su máximo aquí. El coach nunca te recomendará un peso que tu equipo no alcanza — en el techo, el plan cambia a reps.",
+    capbadge:"límite de equipo", demox:"ejemplo en la demo",
     consistency:"Consistencia", streakp:"Racha", balancep:"Balance", progress:"Progreso" }
 };
 const $ = id => document.getElementById(id);
@@ -186,11 +203,12 @@ function render(d) {
     (ch === null ? "" : `<span class="${ch >= 0 ? "up" : "down"}" style="display:block;font-size:15px;font-weight:600;margin-top:3px">${ch >= 0 ? "+" : ""}${ch}% ${I18N[LANG].vsprev}</span>`);
   $("freq").textContent = d.workouts_last_28d + " vs " + d.workouts_prev_28d;
   $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
+  const capTag = c => c ? ` ⚙ ${I18N[LANG].capbadge} ${c} kg${d.demo_caps_example ? " (" + I18N[LANG].demox + ")" : ""}` : "";
   $("today").innerHTML = "<tr><th></th><th>" + I18N[LANG].last + "</th><th>" + I18N[LANG].target + "</th></tr>" +
     (d.next_session_detail || []).map(x =>
-      `<tr><td>${x.exercise}</td><td>${x.last_kg} × ${x.last_reps}</td><td class="tgt">${x.target_kg} × ${x.target_reps}</td></tr>`).join("");
+      `<tr><td>${x.exercise}</td><td>${x.last_kg} × ${x.last_reps}</td><td class="tgt">${x.target_kg} × ${x.target_reps}${x.capped ? capTag(x.cap_kg) : ""}</td></tr>`).join("");
   $("plateaus").innerHTML = d.plateaus.map(p =>
-    `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.days_stuck}d · ${p.sessions_since} sessions<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
+    `<li><b>${p.exercise}</b> — ${p.best_kg} kg · ${p.days_stuck}d · ${p.sessions_since} sessions${p.action && p.action.capped ? capTag(p.action.cap_kg) : ""}<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
   const det = d.balance_muscle_detail || [];
   const max = det.length ? det[0][1] : 1;
   $("balance").innerHTML = det.map(([k,v]) =>
@@ -202,11 +220,33 @@ function render(d) {
   $("recent").innerHTML = "<tr><th></th><th>" + I18N[LANG].workout + "</th><th>" + I18N[LANG].volume + "</th></tr>" +
     d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${w.volume_kg.toLocaleString("en-US")} kg</td></tr>`).join("");
 }
+function loadCaps() {
+  try { return JSON.parse(localStorage.getItem("hevyCaps") || "{}"); } catch (e) { return {}; }
+}
+function renderCaps() {
+  const caps = loadCaps();
+  $("capslist").innerHTML = Object.entries(caps).map(([k,v]) =>
+    `<li><b>${k}</b> — ${v} kg <a href="#" data-del="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
+  document.querySelectorAll("[data-del]").forEach(a => a.onclick = e => {
+    e.preventDefault();
+    const c = loadCaps(); delete c[a.dataset.del];
+    localStorage.setItem("hevyCaps", JSON.stringify(c)); renderCaps();
+  });
+}
+$("capadd").onclick = () => {
+  const ex = $("capex").value.trim(), kg = parseFloat($("capkg").value);
+  if (!ex || !(kg > 0)) return;
+  const c = loadCaps(); c[ex] = kg;
+  localStorage.setItem("hevyCaps", JSON.stringify(c));
+  $("capex").value = ""; $("capkg").value = ""; renderCaps();
+};
+renderCaps();
+
 async function analyzeWithKey() {
   $("err").textContent = ""; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
   try {
     const r = await fetch("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG})});
+      body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG, caps: loadCaps()})});
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "error");
     render(d);
