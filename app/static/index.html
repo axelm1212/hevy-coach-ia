@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hevy Coach IA — The coach that audits your training</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background:#000; color:#fff; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; padding:24px 16px 64px; }
+  .wrap { max-width:880px; margin:0 auto; }
+  h1 { font-size:30px; letter-spacing:-.5px; }
+  .tag { color:#aaa; margin:8px 0 24px; font-size:16px; }
+  .card { background:#111; border:1px solid #222; border-radius:14px; padding:18px; margin-bottom:16px; }
+  .card h2 { font-size:15px; text-transform:uppercase; letter-spacing:1px; color:#888; margin-bottom:12px; }
+  input { width:100%; padding:12px; border-radius:10px; border:1px solid #333; background:#1a1a1a; color:#fff; font-size:15px; }
+  button { margin-top:12px; width:100%; padding:12px; border:0; border-radius:10px; background:#fff; color:#000; font-weight:700; font-size:15px; cursor:pointer; }
+  button.ghost { background:#1a1a1a; color:#fff; border:1px solid #333; }
+  .note { color:#777; font-size:13px; margin-top:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .big { font-size:32px; font-weight:800; }
+  .lbl { color:#888; font-size:13px; }
+  .up { color:#4caf50; } .down { color:#e5484d; }
+  li { margin:6px 0 6px 18px; color:#ddd; }
+  #out { display:none; }
+  #err { color:#e5484d; margin-top:10px; font-size:14px; }
+  .langbar { text-align:right; margin-bottom:8px; }
+  .langbar button { width:auto; margin:0 0 0 8px; padding:6px 14px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:6px 4px; border-bottom:1px solid #222; text-align:left; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button class="ghost" id="btn-en">EN</button><button class="ghost" id="btn-es">ES</button>
+  </div>
+  <h1>Hevy Coach IA</h1>
+  <p class="tag" data-i18n="tag">Hevy Trainer is for people without a program. This coach is for people who already have one — and want it audited.</p>
+
+  <div class="card">
+    <h2 data-i18n="connect">Connect your Hevy</h2>
+    <input id="key" type="password" data-i18n-ph="keyph" placeholder="Paste your Hevy Pro API key (Hevy → Settings → Developer)">
+    <button id="go" data-i18n="analyze">Analyze my account</button>
+    <button class="ghost" id="demo" data-i18n="demo">View demo (no account needed)</button>
+    <p class="note" data-i18n="note">Your key is used once to read your workouts and is never stored. The demo shows a real athlete's full report.</p>
+    <div id="err"></div>
+  </div>
+
+  <div id="out">
+    <div class="card"><h2 data-i18n="verdict">Coach verdict</h2><p id="verdict" style="font-size:17px"></p><ul id="findings"></ul>
+      <button class="ghost" id="share" data-i18n="share">Download my score card</button></div>
+    <div class="grid">
+      <div class="card"><div class="big" id="score">–</div><div class="lbl" data-i18n="lscore">weekly score (consistency, streak, balance, progress)</div></div>
+      <div class="card"><div class="big" id="streak">–</div><div class="lbl" data-i18n="lstreak">week streak</div></div>
+      <div class="card"><div class="big" id="total">–</div><div class="lbl" data-i18n="ltotal">total workouts</div></div>
+      <div class="card"><div class="big" id="vol">–</div><div class="lbl" data-i18n="lvol">volume, last 28 days</div></div>
+    </div>
+    <div class="card"><h2 data-i18n="today">Your next session</h2><p id="next" style="margin-bottom:8px"></p>
+      <table id="today"></table></div>
+    <div class="card"><h2 data-i18n="plateaus">Stalled lifts &amp; their attack plan</h2><ul id="plateaus"></ul></div>
+    <div class="card"><h2 data-i18n="balance">60-day balance (by muscle group, in sets)</h2><p id="balance"></p></div>
+    <div class="card"><h2 data-i18n="ghosts">Ghost exercises</h2><ul id="ghosts"></ul></div>
+    <div class="card"><h2 data-i18n="prs">Recent PRs</h2><ul id="prs"></ul></div>
+    <div class="card"><h2 data-i18n="recent">Latest workouts</h2><ul id="recent"></ul></div>
+  </div>
+</div>
+<script>
+let LANG = "en", REPORT = null;
+const I18N = {
+  en: { tag:"Hevy Trainer is for people without a program. This coach is for people who already have one — and want it audited.",
+    connect:"Connect your Hevy", keyph:"Paste your Hevy Pro API key (Hevy → Settings → Developer)",
+    analyze:"Analyze my account", demo:"View demo (no account needed)",
+    note:"Your key is used once to read your workouts and is never stored. The demo shows a real athlete's full report.",
+    verdict:"Coach verdict", share:"Download my score card", lscore:"weekly score (consistency, streak, balance, progress)",
+    lstreak:"week streak", ltotal:"total workouts", lvol:"volume, last 28 days", today:"Your next session",
+    plateaus:"Stalled lifts & their attack plan", balance:"60-day balance (by muscle group, in sets)",
+    ghosts:"Ghost exercises", prs:"Recent PRs", recent:"Latest workouts", rest:"Rest day (your pattern)",
+    last:"Last", target:"Target", nones:"None detected.", analyzing:"Analyzing…" },
+  es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo — y quiere que alguien lo audite.",
+    connect:"Conecta tu Hevy", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
+    analyze:"Analizar mi cuenta", demo:"Ver demo (sin cuenta)",
+    note:"Tu llave se usa una sola vez para leer tus entrenamientos y no se guarda. La demo muestra el reporte completo de un atleta real.",
+    verdict:"Veredicto del coach", share:"Descargar mi tarjeta de score", lscore:"score semanal (consistencia, racha, balance, progreso)",
+    lstreak:"semanas de racha", ltotal:"entrenamientos totales", lvol:"volumen, últimos 28 días", today:"Tu siguiente sesión",
+    plateaus:"Estancamientos y su plan de ataque", balance:"Balance de 60 días (por grupo muscular, en series)",
+    ghosts:"Ejercicios fantasma", prs:"Récords recientes", recent:"Últimos entrenamientos", rest:"Descanso (tu patrón)",
+    last:"Última", target:"Objetivo", nones:"Ninguno detectado.", analyzing:"Analizando…" }
+};
+const $ = id => document.getElementById(id);
+function applyLang() {
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = I18N[LANG][el.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = I18N[LANG][el.dataset.i18nPh]);
+  if (REPORT) render(REPORT);
+}
+$("btn-en").onclick = () => { LANG = "en"; applyLang(); };
+$("btn-es").onclick = () => { LANG = "es"; applyLang(); };
+
+function render(d) {
+  REPORT = d;
+  $("out").style.display = "block";
+  $("verdict").textContent = d.verdict;
+  $("findings").innerHTML = (d.findings || []).map(f => `<li>${f}</li>`).join("");
+  $("score").textContent = d.score ? d.score.total + "/100" : "–";
+  $("streak").textContent = d.weekly_streak;
+  $("total").textContent = d.total_workouts;
+  const ch = d.volume_change_pct;
+  $("vol").innerHTML = d.volume_last_28d_kg.toLocaleString() + " kg" +
+    (ch === null ? "" : ` <span class="${ch >= 0 ? "up" : "down"}">(${ch >= 0 ? "+" : ""}${ch}%)</span>`);
+  $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
+  $("today").innerHTML = "<tr><th></th><th>" + I18N[LANG].last + "</th><th>" + I18N[LANG].target + "</th></tr>" +
+    (d.next_session_detail || []).map(x =>
+      `<tr><td>${x.exercise}</td><td>${x.last_kg} × ${x.last_reps}</td><td><b>${x.target_kg} × ${x.target_reps}</b></td></tr>`).join("");
+  $("plateaus").innerHTML = d.plateaus.map(p =>
+    `<li><b>${p.exercise}</b>: ${p.best_kg} kg — ${p.days_stuck}d, ${p.sessions_since} sessions<br><span style="color:#aaa">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
+  const bm = d.balance_muscle_60d && Object.keys(d.balance_muscle_60d).length ? d.balance_muscle_60d : d.balance_last_60d;
+  $("balance").textContent = Object.entries(bm).map(([k,v]) => `${k}: ${v}`).join(" · ");
+  $("ghosts").innerHTML = (d.ghost_exercises || []).map(g =>
+    `<li><b>${g.exercise}</b>: ${g.sessions} sessions, last ${g.last_date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
+  $("prs").innerHTML = d.recent_prs.map(p =>
+    `<li><b>${p.exercise}</b>: ${p.best_kg} kg (${p.date})</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
+  $("recent").innerHTML = d.recent_10.map(w =>
+    `<li>${w.date} — ${w.title} (${w.volume_kg.toLocaleString()} kg)</li>`).join("");
+}
+async function analyzeWithKey() {
+  $("err").textContent = ""; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
+  try {
+    const r = await fetch("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "error");
+    render(d);
+  } catch (e) { $("err").textContent = e.message; }
+  $("go").textContent = I18N[LANG].analyze; $("go").disabled = false;
+}
+$("go").onclick = analyzeWithKey;
+$("demo").onclick = async () => {
+  try { const r = await fetch("/api/demo"); render(await r.json()); }
+  catch (e) { $("err").textContent = e.message; }
+};
+$("share").onclick = () => {
+  if (!REPORT) return;
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+  const x = c.getContext("2d");
+  x.fillStyle = "#000"; x.fillRect(0,0,1080,1080);
+  x.fillStyle = "#fff"; x.textAlign = "center";
+  x.font = "700 44px sans-serif"; x.fillText("HEVY COACH IA", 540, 130);
+  x.font = "800 260px sans-serif"; x.fillText(REPORT.score.total, 540, 470);
+  x.font = "400 40px sans-serif"; x.fillStyle = "#aaa";
+  x.fillText("/ 100 weekly score", 540, 540);
+  x.fillStyle = "#fff"; x.font = "600 52px sans-serif";
+  x.fillText("🔥 " + REPORT.weekly_streak + " week streak", 540, 660);
+  const bm = REPORT.balance_muscle_60d || {};
+  const tot = Object.values(bm).reduce((a,b)=>a+b,0) || 1;
+  x.font = "400 38px sans-serif"; x.fillStyle = "#aaa";
+  x.fillText(["push " + Math.round((bm.empuje||0)/tot*100) + "%",
+              "pull " + Math.round((bm["jalón"]||0)/tot*100) + "%",
+              "legs " + Math.round((bm.pierna||0)/tot*100) + "%"].join("  ·  "), 540, 750);
+  if (REPORT.recent_prs && REPORT.recent_prs[0]) {
+    x.fillStyle = "#fff"; x.font = "600 40px sans-serif";
+    x.fillText("Latest PR: " + REPORT.recent_prs[0].exercise + " " + REPORT.recent_prs[0].best_kg + " kg", 540, 850);
+  }
+  x.fillStyle = "#666"; x.font = "400 32px sans-serif";
+  x.fillText("The coach that audits your program", 540, 990);
+  const a = document.createElement("a");
+  a.download = "hevy-coach-score.png"; a.href = c.toDataURL("image/png"); a.click();
+};
+applyLang();
+</script>
+</body>
+</html>
