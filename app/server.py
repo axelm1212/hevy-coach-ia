@@ -121,7 +121,8 @@ class Handler(BaseHTTPRequestHandler):
             reps[lg] = analyze(workouts, templates, lang=lg)
         blob = json.dumps(reps, ensure_ascii=False).replace("</", "<\\/")
         html = (HERE / "static" / "index.html").read_text(encoding="utf-8")
-        inject = (f"<script>window.__OAUTH = {blob};</script>"
+        inject = ("<style>#connect-card{display:none}</style>"
+                  f"<script>window.__OAUTH = {blob};</script>"
                   "<script>window.addEventListener('DOMContentLoaded', function(){"
                   " if (window.__OAUTH) { LAST_MODE = 'oauth';"
                   " render(window.__OAUTH[LANG]); } });</script>")
