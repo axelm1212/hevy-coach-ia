@@ -289,7 +289,7 @@ function render(d) {
   const ch = d.volume_change_pct;
   $("vol").innerHTML = `<span id="volnum"></span>` +
     (ch === null ? "" : `<span class="${ch >= 0 ? "up" : "down"}" style="display:block;font-size:15px;font-weight:600;margin-top:3px">${ch >= 0 ? "+" : ""}${ch}% ${I18N[LANG].vsprev}</span>`);
-  countUp($("volnum"), Math.round(W(d.volume_last_28d_kg)), v => fmtN(v) + " " + UNIT());
+  countUp($("volnum"), Math.round(W(d.volume_last_28d_kg)), v => v.toLocaleString("en-US") + " " + UNIT());
   $("freq").textContent = d.workouts_last_28d + " vs " + d.workouts_prev_28d;
   $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
   const capTag = c => c ? ` ⚙ ${I18N[LANG].capbadge} ${FW(c)}${d.demo_caps_example ? " (" + I18N[LANG].demox + ")" : ""}` : "";
