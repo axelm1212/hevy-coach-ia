@@ -11,60 +11,64 @@
   header.top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:6px; }
   h1 { font-size:32px; letter-spacing:-.6px; font-weight:800; }
   .tag { color:#9a9a9a; margin:6px 0 26px; font-size:16px; line-height:1.45; max-width:640px; }
-  .langbar button { width:auto; margin:0 0 0 6px; padding:6px 14px; font-size:13px; }
-  .card { background:#111; border:1px solid #232323; border-radius:16px; padding:20px; margin-bottom:16px; }
-  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.6px; color:#8a8a8a; margin-bottom:14px; font-weight:700; }
-  input { width:100%; padding:13px 14px; border-radius:11px; border:1px solid #2c2c2c; background:#1a1a1a; color:#fff; font-size:15px; }
-  input:focus { outline:2px solid #444; }
-  button { margin-top:12px; width:100%; padding:13px; border:0; border-radius:11px; background:#fff; color:#000; font-weight:700; font-size:15px; cursor:pointer; }
-  button.ghost { background:#1a1a1a; color:#fff; border:1px solid #2c2c2c; }
+  .langbar button { width:auto; margin:0 0 0 6px; padding:6px 14px; font-size:13px; border-radius:999px; }
+  .card { background:#1c1c1e; border:0; border-radius:20px; padding:22px; margin-bottom:16px; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.6px; color:#98989f; margin-bottom:14px; font-weight:700; }
+  input { width:100%; padding:13px 14px; border-radius:12px; border:0; background:#2c2c2e; color:#fff; font-size:15px; }
+  input:focus { outline:2px solid #0a84ff; }
+  button { margin-top:12px; width:100%; padding:14px; border:0; border-radius:14px; background:#0a84ff; color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
+  button.ghost { background:#2c2c2e; color:#fff; border:0; }
   button:disabled { opacity:.55; cursor:wait; }
-  .note { color:#6f6f6f; font-size:13px; margin-top:12px; line-height:1.5; }
-  #err { color:#e5484d; margin-top:10px; font-size:14px; min-height:0; }
+  .note { color:#98989f; font-size:13px; margin-top:12px; line-height:1.5; }
+  #err { color:#ff453a; margin-top:10px; font-size:14px; min-height:0; }
   #out { display:none; }
-  .bar { display:inline-block; width:110px; height:8px; background:#262626; border-radius:4px; vertical-align:middle; margin:0 8px; }
-  .bar i { display:block; height:100%; background:#f5f5f5; border-radius:4px; }
-  .tab { background:#1a1a1a; color:#a3a3a3; border:1px solid #262626; padding:6px 12px; border-radius:999px; width:auto; margin:0 6px 10px 0; font-size:13px; cursor:pointer; }
-  .tab.on { color:#000; background:#f5f5f5; }
+  .bar { display:inline-block; width:110px; height:8px; background:#2c2c2e; border-radius:4px; vertical-align:middle; margin:0 8px; }
+  .bar i { display:block; height:100%; background:#0a84ff; border-radius:4px; transition:width .8s ease; }
+  .tab { background:#2c2c2e; color:#fff; border:0; padding:7px 14px; border-radius:999px; width:auto; margin:0 6px 10px 0; font-size:13px; cursor:pointer; }
+  .tab.on { color:#fff; background:#0a84ff; }
   .tabbar { display:flex; gap:2px; position:sticky; top:0; background:#000; padding:10px 0 2px; z-index:5; }
   .wkbar { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; min-width:0; }
-  .wkbar i { display:block; width:70%; background:#d4d4d4; border-radius:2px 2px 0 0; }
+  .wkbar i { display:block; width:70%; background:linear-gradient(180deg,#409cff,#0a84ff); border-radius:4px 4px 2px 2px; }
   .wkbar span { font-size:10px; color:#a3a3a3; }
   .hero { display:flex; gap:26px; align-items:center; }
-  .scorebox { text-align:center; min-width:120px; flex:none; }
-  .scorebig { font-size:76px; font-weight:800; line-height:1; letter-spacing:-2px; }
-  .scoreof { color:#8a8a8a; font-size:14px; margin-top:5px; }
+  .scorebox { text-align:center; min-width:140px; flex:none; }
+  .ringwrap { position:relative; width:140px; height:140px; margin:0 auto; }
+  .ringwrap svg { display:block; }
+  #ring { transition:stroke-dashoffset 1s ease; }
+  .ringnum { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .scorebig { font-size:52px; font-weight:800; line-height:1; letter-spacing:-2px; }
+  .scoreof { color:#98989f; font-size:12px; margin-top:4px; }
   .parts { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
-  .part { background:#1a1a1a; border:1px solid #262626; border-radius:10px; padding:10px 8px; font-size:13px; color:#9a9a9a; text-align:center; }
+  .part { background:#2c2c2e; border:0; border-radius:14px; padding:12px 8px; font-size:13px; color:#c7c7cc; text-align:center; }
   .part b { color:#fff; font-size:16px; display:block; margin-top:2px; }
   @media (max-width:640px) {
     .hero { flex-direction:column; align-items:center; text-align:left; }
     .parts { grid-template-columns:repeat(2,1fr); }
     td, th { font-size:13px; padding:7px 3px; }
     .bar-name { width:88px; font-size:13px; }
-    .scorebig { font-size:64px; }
+    .scorebig { font-size:46px; }
   }
   #verdict { font-size:18px; line-height:1.5; font-weight:600; }
   #findings { margin-top:12px; padding-left:0; list-style:none; }
   #findings li { margin:8px 0; padding-left:18px; position:relative; color:#cfcfcf; line-height:1.5; font-size:15px; }
-  #findings li::before { content:"•"; position:absolute; left:1px; color:#8a8a8a; }
+  #findings li::before { content:"•"; position:absolute; left:1px; color:#0a84ff; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
   .grid .card { margin-bottom:0; }
   .big { font-size:30px; font-weight:800; letter-spacing:-.5px; }
   .lbl { color:#8a8a8a; font-size:13px; margin-top:4px; line-height:1.4; }
-  .up { color:#4caf50; } .down { color:#e5484d; }
+  .up { color:#30d158; } .down { color:#ff453a; }
   table { width:100%; border-collapse:collapse; table-layout:fixed; }
-  th { text-align:left; color:#8a8a8a; font-size:12px; text-transform:uppercase; letter-spacing:1px; padding:6px 4px; border-bottom:1px solid #262626; }
-  td { padding:8px 4px; border-bottom:1px solid #1d1d1d; font-size:14px; color:#e6e6e6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  th { text-align:left; color:#98989f; font-size:12px; text-transform:uppercase; letter-spacing:1px; padding:6px 4px; border-bottom:1px solid #2c2c2e; }
+  td { padding:8px 4px; border-bottom:1px solid #26262a; font-size:14px; color:#e6e6e6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   td.tgt { font-weight:700; color:#fff; }
   ul.clean { list-style:none; }
-  ul.clean li { padding:9px 0; border-bottom:1px solid #1d1d1d; color:#ddd; line-height:1.5; font-size:15px; }
+  ul.clean li { padding:9px 0; border-bottom:1px solid #26262a; color:#ddd; line-height:1.5; font-size:15px; }
   ul.clean li:last-child { border-bottom:0; }
   .act { color:#9a9a9a; font-size:14px; display:block; margin-top:2px; }
   .bar-row { display:flex; align-items:center; gap:10px; margin:7px 0; font-size:14px; }
   .bar-name { width:110px; color:#bbb; text-transform:capitalize; flex:none; }
-  .bar-track { flex:1; background:#1d1d1d; border-radius:6px; height:14px; overflow:hidden; }
-  .bar-fill { background:#e8e8e8; height:100%; border-radius:6px; }
+  .bar-track { flex:1; background:#2c2c2e; border-radius:7px; height:14px; overflow:hidden; }
+  .bar-fill { background:linear-gradient(90deg,#0a84ff,#409cff); height:100%; border-radius:7px; transition:width .8s ease; }
   .bar-val { width:44px; text-align:right; color:#fff; font-weight:600; flex:none; }
   .sharebtn { margin-top:16px; }
   footer { color:#555; font-size:13px; text-align:center; margin-top:28px; line-height:1.6; }
@@ -96,8 +100,16 @@
       <h2 data-i18n="verdict">Coach verdict</h2>
       <div class="hero">
         <div class="scorebox">
-          <div class="scorebig" id="score">–</div>
-          <div class="scoreof" data-i18n="lscore">weekly score</div>
+          <div class="ringwrap">
+            <svg width="140" height="140" viewBox="0 0 140 140">
+              <circle cx="70" cy="70" r="61" fill="none" stroke="#2c2c2e" stroke-width="11"/>
+              <circle id="ring" cx="70" cy="70" r="61" fill="none" stroke="#0a84ff" stroke-width="11" stroke-linecap="round" stroke-dasharray="383.3" stroke-dashoffset="383.3" transform="rotate(-90 70 70)"/>
+            </svg>
+            <div class="ringnum">
+              <div class="scorebig" id="score">–</div>
+              <div class="scoreof" data-i18n="lscore">weekly score</div>
+            </div>
+          </div>
         </div>
         <div style="flex:1; min-width:260px">
           <p id="verdict"></p>
@@ -256,7 +268,14 @@ function render(d) {
   $("out").style.display = "block";
   $("verdict").textContent = d.verdict;
   $("findings").innerHTML = (d.findings || []).map(f => `<li>${f}</li>`).join("");
-  $("score").textContent = d.score ? d.score.total : "–";
+  if (d.score) {
+    const tot = d.score.total, ring = $("ring");
+    ring.style.strokeDashoffset = 383.3;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      ring.style.strokeDashoffset = (383.3 * (1 - tot / 100)).toFixed(1);
+    }));
+    countUp($("score"), tot, v => v);
+  } else { $("score").textContent = "–"; }
   if (d.score) {
     const p = d.score.parts, T = I18N[LANG];
     $("parts").innerHTML =
@@ -265,11 +284,12 @@ function render(d) {
       `<span class="part">${T.balancep} <b>${p.balance}/25</b></span>` +
       `<span class="part">${T.progress} <b>${p.progreso}/20</b></span>`;
   }
-  $("streak").textContent = d.weekly_streak;
-  $("total").textContent = d.total_workouts;
+  countUp($("streak"), d.weekly_streak, v => v);
+  countUp($("total"), d.total_workouts, v => v);
   const ch = d.volume_change_pct;
-  $("vol").innerHTML = FW0(d.volume_last_28d_kg) +
+  $("vol").innerHTML = `<span id="volnum"></span>` +
     (ch === null ? "" : `<span class="${ch >= 0 ? "up" : "down"}" style="display:block;font-size:15px;font-weight:600;margin-top:3px">${ch >= 0 ? "+" : ""}${ch}% ${I18N[LANG].vsprev}</span>`);
+  countUp($("volnum"), Math.round(W(d.volume_last_28d_kg)), v => fmtN(v) + " " + UNIT());
   $("freq").textContent = d.workouts_last_28d + " vs " + d.workouts_prev_28d;
   $("next").textContent = (d.next_session.routine || I18N[LANG].rest) + " · " + d.next_session.date;
   const capTag = c => c ? ` ⚙ ${I18N[LANG].capbadge} ${FW(c)}${d.demo_caps_example ? " (" + I18N[LANG].demox + ")" : ""}` : "";
@@ -296,6 +316,15 @@ function render(d) {
   $("recent").innerHTML = "<tr><th></th><th>" + I18N[LANG].workout + "</th><th>" + I18N[LANG].volume + "</th></tr>" +
     d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${FW0(w.volume_kg)}</td></tr>`).join("");
 }
+function countUp(el, to, fmt) {
+  if (!el || typeof to !== "number" || isNaN(to)) { if (el) el.textContent = fmt ? fmt(to) : to; return; }
+  const t0 = performance.now(), dur = 850;
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(Math.round(to * e));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
 let PROG = [], PROG_I = 0;
 function drawProg() {
   if (!PROG.length) { $("progtabs").innerHTML = ""; $("progchart").innerHTML = ""; return; }
@@ -311,10 +340,12 @@ function drawProg() {
   let run = -1, circles = "";
   const line = pts.map((p, i) => {
     const cx = X(xs[i]), cy = Y(ys[i]);
-    if (ys[i] > run) { run = ys[i]; circles += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#4ade80"/>`; }
+    if (ys[i] > run) { run = ys[i]; circles += `<circle cx="${cx}" cy="${cy}" r="4" fill="#ffd60a"/>`; }
+    else circles += `<circle cx="${cx}" cy="${cy}" r="2.5" fill="#0a84ff"/>`;
     return `${i ? "L" : "M"}${cx.toFixed(1)},${cy.toFixed(1)}`;
   }).join(" ");
-  $("progchart").innerHTML = `<svg viewBox="0 0 ${SW} ${H}" style="width:100%"><path d="${line}" fill="none" stroke="#f5f5f5" stroke-width="2"/>${circles}<text x="${P}" y="${H - 8}" fill="#a3a3a3" font-size="11">${pts[0][0]}</text><text x="${SW - P}" y="${H - 8}" fill="#a3a3a3" font-size="11" text-anchor="end">${pts[pts.length - 1][0]}</text><text x="${P}" y="15" fill="#a3a3a3" font-size="11">max ${Math.max(...ys)} ${UNIT()}</text></svg>`;
+  const area = pts.length > 1 ? `<path d="${line} L${X(xs[xs.length - 1]).toFixed(1)},${H - P} L${X(xs[0]).toFixed(1)},${H - P} Z" fill="#0a84ff" opacity="0.12"/>` : "";
+  $("progchart").innerHTML = `<svg viewBox="0 0 ${SW} ${H}" style="width:100%">${area}<path d="${line}" fill="none" stroke="#0a84ff" stroke-width="2.5"/>${circles}<text x="${P}" y="${H - 8}" fill="#98989f" font-size="11">${pts[0][0]}</text><text x="${SW - P}" y="${H - 8}" fill="#98989f" font-size="11" text-anchor="end">${pts[pts.length - 1][0]}</text><text x="${P}" y="15" fill="#98989f" font-size="11">max ${Math.max(...ys)} ${UNIT()}</text></svg>`;
 }
 function drawHeat(d) {
   const act = d.activity || {}, days = Object.keys(act).length;
@@ -328,7 +359,7 @@ function drawHeat(d) {
     for (let r = 0; r < 7; r++) {
       const dt = new Date(start); dt.setDate(start.getDate() + w * 7 + r);
       html += dt > end ? `<div style="width:11px;height:11px"></div>`
-        : `<div title="${iso(dt)}" style="width:11px;height:11px;border-radius:2px;background:${act[iso(dt)] ? "#f5f5f5" : "#1c1c1c"}"></div>`;
+        : `<div title="${iso(dt)}" style="width:11px;height:11px;border-radius:50%;background:${act[iso(dt)] ? "#0a84ff" : "#26262a"}"></div>`;
     }
     html += `</div>`;
   }
@@ -368,7 +399,7 @@ function loadCaps() {
 function renderCaps() {
   const caps = loadCaps();
   $("capslist").innerHTML = Object.entries(caps).map(([k,v]) =>
-    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-del="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
+    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-del="${k}" style="color:#ff453a; text-decoration:none; float:right">✕</a></li>`).join("");
   document.querySelectorAll("[data-del]").forEach(a => a.onclick = e => {
     e.preventDefault();
     const c = loadCaps(); delete c[a.dataset.del];
@@ -390,7 +421,7 @@ function loadGoals() {
 function renderGoals() {
   const gl = loadGoals();
   $("goalslist").innerHTML = Object.entries(gl).map(([k, v]) =>
-    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-gdel="${k}" style="color:#e5484d; text-decoration:none; float:right">✕</a></li>`).join("");
+    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-gdel="${k}" style="color:#ff453a; text-decoration:none; float:right">✕</a></li>`).join("");
   document.querySelectorAll("[data-gdel]").forEach(a => a.onclick = e => {
     e.preventDefault();
     const c = loadGoals(); delete c[a.dataset.gdel];
@@ -436,6 +467,11 @@ $("share").onclick = () => {
   x.fillStyle = "#000"; x.fillRect(0,0,1080,1080);
   x.fillStyle = "#fff"; x.textAlign = "center";
   x.font = "700 44px sans-serif"; x.fillText("HEVY COACH IA", 540, 130);
+  x.lineWidth = 26; x.strokeStyle = "#2c2c2e";
+  x.beginPath(); x.arc(540, 345, 205, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = "#0a84ff"; x.lineCap = "round";
+  x.beginPath(); x.arc(540, 345, 205, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (REPORT.score.total / 100)); x.stroke();
+  x.fillStyle = "#fff";
   x.font = "800 260px sans-serif"; x.fillText(REPORT.score.total, 540, 470);
   x.font = "400 40px sans-serif"; x.fillStyle = "#aaa";
   x.fillText("/ 100 weekly score", 540, 540);
