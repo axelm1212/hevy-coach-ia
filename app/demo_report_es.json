@@ -100,8 +100,8 @@
         "target_reps": 12,
         "typical_reps_at_best": 8,
         "backoff_kg": 40.5,
-        "strategy": "Ya estás en el techo de tu equipo (45 kg): aquí el progreso ya no es peso, es reps — trabaja a 45 kg buscando 12 reps o cambia a una variante con más recorrido.",
-        "text": "Ya estás en el techo de tu equipo (45 kg): aquí el progreso ya no es peso, es reps — trabaja a 45 kg buscando 12 reps o cambia a una variante con más recorrido.",
+        "strategy": "Ya estás en el techo de tu equipo (45 kg): aquí el progreso ya no es peso, es reps. Trabaja a 45 kg buscando 12 reps o cambia a una variante con más recorrido.",
+        "text": "Ya estás en el techo de tu equipo (45 kg): aquí el progreso ya no es peso, es reps. Trabaja a 45 kg buscando 12 reps o cambia a una variante con más recorrido.",
         "capped": true,
         "cap_kg": 45
       }
@@ -118,8 +118,8 @@
         "target_reps": 7,
         "typical_reps_at_best": 3,
         "backoff_kg": 99.0,
-        "strategy": "Ya estás en el techo de tu equipo (110 kg): aquí el progreso ya no es peso, es reps — trabaja a 110 kg buscando 7 reps o cambia a una variante con más recorrido.",
-        "text": "Ya estás en el techo de tu equipo (110 kg): aquí el progreso ya no es peso, es reps — trabaja a 110 kg buscando 7 reps o cambia a una variante con más recorrido.",
+        "strategy": "Ya estás en el techo de tu equipo (110 kg): aquí el progreso ya no es peso, es reps. Trabaja a 110 kg buscando 7 reps o cambia a una variante con más recorrido.",
+        "text": "Ya estás en el techo de tu equipo (110 kg): aquí el progreso ya no es peso, es reps. Trabaja a 110 kg buscando 7 reps o cambia a una variante con más recorrido.",
         "capped": true,
         "cap_kg": 110
       }
@@ -293,7 +293,7 @@
       "status": "no_progress",
       "eta_weeks": null,
       "eta_date": null,
-      "text": "Vas en 91% — sin avance en los últimos 90 días, así que no hay pronóstico honesto todavía."
+      "text": "Vas en 91%. Sin avance en los últimos 90 días, así que no hay pronóstico honesto todavía."
     },
     {
       "exercise": "Press de Banca Inclinado (Barra)",
@@ -303,7 +303,7 @@
       "status": "long_term",
       "eta_weeks": null,
       "eta_date": null,
-      "text": "Vas en 83% — a tu ritmo reciente es meta de largo plazo (más de un año), así que un pronóstico fino no sería honesto. Meta intermedia sugerida: 105.0 kg."
+      "text": "Vas en 83%. A tu ritmo reciente es meta de largo plazo (más de un año), así que un pronóstico fino no sería honesto. Meta intermedia sugerida: 105.0 kg."
     }
   ],
   "progress_series": [
@@ -1114,7 +1114,7 @@
     "2 ejercicio(s) ya están en el techo de su equipo, como Jalón de Tríceps en Polea (45 kg): ahí el plan es reps y variantes, no más peso.",
     "Tienes 7 ejercicios fantasma que antes eran fijos y llevan más de 60 días sin aparecer, como Curl Martillo (Mancuerna) (última vez el 2026-06-30).",
     "No todo es alerta: rompiste 14 récords en 30 días, el más reciente Remo Sentado con Agarre en V (Cable) con 73 kg.",
-    "Cumplimiento de tu propio plan en 8 semanas: pierna es la fuga — hiciste 2 de 8 sesiones que tu patrón marca (25%)."
+    "Cumplimiento de tu propio plan en 8 semanas: pierna es la fuga: hiciste 2 de 8 sesiones que tu patrón marca (25%)."
   ],
   "recent_10": [
     {

@@ -100,8 +100,8 @@
         "target_reps": 12,
         "typical_reps_at_best": 8,
         "backoff_kg": 40.5,
-        "strategy": "You're at your equipment ceiling (99.2 lb): progress here is reps, not weight — work at 99.2 lb for 12 reps or switch to a variation with more room.",
-        "text": "You're at your equipment ceiling (99.2 lb): progress here is reps, not weight — work at 99.2 lb for 12 reps or switch to a variation with more room.",
+        "strategy": "You're at your equipment ceiling (99.2 lb): progress here is reps, not weight. Work at 99.2 lb for 12 reps or switch to a variation with more room.",
+        "text": "You're at your equipment ceiling (99.2 lb): progress here is reps, not weight. Work at 99.2 lb for 12 reps or switch to a variation with more room.",
         "capped": true,
         "cap_kg": 45
       }
@@ -118,8 +118,8 @@
         "target_reps": 7,
         "typical_reps_at_best": 3,
         "backoff_kg": 99.0,
-        "strategy": "You're at your equipment ceiling (242.5 lb): progress here is reps, not weight — work at 242.5 lb for 7 reps or switch to a variation with more room.",
-        "text": "You're at your equipment ceiling (242.5 lb): progress here is reps, not weight — work at 242.5 lb for 7 reps or switch to a variation with more room.",
+        "strategy": "You're at your equipment ceiling (242.5 lb): progress here is reps, not weight. Work at 242.5 lb for 7 reps or switch to a variation with more room.",
+        "text": "You're at your equipment ceiling (242.5 lb): progress here is reps, not weight. Work at 242.5 lb for 7 reps or switch to a variation with more room.",
         "capped": true,
         "cap_kg": 110
       }
@@ -293,7 +293,7 @@
       "status": "no_progress",
       "eta_weeks": null,
       "eta_date": null,
-      "text": "You're at 91% — no progress in the last 90 days, so there's no honest ETA yet."
+      "text": "You're at 91%. No progress in the last 90 days, so there's no honest ETA yet."
     },
     {
       "exercise": "Press de Banca Inclinado (Barra)",
@@ -303,7 +303,7 @@
       "status": "long_term",
       "eta_weeks": null,
       "eta_date": null,
-      "text": "You're at 83% — at your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: 231.5 lb."
+      "text": "You're at 83%. At your recent pace this is a long-term goal (over a year), so a fine-grained ETA wouldn't be honest. Suggested milestone: 231.5 lb."
     }
   ],
   "progress_series": [
@@ -1114,7 +1114,7 @@
     "2 exercise(s) are already at their equipment ceiling, like Jalón de Tríceps en Polea (99.2 lb): the plan there is reps and variations, not more weight.",
     "You have 7 ghost exercises that used to be staples and haven't shown up in over 60 days, like Curl Martillo (Mancuerna) (last done 2026-06-30).",
     "Not all alerts: you set 14 PRs in 30 days, the latest Remo Sentado con Agarre en V (Cable) at 160.9 lb.",
-    "Adherence to your own plan over 8 weeks: legs is the leak — you did 2 of 8 planned sessions (25%)."
+    "Adherence to your own plan over 8 weeks: legs is the leak: you did 2 of 8 planned sessions (25%)."
   ],
   "recent_10": [
     {
