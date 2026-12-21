@@ -13,6 +13,7 @@ Rutas:
                            y devuelve la página con el reporte ya cargado
                            (en inglés y español). El token no se guarda.
 """
+import datetime
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -23,6 +24,14 @@ from urllib.request import Request, urlopen
 from engine import analyze, fetch_templates, fetch_workouts
 
 HERE = Path(__file__).parent
+
+
+def _parse_day(value):
+    """Fecha local del usuario (YYYY-MM-DD) -> date, o None si no es válida."""
+    try:
+        return datetime.date.fromisoformat(str(value)) if value else None
+    except ValueError:
+        return None
 CLIENT_ID = os.environ.get("HEVY_CLIENT_ID", "")
 CLIENT_SECRET = os.environ.get("HEVY_CLIENT_SECRET", "")
 AUTH_URL = os.environ.get("HEVY_AUTH_URL", "")      # p. ej. la que dé el portal
@@ -118,7 +127,11 @@ class Handler(BaseHTTPRequestHandler):
             templates = None
         reps = {}
         for lg in ("en", "es"):
-            reps[lg] = analyze(workouts, templates, lang=lg)
+            cookie = self.headers.get("Cookie") or ""
+            local = next((part.split("=", 1)[1] for part in cookie.split(";")
+                          if part.strip().startswith("localdate=")), None)
+            today = _parse_day(local)
+            reps[lg] = analyze(workouts, templates, today=today, lang=lg)
         blob = json.dumps(reps, ensure_ascii=False).replace("</", "<\\/")
         html = (HERE / "static" / "index.html").read_text(encoding="utf-8")
         inject = ("<style>#connect-card{display:none}</style>"
@@ -168,7 +181,8 @@ class Handler(BaseHTTPRequestHandler):
                 templates = fetch_templates(api_key, ids)
             except Exception:
                 templates = None
-            report = analyze(workouts, templates, lang=lang, caps=caps, goals=goals)
+            report = analyze(workouts, templates, today=_parse_day(payload.get("today")),
+                             lang=lang, caps=caps, goals=goals)
             self._send(200, json.dumps(report, ensure_ascii=False))
         except Exception as e:  # llave inválida, red, etc.
             self._send(502, json.dumps({"error": f"No se pudo leer Hevy: {e}"}))
