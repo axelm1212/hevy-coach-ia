@@ -66,6 +66,8 @@
   th { text-align:left; color:#98989f; font-size:12px; text-transform:uppercase; letter-spacing:1px; padding:6px 4px; border-bottom:1px solid #2c2c2e; }
   td { padding:8px 4px; border-bottom:1px solid #26262a; font-size:14px; color:#e6e6e6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   td.tgt { font-weight:700; color:#fff; }
+  #today th:first-child { width:46%; } #today th:nth-child(2) { width:27%; } #today th:nth-child(3) { width:27%; }
+  #today td { white-space:normal; overflow:visible; }
   ul.clean { list-style:none; }
   .spin { width:44px; height:44px; border-radius:50%; border:4px solid #2c2c2e; border-top-color:#0a84ff; animation:sp .8s linear infinite; margin:22px auto 6px; }
   @keyframes sp { to { transform:rotate(360deg); } }
@@ -93,7 +95,7 @@
 
   <div class="card" id="connect-card">
     <h2 data-i18n="connect">Connect your Hevy</h2>
-    <a href="/auth/login" style="text-decoration:none"><button type="button" data-i18n="oauth">Continue with Hevy</button></a>
+    <a href="/auth/login" id="oauth-link" style="text-decoration:none"><button type="button" data-i18n="oauth">Continue with Hevy</button></a>
     <p class="note" style="text-align:center; margin:12px 0 4px" data-i18n="orkey">or use your Pro API key</p>
     <input id="key" type="password" data-i18n-ph="keyph" placeholder="Paste your Hevy Pro API key (Hevy → Settings → Developer)">
     <button id="go" data-i18n="analyze">Analyze my account</button>
@@ -479,7 +481,7 @@ async function analyzeWithKey() {
   $("err").textContent = ""; $("loading").style.display = "block"; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
   try {
     const r = await fetch("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG, caps: loadCaps(), goals: loadGoals()})});
+      body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG, today: new Date().toLocaleDateString("en-CA"), caps: loadCaps(), goals: loadGoals()})});
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "error");
     LAST_MODE = "key";
@@ -493,6 +495,9 @@ $("settings-toggle").onclick = () => {
   $("settings-caret").textContent = open ? "▾" : "▴";
 };
 $("go").onclick = analyzeWithKey;
+$("oauth-link").addEventListener("click", () => {
+  document.cookie = "localdate=" + new Date().toLocaleDateString("en-CA") + "; path=/; max-age=900; SameSite=Lax";
+});
 async function loadDemo() {
   $("loading").style.display = "block";
   try { const r = await fetch("/api/demo?lang=" + LANG); const d = await r.json(); LAST_MODE = "demo"; render(d); }
