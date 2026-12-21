@@ -15,6 +15,9 @@ Built for the **Hevy Labs** competition, category **AI and agents**.
 
 - **Coach verdict**: a short written narrative from your data: what's
   working, what's leaking progress, and the week's focus.
+- **This week's focus**: the three concrete actions for the week, picked
+  from your own data: attack your top plateau, fix your adherence leak,
+  and the key target of your next session.
 - **Weekly score 0–100**: consistency 40 (vs. your own typical rhythm),
   streak 15, balance 25 (push/pull/legs closeness to equal thirds),
   progress 20 (recent PRs + volume trend).
