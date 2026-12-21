@@ -466,29 +466,37 @@ $("share").onclick = () => {
   const x = c.getContext("2d");
   x.fillStyle = "#000"; x.fillRect(0,0,1080,1080);
   x.fillStyle = "#fff"; x.textAlign = "center";
-  x.font = "700 44px sans-serif"; x.fillText("HEVY COACH IA", 540, 130);
-  x.lineWidth = 26; x.strokeStyle = "#2c2c2e";
-  x.beginPath(); x.arc(540, 345, 205, 0, Math.PI * 2); x.stroke();
+  x.font = "700 44px sans-serif"; x.fillText("HEVY COACH IA", 540, 118);
+  x.lineWidth = 24; x.strokeStyle = "#2c2c2e";
+  x.beginPath(); x.arc(540, 352, 178, 0, Math.PI * 2); x.stroke();
   x.strokeStyle = "#0a84ff"; x.lineCap = "round";
-  x.beginPath(); x.arc(540, 345, 205, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (REPORT.score.total / 100)); x.stroke();
+  x.beginPath(); x.arc(540, 352, 178, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (REPORT.score.total / 100)); x.stroke();
   x.fillStyle = "#fff";
-  x.font = "800 260px sans-serif"; x.fillText(REPORT.score.total, 540, 470);
+  x.font = "800 225px sans-serif"; x.fillText(REPORT.score.total, 540, 438);
   x.font = "400 40px sans-serif"; x.fillStyle = "#aaa";
-  x.fillText("/ 100 weekly score", 540, 540);
+  x.fillText("/ 100 weekly score", 540, 606);
   x.fillStyle = "#fff"; x.font = "600 52px sans-serif";
-  x.fillText("🔥 " + REPORT.weekly_streak + " week streak", 540, 660);
+  x.fillText("🔥 " + REPORT.weekly_streak + " week streak", 540, 712);
   const bm = REPORT.balance_muscle_60d || {};
   const tot = Object.values(bm).reduce((a,b)=>a+b,0) || 1;
   x.font = "400 38px sans-serif"; x.fillStyle = "#aaa";
   x.fillText(["push " + Math.round((bm.empuje||0)/tot*100) + "%",
               "pull " + Math.round((bm["jalón"]||0)/tot*100) + "%",
-              "legs " + Math.round((bm.pierna||0)/tot*100) + "%"].join("  ·  "), 540, 750);
+              "legs " + Math.round((bm.pierna||0)/tot*100) + "%"].join("  ·  "), 540, 800);
   if (REPORT.recent_prs && REPORT.recent_prs[0]) {
-    x.fillStyle = "#fff"; x.font = "600 40px sans-serif";
-    x.fillText("Latest PR: " + REPORT.recent_prs[0].exercise + " " + FW(REPORT.recent_prs[0].best_kg), 540, 850);
+    const pr = REPORT.recent_prs[0];
+    const fit = (txt, base) => { let s = base; x.font = "600 " + s + "px sans-serif";
+      while (x.measureText(txt).width > 1000 && s > 24) { s -= 2; x.font = "600 " + s + "px sans-serif"; } return s; };
+    x.fillStyle = "#fff";
+    const oneLine = "Latest PR: " + pr.exercise + " " + FW(pr.best_kg);
+    if (fit(oneLine, 40) >= 28) { x.fillText(oneLine, 540, 905); }
+    else {
+      fit(pr.exercise, 40); x.fillText(pr.exercise, 540, 890);
+      x.font = "600 40px sans-serif"; x.fillText("Latest PR: " + FW(pr.best_kg), 540, 950);
+    }
   }
   x.fillStyle = "#666"; x.font = "400 32px sans-serif";
-  x.fillText("The coach that audits your program", 540, 990);
+  x.fillText("The coach that audits your program", 540, 1020);
   const a = document.createElement("a");
   a.download = "hevy-coach-score.png"; a.href = c.toDataURL("image/png"); a.click();
 };
