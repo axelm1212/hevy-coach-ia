@@ -59,6 +59,9 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path in ("/", "/index.html"):
             self._send(200, (HERE / "static" / "index.html").read_bytes(),
                        "text/html; charset=utf-8")
+        elif self.path in ("/privacy", "/privacy.html"):
+            self._send(200, (HERE / "static" / "privacy.html").read_bytes(),
+                       "text/html; charset=utf-8")
         elif self.path.startswith("/auth/login"):
             if not (CLIENT_ID and AUTH_URL and REDIRECT_URI):
                 self._send(503, json.dumps({"error": "OAuth aún no configurado"}))
