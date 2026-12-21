@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hevy Coach IA: The coach that audits your training</title>
+  <meta name="description" content="Hevy Coach IA: the coach that audits your existing Hevy program. Plateaus with a plan, split balance and next-session targets. Built for Hevy Labs.">
+  <meta property="og:title" content="Hevy Coach IA">
+  <meta property="og:description" content="The coach that audits your training: plateaus with a plan, split balance and next-session targets.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a84ff'/%3E%3Crect x='16' y='44' width='68' height='12' rx='6' fill='white'/%3E%3Crect x='25' y='30' width='11' height='40' rx='5' fill='white'/%3E%3Crect x='64' y='30' width='11' height='40' rx='5' fill='white'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { background:#000; color:#fff; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; padding:28px 16px 72px; }
@@ -62,6 +67,8 @@
   td { padding:8px 4px; border-bottom:1px solid #26262a; font-size:14px; color:#e6e6e6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   td.tgt { font-weight:700; color:#fff; }
   ul.clean { list-style:none; }
+  .spin { width:44px; height:44px; border-radius:50%; border:4px solid #2c2c2e; border-top-color:#0a84ff; animation:sp .8s linear infinite; margin:22px auto 6px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
   ul.clean li { padding:9px 0; border-bottom:1px solid #26262a; color:#ddd; line-height:1.5; font-size:15px; }
   ul.clean li:last-child { border-bottom:0; }
   .act { color:#9a9a9a; font-size:14px; display:block; margin-top:2px; }
@@ -95,6 +102,8 @@
     <div id="err"></div>
   </div>
 
+  <div id="loading" style="display:none"><div class="spin"></div><p class="note" style="text-align:center" data-i18n="loading">Reading your history...</p></div>
+
   <div id="out">
     <div class="card">
       <h2 data-i18n="verdict">Coach verdict</h2>
@@ -119,6 +128,8 @@
       <div class="parts" id="parts"></div>
       <button class="ghost sharebtn" id="share" data-i18n="share">Download my score card</button>
     </div>
+
+    <div class="card" id="focuscard" style="display:none"><h2 data-i18n="focush">This week's focus</h2><ul id="focus" class="clean"></ul></div>
 
     <div class="grid">
       <div class="card"><div class="big" id="streak">–</div><div class="lbl" data-i18n="lstreak">week streak</div></div>
@@ -197,7 +208,7 @@
 <script>
 let LANG = "en", REPORT = null;
 const I18N = {
-  en: { tag:"Hevy Trainer is for people without a program. This coach is for people who already have one, and want it audited.",
+  en: { focush:"This week's focus", loading:"Reading your history...", foc_attack:"Attack", foc_skip:"Don't skip", foc_in8:"sessions in 8 weeks", foc_next:"Next session", tag:"Hevy Trainer is for people without a program. This coach is for people who already have one, and want it audited.",
     connect:"Connect your Hevy", oauth:"Continue with Hevy", orkey:"or use your Pro API key", settings:"Settings: equipment limits & weight goals", keyph:"Paste your Hevy Pro API key (Hevy → Settings → Developer)",
     analyze:"Analyze my account", demo:"View demo (no account needed)",
     note:"Your key is used once to read your workouts and is never stored. The demo shows a real athlete's full report.",
@@ -221,7 +232,7 @@ const I18N = {
     adh:"Plan adherence: last 8 weeks", wkvol:"Weekly volume: last 12 weeks",
     gpush:"Push", gpull:"Pull", glegs:"Legs", gother:"Other",
     consistency:"Consistency", streakp:"Streak", balancep:"Balance", progress:"Progress" },
-  es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo, y quiere que alguien lo audite.",
+  es: { focush:"Enfoque de esta semana", loading:"Leyendo tu historial...", foc_attack:"Ataca", foc_skip:"No te saltes", foc_in8:"sesiones en 8 semanas", foc_next:"Siguiente sesión", tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo, y quiere que alguien lo audite.",
     connect:"Conecta tu Hevy", oauth:"Continuar con Hevy", orkey:"o usa tu llave de API Pro", settings:"Ajustes: límites de equipo y metas de peso", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
     analyze:"Analizar mi cuenta", demo:"Ver demo (sin cuenta)",
     note:"Tu llave se usa una sola vez para leer tus entrenamientos y no se guarda. La demo muestra el reporte completo de un atleta real.",
@@ -268,6 +279,7 @@ $("btn-es").onclick = () => { LANG = "es"; applyLang(); };
 
 function render(d) {
   REPORT = d;
+  $("loading").style.display = "none";
   $("out").style.display = "block";
   $("settings-zone").style.display = "block";
   $("verdict").textContent = d.verdict;
@@ -307,7 +319,7 @@ function render(d) {
   PROG = d.progress_series || []; PROG_I = 0; drawProg();
   drawHeat(d);
   drawAdherence(d);
-  drawWkVol(d);
+  drawWkVol(d); renderFocus(d);
   showTab("progress");
   const det = d.balance_muscle_detail || [];
   const max = det.length ? det[0][1] : 1;
@@ -381,6 +393,28 @@ function showTab(name) {
 document.querySelectorAll(".tabbar .tab").forEach(b =>
   b.onclick = () => showTab(b.dataset.tab));
 
+function renderFocus(d) {
+  const T = I18N[LANG];
+  const names = { "empuje": T.gpush, "jalón": T.gpull, "pierna": T.glegs };
+  const items = [];
+  if (d.plateaus && d.plateaus.length) {
+    const p = d.plateaus[0];
+    const first = p.action && p.action.text ? p.action.text.split(". ")[0].replace(/\.$/, "") : "";
+    items.push("🎯 " + T.foc_attack + " " + p.exercise + (first ? ": " + first + "." : ""));
+  }
+  if (d.adherence && d.adherence.length) {
+    const leak = d.adherence.filter(a => a.done < a.planned).sort((a, b) => a.pct - b.pct)[0];
+    if (leak) items.push("📅 " + T.foc_skip + " " + (names[leak.group] || T.gother) + ": " + leak.done + " / " + leak.planned + " " + T.foc_in8 + " (" + leak.pct + "%).");
+  }
+  if (d.next_session_detail && d.next_session_detail.length && d.next_session) {
+    const rows = d.next_session_detail;
+    const jump = rows.slice().sort((a, b) => (b.target_kg - b.last_kg) - (a.target_kg - a.last_kg))[0];
+    const r = (jump && jump.target_kg > jump.last_kg) ? jump : (rows.find(x => x.capped) || rows[0]);
+    items.push("🏋️ " + T.foc_next + " (" + d.next_session.routine + "): " + r.exercise + " · " + FW(r.target_kg) + " x " + r.target_reps + ".");
+  }
+  $("focuscard").style.display = items.length ? "block" : "none";
+  $("focus").innerHTML = items.map(t => `<li>${t}</li>`).join("");
+}
 function drawAdherence(d) {
   const T = I18N[LANG];
   const names = { "empuje": T.gpush, "jalón": T.gpull, "pierna": T.glegs };
@@ -442,7 +476,7 @@ $("goaladd").onclick = () => {
 renderGoals();
 
 async function analyzeWithKey() {
-  $("err").textContent = ""; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
+  $("err").textContent = ""; $("loading").style.display = "block"; $("go").textContent = I18N[LANG].analyzing; $("go").disabled = true;
   try {
     const r = await fetch("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({api_key: $("key").value.trim(), lang: LANG, caps: loadCaps(), goals: loadGoals()})});
@@ -450,7 +484,7 @@ async function analyzeWithKey() {
     if (!r.ok) throw new Error(d.error || "error");
     LAST_MODE = "key";
     render(d);
-  } catch (e) { $("err").textContent = e.message; }
+  } catch (e) { $("loading").style.display = "none"; $("err").textContent = e.message; }
   $("go").textContent = I18N[LANG].analyze; $("go").disabled = false;
 }
 $("settings-toggle").onclick = () => {
@@ -460,8 +494,9 @@ $("settings-toggle").onclick = () => {
 };
 $("go").onclick = analyzeWithKey;
 async function loadDemo() {
+  $("loading").style.display = "block";
   try { const r = await fetch("/api/demo?lang=" + LANG); const d = await r.json(); LAST_MODE = "demo"; render(d); }
-  catch (e) { $("err").textContent = "Error: " + e.message; }
+  catch (e) { $("loading").style.display = "none"; $("err").textContent = "Error: " + e.message; }
 }
 $("demo").onclick = loadDemo;
 $("share").onclick = () => {
