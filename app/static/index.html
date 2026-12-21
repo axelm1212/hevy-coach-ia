@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hevy Coach IA — The coach that audits your training</title>
+<title>Hevy Coach IA: The coach that audits your training</title>
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { background:#000; color:#fff; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; padding:28px 16px 72px; }
@@ -82,12 +82,12 @@
       <button class="ghost" id="btn-en">EN</button><button class="ghost" id="btn-es">ES</button>
     </div>
   </header>
-  <p class="tag" data-i18n="tag">Hevy Trainer is for people without a program. This coach is for people who already have one — and want it audited.</p>
+  <p class="tag" data-i18n="tag">Hevy Trainer is for people without a program. This coach is for people who already have one, and want it audited.</p>
 
   <div class="card" id="connect-card">
     <h2 data-i18n="connect">Connect your Hevy</h2>
     <a href="/auth/login" style="text-decoration:none"><button type="button" data-i18n="oauth">Continue with Hevy</button></a>
-    <p class="note" style="text-align:center; margin:12px 0 4px" data-i18n="orkey">— or use your Pro API key —</p>
+    <p class="note" style="text-align:center; margin:12px 0 4px" data-i18n="orkey">or use your Pro API key</p>
     <input id="key" type="password" data-i18n-ph="keyph" placeholder="Paste your Hevy Pro API key (Hevy → Settings → Developer)">
     <button id="go" data-i18n="analyze">Analyze my account</button>
     <button class="ghost" id="demo" data-i18n="demo">View demo (no account needed)</button>
@@ -142,17 +142,17 @@
     <div id="panel-progress">
       <div class="card"><h2 data-i18n="goals">Weight goals</h2><ul class="clean" id="goals"></ul></div>
 
-      <div class="card"><h2 data-i18n="progh">Progression — session best</h2><div id="progtabs"></div><div id="progchart"></div></div>
+      <div class="card"><h2 data-i18n="progh">Progression: session best</h2><div id="progtabs"></div><div id="progchart"></div></div>
 
       <div class="card"><h2 data-i18n="balance">60-day balance (sets by muscle group)</h2><div id="balance"></div></div>
     </div>
 
     <div id="panel-consist" style="display:none">
-      <div class="card"><h2 data-i18n="heat">Consistency — last 26 weeks</h2><div id="heat"></div></div>
+      <div class="card"><h2 data-i18n="heat">Consistency: last 26 weeks</h2><div id="heat"></div></div>
 
-      <div class="card"><h2 data-i18n="adh">Plan adherence — last 8 weeks</h2><div id="adherence"></div></div>
+      <div class="card"><h2 data-i18n="adh">Plan adherence: last 8 weeks</h2><div id="adherence"></div></div>
 
-      <div class="card"><h2 data-i18n="wkvol">Weekly volume — last 12 weeks</h2><div id="wkvol"></div></div>
+      <div class="card"><h2 data-i18n="wkvol">Weekly volume: last 12 weeks</h2><div id="wkvol"></div></div>
     </div>
 
     <div id="panel-history" style="display:none">
@@ -169,7 +169,7 @@
   <div id="settings-wrap" style="display:none">
   <div class="card">
     <h2 data-i18n="caps">Equipment limits</h2>
-    <p class="note" style="margin:0 0 12px" data-i18n="capsnote">If a machine at your gym tops out, set its max here. The coach will never recommend a weight your equipment can't reach — at the ceiling, the plan switches to reps.</p>
+    <p class="note" style="margin:0 0 12px" data-i18n="capsnote">If a machine at your gym tops out, set its max here. The coach will never recommend a weight your equipment can't reach. At the ceiling, the plan switches to reps.</p>
     <div style="display:flex; gap:10px; flex-wrap:wrap">
       <input id="capex" style="flex:2; min-width:180px" data-i18n-ph="capexph" placeholder="Exercise (exact name from your report)">
       <input id="capkg" type="number" min="1" step="0.5" style="flex:1; min-width:90px" placeholder="kg">
@@ -192,13 +192,13 @@
 
   </div>
 
-  <footer data-i18n="foot">Built on the official Hevy API · Hevy Labs — AI and agents</footer>
+  <footer data-i18n="foot">Built on the official Hevy API · Hevy Labs · AI and agents</footer>
 </div>
 <script>
 let LANG = "en", REPORT = null;
 const I18N = {
-  en: { tag:"Hevy Trainer is for people without a program. This coach is for people who already have one — and want it audited.",
-    connect:"Connect your Hevy", oauth:"Continue with Hevy", orkey:"— or use your Pro API key —", settings:"Settings: equipment limits & weight goals", keyph:"Paste your Hevy Pro API key (Hevy → Settings → Developer)",
+  en: { tag:"Hevy Trainer is for people without a program. This coach is for people who already have one, and want it audited.",
+    connect:"Connect your Hevy", oauth:"Continue with Hevy", orkey:"or use your Pro API key", settings:"Settings: equipment limits & weight goals", keyph:"Paste your Hevy Pro API key (Hevy → Settings → Developer)",
     analyze:"Analyze my account", demo:"View demo (no account needed)",
     note:"Your key is used once to read your workouts and is never stored. The demo shows a real athlete's full report.",
     verdict:"Coach verdict", share:"Download my score card", lscore:"weekly score",
@@ -210,19 +210,19 @@ const I18N = {
     last:"Last", target:"Target", workout:"Workout", volume:"Volume",
     vsprev:"vs prev. 28 days",
     nones:"None detected.", analyzing:"Analyzing…",
-    foot:"Built on the official Hevy API · Hevy Labs — AI and agents",
+    foot:"Built on the official Hevy API · Hevy Labs · AI and agents",
     caps:"Equipment limits", capsadd:"Add", capexph:"Exercise (exact name from your report)",
-    capsnote:"If a machine tops out — or a barbell runs out of room for plates — set the max here. The coach will never recommend a weight your equipment can't reach; at the ceiling, the plan switches to reps.",
+    capsnote:"If a machine tops out, or a barbell runs out of room for plates, set the max here. The coach will never recommend a weight your equipment can't reach; at the ceiling, the plan switches to reps.",
     capbadge:"equipment limit", demox:"demo example",
-    goals:"Weight goals", goaladd:"Add", nogoals:"No goals set — add one below.",
+    goals:"Weight goals", goaladd:"Add", nogoals:"No goals set yet. Add one below.",
     goalnote:"Pick a lift and the weight you want to reach. The coach tracks your % and estimates when you'll get there at your real pace.",
-    progh:"Progression — session best", heat:"Consistency — last 26 weeks", heatdays:"training days in 26 weeks",
+    progh:"Progression: session best", heat:"Consistency: last 26 weeks", heatdays:"training days in 26 weeks",
     tabp:"Progress", tabc:"Consistency", tabh:"History",
-    adh:"Plan adherence — last 8 weeks", wkvol:"Weekly volume — last 12 weeks",
+    adh:"Plan adherence: last 8 weeks", wkvol:"Weekly volume: last 12 weeks",
     gpush:"Push", gpull:"Pull", glegs:"Legs", gother:"Other",
     consistency:"Consistency", streakp:"Streak", balancep:"Balance", progress:"Progress" },
-  es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo — y quiere que alguien lo audite.",
-    connect:"Conecta tu Hevy", oauth:"Continuar con Hevy", orkey:"— o usa tu llave de API Pro —", settings:"Ajustes: límites de equipo y metas de peso", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
+  es: { tag:"Hevy Trainer es para quien no tiene programa. Este coach es para quien ya tiene el suyo, y quiere que alguien lo audite.",
+    connect:"Conecta tu Hevy", oauth:"Continuar con Hevy", orkey:"o usa tu llave de API Pro", settings:"Ajustes: límites de equipo y metas de peso", keyph:"Pega tu llave de API de Hevy Pro (Hevy → Ajustes → Developer)",
     analyze:"Analizar mi cuenta", demo:"Ver demo (sin cuenta)",
     note:"Tu llave se usa una sola vez para leer tus entrenamientos y no se guarda. La demo muestra el reporte completo de un atleta real.",
     verdict:"Veredicto del coach", share:"Descargar mi tarjeta de score", lscore:"score semanal",
@@ -234,15 +234,15 @@ const I18N = {
     last:"Última", target:"Objetivo", workout:"Rutina", volume:"Volumen",
     vsprev:"vs 28 días previos",
     nones:"Ninguno detectado.", analyzing:"Analizando…",
-    foot:"Hecho sobre la API oficial de Hevy · Hevy Labs — AI and agents",
+    foot:"Hecho sobre la API oficial de Hevy · Hevy Labs · AI and agents",
     caps:"Límites de equipo", capsadd:"Agregar", capexph:"Ejercicio (nombre exacto de tu reporte)",
-    capsnote:"Si una máquina se acaba — o a una barra ya no le caben más discos — pon el máximo aquí. El coach nunca te recomendará un peso que tu equipo no alcanza; en el techo, el plan cambia a reps.",
+    capsnote:"Si una máquina se acaba, o a una barra ya no le caben más discos, pon el máximo aquí. El coach nunca te recomendará un peso que tu equipo no alcanza; en el techo, el plan cambia a reps.",
     capbadge:"límite de equipo", demox:"ejemplo en la demo",
-    goals:"Metas de peso", goaladd:"Agregar", nogoals:"Sin metas — agrega una abajo.",
+    goals:"Metas de peso", goaladd:"Agregar", nogoals:"Sin metas todavía. Agrega una abajo.",
     goalnote:"Elige un ejercicio y el peso al que quieres llegar. El coach sigue tu % y estima cuándo llegas a tu ritmo real.",
-    progh:"Progresión — mejor peso por sesión", heat:"Consistencia — últimas 26 semanas", heatdays:"días de entreno en 26 semanas",
+    progh:"Progresión: mejor peso por sesión", heat:"Consistencia: últimas 26 semanas", heatdays:"días de entreno en 26 semanas",
     tabp:"Progreso", tabc:"Consistencia", tabh:"Historial",
-    adh:"Cumplimiento de tu plan — últimas 8 semanas", wkvol:"Volumen semanal — últimas 12 semanas",
+    adh:"Cumplimiento de tu plan: últimas 8 semanas", wkvol:"Volumen semanal: últimas 12 semanas",
     gpush:"Empuje", gpull:"Jalón", glegs:"Pierna", gother:"Otro",
     consistency:"Consistencia", streakp:"Racha", balancep:"Balance", progress:"Progreso" }
 };
@@ -301,9 +301,9 @@ function render(d) {
     (d.next_session_detail || []).map(x =>
       `<tr><td>${x.exercise}</td><td>${W(x.last_kg)} × ${x.last_reps}</td><td class="tgt">${W(x.target_kg)} × ${x.target_reps}${x.capped ? capTag(x.cap_kg) : ""}</td></tr>`).join("");
   $("plateaus").innerHTML = d.plateaus.map(p =>
-    `<li><b>${p.exercise}</b> — ${FW(p.best_kg)} · ${p.days_stuck}d · ${p.sessions_since} sessions${p.action && p.action.capped ? capTag(p.action.cap_kg) : ""}<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
+    `<li><b>${p.exercise}</b> · ${FW(p.best_kg)} · ${p.days_stuck}d · ${p.sessions_since} sessions${p.action && p.action.capped ? capTag(p.action.cap_kg) : ""}<span class="act">→ ${p.action ? p.action.text : ""}</span></li>`).join("") || `<li>${I18N[LANG].nones} 💪</li>`;
   $("goals").innerHTML = (d.weight_goals || []).map(g =>
-    `<li><b>${g.exercise}</b> — ${W(g.best_kg)} / ${FW(g.target_kg)}<span class="bar"><i style="width:${g.pct}%"></i></span>${g.pct}%<span class="act">${g.text}${d.demo_goals_example ? " (" + I18N[LANG].demox + ")" : ""}</span></li>`).join("") || `<li>${I18N[LANG].nogoals}</li>`;
+    `<li><b>${g.exercise}</b> · ${W(g.best_kg)} / ${FW(g.target_kg)}<span class="bar"><i style="width:${g.pct}%"></i></span>${g.pct}%<span class="act">${g.text}${d.demo_goals_example ? " (" + I18N[LANG].demox + ")" : ""}</span></li>`).join("") || `<li>${I18N[LANG].nogoals}</li>`;
   PROG = d.progress_series || []; PROG_I = 0; drawProg();
   drawHeat(d);
   drawAdherence(d);
@@ -314,9 +314,9 @@ function render(d) {
   $("balance").innerHTML = det.map(([k,v]) =>
     `<div class="bar-row"><span class="bar-name">${k.replace("_"," ")}</span><span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.round(v/max*100)}%"></span></span><span class="bar-val">${v}</span></div>`).join("");
   $("ghosts").innerHTML = (d.ghost_exercises || []).map(g =>
-    `<li><b>${g.exercise}</b> — ${g.sessions} sessions · last ${g.last_date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
+    `<li><b>${g.exercise}</b> · ${g.sessions} sessions · last ${g.last_date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
   $("prs").innerHTML = d.recent_prs.map(p =>
-    `<li><b>${p.exercise}</b> — ${FW(p.best_kg)} · ${p.date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
+    `<li><b>${p.exercise}</b> · ${FW(p.best_kg)} · ${p.date}</li>`).join("") || `<li>${I18N[LANG].nones}</li>`;
   $("recent").innerHTML = "<tr><th></th><th>" + I18N[LANG].workout + "</th><th>" + I18N[LANG].volume + "</th></tr>" +
     d.recent_10.map(w => `<tr><td>${w.date}</td><td>${w.title}</td><td>${FW0(w.volume_kg)}</td></tr>`).join("");
 }
@@ -403,7 +403,7 @@ function loadCaps() {
 function renderCaps() {
   const caps = loadCaps();
   $("capslist").innerHTML = Object.entries(caps).map(([k,v]) =>
-    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-del="${k}" style="color:#ff453a; text-decoration:none; float:right">✕</a></li>`).join("");
+    `<li><b>${k}</b> · ${FW(v)} <a href="#" data-del="${k}" style="color:#ff453a; text-decoration:none; float:right">✕</a></li>`).join("");
   document.querySelectorAll("[data-del]").forEach(a => a.onclick = e => {
     e.preventDefault();
     const c = loadCaps(); delete c[a.dataset.del];
@@ -425,7 +425,7 @@ function loadGoals() {
 function renderGoals() {
   const gl = loadGoals();
   $("goalslist").innerHTML = Object.entries(gl).map(([k, v]) =>
-    `<li><b>${k}</b> — ${FW(v)} <a href="#" data-gdel="${k}" style="color:#ff453a; text-decoration:none; float:right">✕</a></li>`).join("");
+    `<li><b>${k}</b> · ${FW(v)} <a href="#" data-gdel="${k}" style="color:#ff453a; text-decoration:none; float:right">✕</a></li>`).join("");
   document.querySelectorAll("[data-gdel]").forEach(a => a.onclick = e => {
     e.preventDefault();
     const c = loadGoals(); delete c[a.dataset.gdel];
