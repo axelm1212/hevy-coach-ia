@@ -91,31 +91,6 @@
     <div id="err"></div>
   </div>
 
-  <button class="ghost" id="settings-toggle" style="width:100%; margin:0 0 16px"><span data-i18n="settings">Settings: equipment limits & weight goals</span> <span id="settings-caret">▾</span></button>
-  <div id="settings-wrap" style="display:none">
-  <div class="card">
-    <h2 data-i18n="caps">Equipment limits</h2>
-    <p class="note" style="margin:0 0 12px" data-i18n="capsnote">If a machine at your gym tops out, set its max here. The coach will never recommend a weight your equipment can't reach — at the ceiling, the plan switches to reps.</p>
-    <div style="display:flex; gap:10px; flex-wrap:wrap">
-      <input id="capex" style="flex:2; min-width:180px" data-i18n-ph="capexph" placeholder="Exercise (exact name from your report)">
-      <input id="capkg" type="number" min="1" step="0.5" style="flex:1; min-width:90px" placeholder="kg">
-      <button id="capadd" class="ghost" style="width:auto; margin-top:0; padding:0 20px" data-i18n="capsadd">Add</button>
-    </div>
-    <ul class="clean" id="capslist" style="margin-top:8px"></ul>
-  </div>
-
-  <div class="card">
-    <h2 data-i18n="goals">Weight goals</h2>
-    <p class="note" style="margin:0 0 12px" data-i18n="goalnote">Pick a lift and the weight you want to reach. The coach tracks your % and estimates when you'll get there at your real pace.</p>
-    <div style="display:flex; gap:10px; flex-wrap:wrap">
-      <input id="goalex" style="flex:2; min-width:180px" data-i18n-ph="capexph" placeholder="Exercise (exact name from your report)">
-      <input id="goalkg" type="number" min="1" step="0.5" style="flex:1; min-width:90px" placeholder="kg">
-      <button id="goaladd" class="ghost" style="width:auto; margin-top:0; padding:0 20px" data-i18n="goaladd">Add</button>
-    </div>
-    <ul class="clean" id="goalslist" style="margin-top:8px"></ul>
-  </div>
-  </div>
-
   <div id="out">
     <div class="card">
       <h2 data-i18n="verdict">Coach verdict</h2>
@@ -175,6 +150,31 @@
 
     <div class="card"><h2 data-i18n="recent">Latest workouts</h2><table id="recent"></table></div>
     </div>
+  </div>
+
+  <button class="ghost" id="settings-toggle" style="width:100%; margin:0 0 16px"><span data-i18n="settings">Settings: equipment limits & weight goals</span> <span id="settings-caret">▾</span></button>
+  <div id="settings-wrap" style="display:none">
+  <div class="card">
+    <h2 data-i18n="caps">Equipment limits</h2>
+    <p class="note" style="margin:0 0 12px" data-i18n="capsnote">If a machine at your gym tops out, set its max here. The coach will never recommend a weight your equipment can't reach — at the ceiling, the plan switches to reps.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <input id="capex" style="flex:2; min-width:180px" data-i18n-ph="capexph" placeholder="Exercise (exact name from your report)">
+      <input id="capkg" type="number" min="1" step="0.5" style="flex:1; min-width:90px" placeholder="kg">
+      <button id="capadd" class="ghost" style="width:auto; margin-top:0; padding:0 20px" data-i18n="capsadd">Add</button>
+    </div>
+    <ul class="clean" id="capslist" style="margin-top:8px"></ul>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="goals">Weight goals</h2>
+    <p class="note" style="margin:0 0 12px" data-i18n="goalnote">Pick a lift and the weight you want to reach. The coach tracks your % and estimates when you'll get there at your real pace.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <input id="goalex" style="flex:2; min-width:180px" data-i18n-ph="capexph" placeholder="Exercise (exact name from your report)">
+      <input id="goalkg" type="number" min="1" step="0.5" style="flex:1; min-width:90px" placeholder="kg">
+      <button id="goaladd" class="ghost" style="width:auto; margin-top:0; padding:0 20px" data-i18n="goaladd">Add</button>
+    </div>
+    <ul class="clean" id="goalslist" style="margin-top:8px"></ul>
+  </div>
   </div>
 
   <footer data-i18n="foot">Built on the official Hevy API · Hevy Labs — AI and agents</footer>
