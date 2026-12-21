@@ -164,6 +164,7 @@
     </div>
   </div>
 
+  <div id="settings-zone" style="display:none">
   <button class="ghost" id="settings-toggle" style="width:100%; margin:0 0 16px"><span data-i18n="settings">Settings: equipment limits & weight goals</span> <span id="settings-caret">▾</span></button>
   <div id="settings-wrap" style="display:none">
   <div class="card">
@@ -187,6 +188,8 @@
     </div>
     <ul class="clean" id="goalslist" style="margin-top:8px"></ul>
   </div>
+  </div>
+
   </div>
 
   <footer data-i18n="foot">Built on the official Hevy API · Hevy Labs — AI and agents</footer>
@@ -266,6 +269,7 @@ $("btn-es").onclick = () => { LANG = "es"; applyLang(); };
 function render(d) {
   REPORT = d;
   $("out").style.display = "block";
+  $("settings-zone").style.display = "block";
   $("verdict").textContent = d.verdict;
   $("findings").innerHTML = (d.findings || []).map(f => `<li>${f}</li>`).join("");
   if (d.score) {
